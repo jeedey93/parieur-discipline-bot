@@ -1,0 +1,60 @@
+Date: 2026-11-28
+
+Washington Wizards vs Orlando Magic
+Washington Wizards ML (Home): 2.62, Orlando Magic ML (Away): 1.52, O/U: 217.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.99), Away -5.0 (1.91)
+------
+Charlotte Hornets vs Brooklyn Nets
+Charlotte Hornets ML (Home): 1.37, Brooklyn Nets ML (Away): 3.2, O/U: 212.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.96), Away 7.0 (1.93)
+------
+Chicago Bulls vs Indiana Pacers
+Chicago Bulls ML (Home): 2.0, Indiana Pacers ML (Away): 1.85, O/U: 231.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.94), Away -1.5 (1.95)
+------
+Milwaukee Bucks vs Oklahoma City Thunder
+Milwaukee Bucks ML (Home): 6.0, Oklahoma City Thunder ML (Away): 1.14, O/U: 223.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.94), Away -13.0 (1.95)
+------
+Houston Rockets vs Philadelphia 76ers
+Houston Rockets ML (Home): 1.15, Philadelphia 76ers ML (Away): 5.9, O/U: 219.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.94), Away 13.5 (1.94)
+------
+
+AI Analysis Summary:
+Current Roster Data Verified.
+
+BET OF THE DAY
+
+Charlotte Hornets -7.0 vs Brooklyn Nets @ 1.93
+🏠**Home Court Advantage**
+The Hornets hold a 0.333 home win percentage compared to the Nets' 0.273 road win percentage, indicating a slight home court advantage for Charlotte.
+📊**Recent Form & Motivation**
+While both teams struggle overall, the Nets are on a back-to-back, giving a significant rest advantage to the Hornets who last played on Nov 25.
+😴**Fatigue Factor**
+Brooklyn is playing the second night of a back-to-back on the road, which typically leads to diminished performance.
+📈**Strong Value**
+Our model projects a 66% probability for the Hornets to cover the -7.0 spread, offering a substantial 14.19% edge over the implied odds.
+Confidence Level: High, Units: 1.5u, Win Probability: 66%
+
+**Other Recommended Plays**
+
+Chicago Bulls ML vs Indiana Pacers @ 2.0
+🏠**Home Court Impact**
+Despite a negative home/away record gap (-0.083), the Bulls' home court is still a factor against a fatigued Pacers team.
+📊**Recent Performance**
+The Bulls have a significantly better recent point differential (+3.3) over their last 10 games compared to the Pacers' (-5.7).
+😴**Fatigue Factor**
+The Indiana Pacers are playing on the second night of a back-to-back after playing yesterday against the Philadelphia 76ers, favoring the rested Bulls.
+📈**High Value**
+We project the Bulls to win outright 64% of the time, providing a 14% edge against the market's implied probability.
+Confidence Level: High, Units: 1.5u, Win Probability: 64%
+
+Washington Wizards +5.0 vs Orlando Magic @ 1.91
+🏠**Favorable Home Matchup**
+Despite their overall home record, the Wizards have historically matched up well against Orlando, even winning both H2H contests this season.
+📊**H2H Dominance**
+Washington has won both previous matchups against Orlando this season (2-0 season series), indicating a strong historical advantage in this specific pairing.
+⚔️**Underdog Value**
+Our analysis suggests a 59% chance for the Wizards to cover the +5.0 spread, offering a 6.64% edge over the implied odds.
+Confidence Level: Medium, Units: 1u, Win Probability: 59%

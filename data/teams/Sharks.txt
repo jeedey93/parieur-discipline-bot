@@ -1,6 +1,6 @@
 ============================================================
 SHARKS - LINEUP
-Last Updated: 2026-11-27 04:55 PM ET
+Last Updated: 2026-11-28 03:53 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -12,18 +12,18 @@ Line 4: Barclay Goodrow — Zack Ostapchuk — Adam Gaudette
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Darnell Nurse — Eric Pohlkamp
+Pair 1: Darnell Nurse — Luca Cagnoni
 Pair 2: Nolan Allan — Sam Dickinson
 Pair 3: Dmitry Orlov — Michael Kesselring
 
 GOALIES:
 ----------------------------------------
-  Yaroslav Askarov
   Alex Nedeljkovic
+  Yaroslav Askarov
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Luca Cagnoni (scratched)
+  Eric Pohlkamp (scratched)
   Cam Lund (scratched)
   Igor Chernyshov (upper body) (injured)
   Kiefer Sherwood (upper body) (injured)

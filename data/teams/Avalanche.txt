@@ -1,14 +1,14 @@
 ============================================================
 AVALANCHE - LINEUP
-Last Updated: 2026-11-27 04:55 PM ET
+Last Updated: 2026-11-28 03:53 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Artturi Lehkonen — Brock Nelson — Martin Necas
+Line 1: Artturi Lehkonen — Brock Nelson — T.J. Hughes
 Line 2: Gabriel Landeskog — Nazem Kadri — Nicolas Roy
-Line 3: Jaden Schwartz — Fedor Svechkov — T.J. Hughes
-Line 4: Adam Beckman — Parker Kelly — Logan OConnor
+Line 3: Jaden Schwartz — Fedor Svechkov — Adam Beckman
+Line 4: Taylor Makar — Parker Kelly — Logan OConnor
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,12 +18,13 @@ Pair 3: Mike Reilly — Brent Burns
 
 GOALIES:
 ----------------------------------------
-  Mackenzie Blackwood
   Scott Wedgewood
+  Mackenzie Blackwood
 
 SCRATCHED / INJURED:
 ----------------------------------------
   Noah Juulsen (scratched)
+  Martin Necas (upper body) (injured)
   Gavin Brindley (upper body) (injured)
   Nathan MacKinnon (lower body) (injured)
   Zachary L'Heureux (upper body) (injured)

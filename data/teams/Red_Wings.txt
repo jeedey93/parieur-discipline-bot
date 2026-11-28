@@ -1,6 +1,6 @@
 ============================================================
 RED WINGS - LINEUP
-Last Updated: 2026-11-27 04:55 PM ET
+Last Updated: 2026-11-28 03:53 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -8,7 +8,7 @@ FORWARD LINES:
 Line 1: Alex De Brincat — Andrew Copp — Lucas Raymond
 Line 2: Marco Kasper — Emmitt Finnie — Viktor Arvidsson
 Line 3: Michael Brandsegg-Nygard — Kirby Dach — J.T. Compher
-Line 4: Carter Mazur — Michael Rasmussen — Keegan Kolesar
+Line 4: Mason Appleton — Michael Rasmussen — Keegan Kolesar
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,7 +18,14 @@ Pair 3: Andreas Englund — Anton Johansson
 
 GOALIES:
 ----------------------------------------
-  John Gibson
   Daniil Tarasov
+  John Gibson
+
+SCRATCHED / INJURED:
+----------------------------------------
+  Jacob Bryson (scratched)
+  Carter Mazur (scratched)
+  William Wallinder (upper body) (injured)
+  Sam Montembeault (lower body) (injured)
 
 ============================================================

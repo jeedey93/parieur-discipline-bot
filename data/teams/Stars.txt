@@ -1,14 +1,14 @@
 ============================================================
 STARS - LINEUP
-Last Updated: 2026-11-27 04:55 PM ET
+Last Updated: 2026-11-28 03:53 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Sam Steel — Roope Hintz — Mikko Rantanen
-Line 2: Jason Robertson — Wyatt Johnston — Arttu Hyry
+Line 1: Sam Steel — Wyatt Johnston — Mikko Rantanen
+Line 2: Jason Robertson — Roope Hintz — Arttu Hyry
 Line 3: Tyler Seguin — Justin Hryckowian — Jamie Benn
-Line 4: Joel Kiviranta — Radek Faksa — David Perron
+Line 4: Oskar Back — Radek Faksa — Colin Blackwell
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -23,9 +23,9 @@ GOALIES:
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Colin Blackwell (scratched)
+  David Perron (scratched)
+  Joel Kiviranta (scratched)
   Trey Taylor (scratched)
-  Oskar Back (finger) (injured)
   Lian Bichsel (lower body) (injured)
   Kyle Capobianco (lower body) (injured)
   Matt Duchene (lower body) (injured)
