@@ -434,6 +434,31 @@ def main():
                 # Strip internal fields before upsert
                 clean_stats = {k: v for k, v in stats.items() if not k.startswith("_")}
 
+                # Check if this player has multiple DB rows for the same player_id
+                # (happens when a traded player was name-matched to a duplicate row).
+                # Use combined season totals and sync ALL slugs for this player_id.
+                pid_str = str(player_id) if player_id is not None else None
+                all_slugs_for_player = player_id_to_all_slugs.get(pid_str, []) if pid_str else []
+                if len(all_slugs_for_player) > 1:
+                    combined = fetch_player_season_stats(int(player_id)) if player_id else None
+                    if combined:
+                        combined_stats = {k: v for k, v in combined.items() if not k.startswith("_")}
+                        print(f"      🔀  Multi-slug player: {full!r} slugs={all_slugs_for_player} (combined: {combined_stats.get('games_played')} GP, {combined_stats.get('points')} pts)")
+                        time.sleep(0.05)
+                    else:
+                        combined_stats = clean_stats
+                    for s in all_slugs_for_player:
+                        updates.append({
+                            "puckpedia_slug":  s,
+                            "team":            slug,
+                            "updated_at":      now,
+                            "injury_status":   injury_status,
+                            "last5_game_pts":  json.dumps(last5) if last5 is not None else None,
+                            **combined_stats,
+                        })
+                    total_matched += 1
+                    continue
+
                 updates.append({
                     "puckpedia_slug":  row["puckpedia_slug"],
                     "updated_at":      now,
