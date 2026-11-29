@@ -2481,17 +2481,7 @@
     }
 
     function poolScoreOwned(p, team, slug) {
-      const { snapshot: s, frozen: frozenAcq } = _resolveSnapshot(team, slug);
-      // Add pts from past stints where this player was benched and then re-dressed.
-      // A "completed" bench stint = player_out_slug matches AND player is currently dressed (not still on bench).
-      // We detect this by checking that the player's current slot is F/D/G, not B.
-      const isCurrentlyDressed = [...(team.roster.F||[]), ...(team.roster.D||[]), ...(team.roster.G||[])].includes(slug);
-      const frozenSwaps = isCurrentlyDressed
-        ? _benchSwaps
-            .filter(sw => sw.team_id === team.id && sw.player_out_slug === slug && typeof sw.player_out_pts_at_swap === 'number')
-            .reduce((sum, sw) => sum + sw.player_out_pts_at_swap, 0)
-        : 0;
-      const frozen = Math.max(frozenAcq, frozenSwaps);
+      const { snapshot: s, frozen } = _resolveSnapshot(team, slug);
       const pos = normalizePos(p.position);
       let delta;
       if (pos === 'G') {
@@ -3115,11 +3105,10 @@
       if (_cache.subScores[team.id]) return _cache.subScores[team.id];
       const r = rosterPlayers(team.roster);
       const sg = players => players.filter(Boolean).reduce((s, p) => s + poolScoreOwned(p, team, p._slug), 0);
-      // Add pts from players who were benched and are STILL on the bench (not re-dressed).
-      // Re-dressed players are scored via poolScoreOwned which now includes their frozen pts.
-      const dressedSlugs = new Set([...(team.roster.F||[]), ...(team.roster.D||[]), ...(team.roster.G||[])].filter(Boolean));
+      // Add points for players who were benched OUT (their pts are locked at player_out_pts_at_swap).
+      // Players activated FROM bench are already fully scored via poolScoreOwned in sg(r.G/F/D).
       const benchByPos = { F: 0, D: 0, G: 0 };
-      _benchSwaps.filter(s => s.team_id === team.id && !dressedSlugs.has(s.player_out_slug)).forEach(s => {
+      _benchSwaps.filter(s => s.team_id === team.id).forEach(s => {
         const pts = s.player_out_pts_at_swap;
         if (typeof pts !== 'number') return;
         const pos = normalizePos(s.player_out_position);
@@ -4792,11 +4781,24 @@
     }
 
     // ── POOL LEADERS ──────────────────────────────────────────────────────────────
+    // Total pool pts for a player across all stints on a team, for ranking purposes only.
+    // teamSubScores already adds player_out_pts_at_swap for benched players.
+    // For re-dressed players, poolScoreOwned only counts the current stint — we add past swap pts on top.
+    function poolScoreAllStints(player, team, slug) {
+      const base = poolScoreOwned(player, team, slug);
+      const dressedSlugs = new Set([...(team.roster.F||[]), ...(team.roster.D||[]), ...(team.roster.G||[])].filter(Boolean));
+      if (!dressedSlugs.has(slug)) return base; // still benched — don't double-count
+      const frozenSwaps = _benchSwaps
+        .filter(sw => sw.team_id === team.id && sw.player_out_slug === slug && typeof sw.player_out_pts_at_swap === 'number')
+        .reduce((sum, sw) => sum + sw.player_out_pts_at_swap, 0);
+      return base + frozenSwaps;
+    }
+
     function buildPoolLeaders() {
       const drafted = allDraftedPlayers();
       const byPos = { F: [], D: [], G: [] };
       drafted.forEach(({ player, owner, pos, team }) => {
-        byPos[pos].push({ player, owner, team, pts: poolScoreOwned(player, team, player._slug) });
+        byPos[pos].push({ player, owner, team, pts: poolScoreAllStints(player, team, player._slug) });
       });
       ['F','D','G'].forEach(pos => byPos[pos].sort((a, b) => b.pts - a.pts));
       const posLabels = { F: 'Forwards', D: 'Defence', G: 'Goalies' };
@@ -4839,7 +4841,7 @@
           Combined top-10 pool pts across all positions <strong>${grandTotal}</strong>
         </div>`;
 
-      const allS = drafted.map(({ player, owner, pos, team }) => ({ player, owner, pos, team, pts: poolScoreOwned(player, team, player._slug) })).sort((a, b) => b.pts - a.pts).slice(0, 10);
+      const allS = drafted.map(({ player, owner, pos, team }) => ({ player, owner, pos, team, pts: poolScoreAllStints(player, team, player._slug) })).sort((a, b) => b.pts - a.pts).slice(0, 10);
 
       const top = `
         <div class="pool-section-title">Top <span>Pool Players</span></div>
