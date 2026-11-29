@@ -1,32 +1,32 @@
 ============================================================
 DUCKS - LINEUP
-Last Updated: 2026-11-25 05:17 PM ET
+Last Updated: 2026-11-28 03:53 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Nico Myatovic — Roger McQueen — Cutter Gauthier
-Line 2: Alex Killorn — Mikael Granlund — Troy Terry
-Line 3: Jeff Malott — Tim Washe — Judd Caulfield
-Line 4: Frank Vatrano — Nikita Nesterenko — Sam Colangelo
+Line 1: Alex Killorn — Mikael Granlund — Troy Terry
+Line 2: Cutter Gauthier — Ryan Poehling — Beckett Sennecke
+Line 3: Jeff Malott — Roger McQueen — Judd Caulfield
+Line 4: Frank Vatrano — Tim Washe — Nikita Nesterenko
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Jackson La Combe — Ian Moore
+Pair 1: Jackson La Combe — Drew Helleson
 Pair 2: Stian Solberg — Tristan Luneau
-Pair 3: Pavel Mintyukov — Drew Helleson
+Pair 3: Pavel Mintyukov — Ian Moore
 
 GOALIES:
 ----------------------------------------
-  Laurent Brossoit
   Lukas Dostal
+  Laurent Brossoit
 
 SCRATCHED / INJURED:
 ----------------------------------------
+  Sam Colangelo (scratched)
   Tyson Hinds (scratched)
   Ville Husso (scratched)
   A.J. Greer (upper body) (injured)
-  Ryan Poehling (MCL) (injured)
   Beckett Sennecke (upper body) (injured)
   Leo Carlsson (upper body) (injured)
 

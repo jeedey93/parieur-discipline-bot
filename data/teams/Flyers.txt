@@ -1,14 +1,14 @@
 ============================================================
 FLYERS - LINEUP
-Last Updated: 2026-11-27 04:55 PM ET
+Last Updated: 2026-11-28 03:53 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Tyson Foerster — Christian Dvorak — Travis Konecny
-Line 2: Owen Tippett — Denver Barkey — Porter Martone
-Line 3: Michael Bunting — Noah Cates — Cole Knuble
-Line 4: Trevor Zegras — Sean Couturier — Noel Acciari
+Line 2: Trevor Zegras — Denver Barkey — Cole Knuble
+Line 3: Matvei Michkov — Noah Cates — Porter Martone
+Line 4: Michael Bunting — Sean Couturier — Noel Acciari
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,14 +18,14 @@ Pair 3: Nick Seeler — Oliver Bonk
 
 GOALIES:
 ----------------------------------------
-  Dan Vladar
   Joseph Woll
+  Dan Vladar
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  David Jiricek (scratched)
   Simon Benoit (scratched)
-  Matvei Michkov (scratched)
+  David Jiricek (scratched)
   Nikita Grebenkin (back) (injured)
+  Owen Tippett (upper body) (injured)
 
 ============================================================

@@ -1,0 +1,60 @@
+Here's a detailed comparison and the unified final recommendation list based on the morning and noon prediction reports:
+
+**Summary of Changes:**
+
+1.  **Consistent Plays:** The Chicago Bulls ML vs Indiana Pacers was recommended in both reports.
+2.  **Added/Removed Plays:**
+    *   The Charlotte Hornets -7.0 vs Brooklyn Nets was added as the new Bet of the Day in the noon report.
+    *   The Washington Wizards +5.0 vs Orlando Magic was added as an "Other Recommended Play" in the noon report.
+3.  **Confidence Level Changes:**
+    *   For the Chicago Bulls ML, confidence increased from Medium (63%) in the morning to High (64%) in the noon report.
+4.  **Odds Changes:**
+    *   Chicago Bulls ML odds moved from 1.7 (morning) to 2.0 (noon), indicating improved value.
+    *   Washington Wizards spread moved from +3.5 (implied from Magic -3.5) to +5.0, while maintaining 1.91 odds.
+    *   Charlotte Hornets spread moved from +5.5 (implied from Nets +5.5) to -7.0, with odds at 1.93.
+
+---
+
+🏆 **BET OF THE DAY**
+
+**Charlotte Hornets -7.0 vs Brooklyn Nets @ 1.93**
+Confidence Level: High, Units: 1.5u, Win Probability: 66%
+Starting goalies not yet announced.
+🏠**Home Court Advantage**
+The Hornets hold a 0.333 home win percentage compared to the Nets' 0.273 road win percentage, indicating a slight home court advantage for Charlotte.
+📊**Recent Form & Motivation**
+While both teams struggle overall, the Nets are on a back-to-back, giving a significant rest advantage to the Hornets who last played on Nov 25.
+😴**Fatigue Factor**
+Brooklyn is playing the second night of a back-to-back on the road, which typically leads to diminished performance.
+📈**Strong Value**
+Our model projects a 66% probability for the Hornets to cover the -7.0 spread, offering a substantial 14.19% edge over the implied odds.
+
+This play was added as the Bet of the Day in the noon report, with the spread for the Hornets moving from an implied +5.5 (morning) to -7.0 (noon), and confidence set to High.
+
+---
+
+**Other Recommended Plays**
+
+**Chicago Bulls ML vs Indiana Pacers @ 2.0**
+Confidence Level: High, Units: 1.5u, Win Probability: 64%
+🏠**Home Court Impact**
+Despite a negative home/away record gap (-0.083), the Bulls' home court is still a factor against a fatigued Pacers team.
+📊**Recent Performance**
+The Bulls have a significantly better recent point differential (+3.3) over their last 10 games compared to the Pacers' (-5.7).
+😴**Fatigue Factor**
+The Indiana Pacers are playing on the second night of a back-to-back after playing yesterday against the Philadelphia 76ers, favoring the rested Bulls.
+📈**High Value**
+We project the Bulls to win outright 64% of the time, providing a 14% edge against the market's implied probability.
+
+Odds moved from 1.7 (morning) to 2.0 (noon), confidence increased from Medium (63%) to High (64%), and units increased from 1u to 1.5u.
+
+**Washington Wizards +5.0 vs Orlando Magic @ 1.91**
+Confidence Level: Medium, Units: 1u, Win Probability: 59%
+🏠**Favorable Home Matchup**
+Despite their overall home record, the Wizards have historically matched up well against Orlando, even winning both H2H contests this season.
+📊**H2H Dominance**
+Washington has won both previous matchups against Orlando this season (2-0 season series), indicating a strong historical advantage in this specific pairing.
+⚔️**Underdog Value**
+Our analysis suggests a 59% chance for the Wizards to cover the +5.0 spread, offering a 6.64% edge over the implied odds.
+
+This play was added in the noon report with a line movement from Magic -3.5 (morning) to Magic -5.0 (noon), increasing the spread for the Wizards from +3.5 to +5.0 while maintaining the same odds, and confidence set to Medium.
