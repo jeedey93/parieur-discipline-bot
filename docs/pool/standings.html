@@ -4666,7 +4666,12 @@
             base.form5d = r.form5d;
             base.ytd = r.ytd;
           }
-          base.stints.push({ tenure: r.tenure, pts: r.pts, gp: r.gp, g: r.g, a: r.a, w: r.w, so: r.so, otl: r.otl });
+          // Past stints happened before current — insert at front for chronological order
+          if (r.isCurrent) {
+            base.stints.push({ tenure: r.tenure, pts: r.pts, gp: r.gp, g: r.g, a: r.a, w: r.w, so: r.so, otl: r.otl });
+          } else {
+            base.stints.unshift({ tenure: r.tenure, pts: r.pts, gp: r.gp, g: r.g, a: r.a, w: r.w, so: r.so, otl: r.otl });
+          }
         }
       });
       const mergedRowData = Object.values(mergedMap);
