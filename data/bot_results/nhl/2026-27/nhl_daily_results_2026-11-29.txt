@@ -1,0 +1,27 @@
+As a disciplined NHL betting analyst, I have reviewed the AI's predictions against the actual game results for 2026-11-28.
+
+Here's the breakdown:
+
+1.  **Florida Panthers ML vs Tampa Bay Lightning @ 1.92 - Confidence: High, Units: 1.5u**
+    *   Actual Result: Tampa Bay 2 @ Florida 1 (Total goals: 3)
+    *   Outcome: **LOSS** (Florida lost the game)
+
+2.  **Washington Capitals vs St Louis Blues Over 7.0 @ 2.06 - Confidence: High, Units: 1.5u**
+    *   Actual Result: Washington 4 @ St. Louis 1 (Total goals: 5)
+    *   Outcome: **LOSS** (Total goals 5, which is less than 7.0)
+
+3.  **Vegas Golden Knights ML vs Montréal Canadiens @ 1.89 - Confidence: Medium, Units: 1u**
+    *   Actual Result: Montréal 2 @ Vegas 6 (Total goals: 8)
+    *   Outcome: **WIN** (Vegas won the game)
+
+4.  **Anaheim Ducks @ Los Angeles Kings Over 6.5 @ 1.96 - Confidence: Medium, Units: 1u**
+    *   Actual Result: Anaheim 4 @ Los Angeles 5 (Total goals: 9)
+    *   Outcome: **WIN** (Total goals 9, which is greater than 6.5)
+
+---
+
+**Summary of AI Prediction Performance:**
+
+*   **Total Wins: 2**
+*   **Total Losses: 2**
+*   **Total Pushes: 0**
