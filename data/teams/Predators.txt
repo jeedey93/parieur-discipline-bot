@@ -1,13 +1,13 @@
 ============================================================
 PREDATORS - LINEUP
-Last Updated: 2026-11-28 03:53 PM ET
+Last Updated: 2026-11-29 04:14 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Steven Stamkos — Ryan OReilly — Mavrik Bourque
 Line 2: Filip Forsberg — Shane Wright — Nils Hoglander
-Line 3: Reid Schaefer — Alexander Kerfoot — Jonathan Marchessault
+Line 3: Vitali Pinchuk — Alexander Kerfoot — Jonathan Marchessault
 Line 4: Ross Colton — Jack Drury — Adam Edstrom
 
 DEFENSE PAIRS:
@@ -18,14 +18,13 @@ Pair 3: Nicolas Hague — Jayden Struble
 
 GOALIES:
 ----------------------------------------
-  Justus Annunen
   Juuse Saros
+  Justus Annunen
 
 SCRATCHED / INJURED:
 ----------------------------------------
   Daemon Hunt (scratched)
   Ilya Lyubushkin (scratched)
-  Vitali Pinchuk (scratched)
-  William Trudeau (upper body) (injured)
+  Reid Schaefer (scratched)
 
 ============================================================

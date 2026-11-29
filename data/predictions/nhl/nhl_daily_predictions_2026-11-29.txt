@@ -1,0 +1,50 @@
+Here's an analysis comparing the morning and noon prediction reports, along with the unified final recommendations:
+
+**Comparison and Changes Summary:**
+
+1.  **Consistent Plays:**
+    *   The Minnesota Wild @ Chicago Blackhawks game was featured in both reports. The money lines for both teams and the Over/Under line were present.
+    *   The Vancouver Canucks @ Boston Bruins game was also featured, with money lines and Over/Under present in both.
+
+2.  **Added/Removed Plays:**
+    *   The **Chicago Blackhawks ML @ 3.05** was the "Bet of the Day" in the morning report. This was removed as the "Bet of the Day" in the noon report due to significant odds movement (to 2.35) and a shift in focus.
+    *   The **Minnesota Wild vs Chicago Blackhawks Over 6.5 @ 2.20** was introduced as the "Bet of the Day" in the noon report.
+
+3.  **Confidence Level Changes:**
+    *   The Chicago Blackhawks ML went from "High" confidence (48% Win Probability) in the morning report to not being a recommended bet (and not having an explicit confidence level) in the noon report, likely due to the drastically reduced odds.
+    *   The Minnesota Wild vs Chicago Blackhawks Over 6.5 was established as a "High" confidence play (59% Win Probability) in the noon report, where it became the new "Bet of the Day." No explicit confidence was given for the Over/Under in the morning report.
+
+4.  **Odds Changes Affecting Recommendations:**
+    *   **Minnesota Wild @ Chicago Blackhawks:**
+        *   Chicago Blackhawks ML: Moved from 3.05 (morning) to 2.35 (noon). This significant drop in odds made it less appealing.
+        *   Minnesota Wild ML: Moved from 1.41 (morning) to 1.57 (noon). Still below the 1.60 threshold.
+        *   O/U line: Moved from 6.0 (Over 1.91 / Under 1.91) in the morning to 6.5 (Over 2.20 / Under 1.65) in the noon report. The Over 6.5 @ 2.20 is now within our acceptable odds range.
+    *   **Vancouver Canucks @ Boston Bruins:**
+        *   Boston Bruins ML: Moved from 1.31 (morning) to 1.33 (noon). Still too low.
+        *   Vancouver Canucks ML: Moved from 3.44 (morning) to 3.36 (noon). Still too high.
+        *   O/U line: Remained at 6.5. Odds for Over moved from 1.94 to 1.88, and for Under from 1.87 to 1.93. Both the Over 6.5 @ 1.88 and Under 6.5 @ 1.93 are within our acceptable odds range, but no explicit confidence level was assigned, preventing them from being recommended.
+
+---
+
+🏆 **BET OF THE DAY**
+
+**Minnesota Wild vs Chicago Blackhawks Over 6.5 @ 2.20**
+Confidence Level: High, Units: 1.5u, Win Probability: 59%
+
+*   📊**Goaltending Woes**
+    The Minnesota Wild's Jesper Wallstedt (0.892 SV% in last 5 starts) and Chicago Blackhawks' Drew Commesso (0.880 SV% in limited appearances) are both struggling, creating ripe conditions for a high-scoring game.
+*   ⚔️**Offensive Firepower Despite Absences**
+    Despite key offensive absences for Chicago, specifically Connor Bedard and Patrick Kane, both teams feature hot players like Kirill Kaprizov (MIN, 9 pts in last 5 games) and Roman Kantserov (CHI, 8 pts in last 5 games) who can exploit weak goaltending.
+*   🔥**Potent Power Plays**
+    Both the Wild (24.5%) and Blackhawks (24.7%) possess strong power play units, capable of capitalizing on penalties and further boosting the goal count.
+*   📈**High Scoring Trends**
+    The combined average goals scored over the last 10 games for these two teams is 7.4, indicating a trend well above the current 6.5 line.
+
+The O/U line shifted from 6.0 (morning) to 6.5 (noon). This play was not a Bet of the Day in the morning report, but was selected as the Bet of the Day at noon, with Over 6.5 odds at 2.20 and High confidence (59% Win Prob). The morning report listed Over 6.0 at 1.91.
+
+Players to Watch:
+- Kirill Kaprizov (MIN): 9 pts in last 5 games 🔥HOT. He is a primary offensive driver for the Wild and will look to capitalize on Chicago's goaltending.
+- Matt Boldy (MIN): 9 pts in last 5 games 🔥HOT. Another surging forward for Minnesota who can contribute significantly to the scoring.
+- Roman Kantserov (CHI): 8 pts in last 5 games 🔥HOT. Despite Chicago's injuries, Kantserov has stepped up offensively and is in excellent form.
+- Sam Rinzel (CHI): 7 pts in last 5 games 🔥HOT. An active defenseman contributing offense, a key piece for Chicago's scoring depth.
+- Tyler Bertuzzi (CHI): 8 pts in last 5 games 🔥HOT. Returning from illness, his recent form suggests he could immediately impact the Blackhawks' offense.
