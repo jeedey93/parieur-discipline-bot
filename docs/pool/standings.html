@@ -2848,16 +2848,16 @@
             const ptsLabel = isG
               ? [s.w != null ? `${s.w}W` : null, s.so != null ? `${s.so}SO` : null, s.otl != null ? `${s.otl}OTL` : null].filter(Boolean).join(' / ') || '—'
               : (s.pts != null ? s.pts + ' pts' : '—');
-            return `<tr>
-              <td style="color:var(--silver);font-size:0.72rem;letter-spacing:1px;">STINT ${i+1}</td>
-              <td style="color:rgba(255,255,255,0.55);font-size:0.78rem;">${s.tenure || '—'}</td>
+            return `<tr class="pm-srow">
+              <td>STINT ${i+1}</td>
+              <td style="text-align:left;color:rgba(255,255,255,0.55);font-size:0.78rem;">${s.tenure || '—'}</td>
               <td>${s.gp ?? '—'}</td>
               <td style="color:var(--gold);font-weight:700;">${ptsLabel}</td>
             </tr>`;
           }).join('');
           return `<div class="pm-season-table">
             <div class="pm-section-label">POOL STINTS</div>
-            <table><thead><tr><th>#</th><th>Period</th><th>GP</th><th>${isG ? 'W/SO/OTL' : 'Pool Pts'}</th></tr></thead>
+            <table><thead><tr><th>#</th><th style="text-align:left;">Period</th><th>GP</th><th>${isG ? 'W/SO/OTL' : 'Pool Pts'}</th></tr></thead>
             <tbody>${rows}</tbody></table>
           </div>`;
         })() : ''}
