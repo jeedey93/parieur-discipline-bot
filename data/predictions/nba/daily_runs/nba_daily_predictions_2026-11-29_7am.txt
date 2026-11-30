@@ -1,0 +1,69 @@
+Date: 2026-11-29
+
+Cleveland Cavaliers vs Miami Heat
+Cleveland Cavaliers ML (Home): 1.93, Miami Heat ML (Away): 1.93, O/U: 238.5 (Over: 1.85 / Under: 1.96)
+Spreads: Home None (1.91), Away -1.5 (1.99)
+------
+Memphis Grizzlies vs Los Angeles Lakers
+Memphis Grizzlies ML (Home): 2.44, Los Angeles Lakers ML (Away): 1.58, O/U: 228.5 (Over: 1.88 / Under: 1.94)
+Spreads: Home None (1.99), Away -4.0 (1.91)
+------
+San Antonio Spurs vs Boston Celtics
+San Antonio Spurs ML (Home): 1.51, Boston Celtics ML (Away): 2.64, O/U: 213.5 (Over: 1.89 / Under: 1.93)
+Spreads: Home None (1.94), Away 4.5 (1.95)
+------
+Utah Jazz vs Phoenix Suns
+Utah Jazz ML (Home): 2.68, Phoenix Suns ML (Away): 1.5, O/U: 223.5 (Over: 1.95 / Under: 1.87)
+Spreads: Home None (1.99), Away -4.5 (1.91)
+------
+Detroit Pistons vs Orlando Magic
+Detroit Pistons ML (Home): 1.5, Orlando Magic ML (Away): 2.68, O/U: 208.5 (Over: 1.89 / Under: 1.93)
+Spreads: Home None (1.94), Away 4.5 (1.96)
+------
+New York Knicks vs Atlanta Hawks
+New York Knicks ML (Home): 1.43, Atlanta Hawks ML (Away): 2.94, O/U: 217.5 (Over: 1.94 / Under: 1.88)
+Spreads: Home None (1.99), Away 6.0 (1.91)
+------
+Toronto Raptors vs Denver Nuggets
+Toronto Raptors ML (Home): 2.42, Denver Nuggets ML (Away): 1.6, O/U: 223.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.95), Away -3.5 (1.94)
+------
+Portland Trail Blazers vs New Orleans Pelicans
+Portland Trail Blazers ML (Home): 1.22, New Orleans Pelicans ML (Away): 4.5, O/U: 229.5 (Over: 1.94 / Under: 1.88)
+Spreads: Home None (1.95), Away 10.5 (1.91)
+------
+Golden State Warriors vs Los Angeles Clippers
+Golden State Warriors ML (Home): 1.64, Los Angeles Clippers ML (Away): 2.32, O/U: 215.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (2.02), Away 3.0 (1.91)
+------
+Sacramento Kings vs Minnesota Timberwolves
+Sacramento Kings ML (Home): 3.5, Minnesota Timberwolves ML (Away): 1.31, O/U: 220.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.99), Away -7.5 (1.91)
+------
+
+AI Analysis Summary:
+Current Roster Data Unavailable.
+
+BET OF THE DAY
+
+Golden State Warriors ML vs Los Angeles Clippers @ 1.64
+🏠**Elite Home Dominance**
+The Golden State Warriors boast an impressive 8-1 home record, while the Los Angeles Clippers are struggling significantly on the road with a 0-9 away record, creating a massive 0.889 gap in home/away win percentages.
+📊**Superior Team Quality**
+The Warriors hold a significant talent advantage, with a season win percentage of 0.526 compared to the Clippers' 0.222, and are currently in a playoff contention spot while the Clippers are nearing elimination.
+⚔️**H2H Advantage**
+Golden State has already defeated Los Angeles 1-0 in their season series, winning the single matchup 124-112 at home.
+📈**Market Inefficiency**
+Despite some market movement away from the Warriors, our model projects a true win probability of 79%, offering a substantial 18.02% edge over the implied odds.
+Confidence Level: High, Units: 1.5u, Win Probability: 79%
+
+**Other Recommended Plays**
+
+Cleveland Cavaliers ML vs Miami Heat @ 1.93
+🏠**Strong Home Court Advantage**
+The Cleveland Cavaliers have a solid 7-3 home record, contrasting with the Miami Heat's 5-4 away record, generating a 0.144 gap in home/away performance.
+😴**Rest Advantage**
+The Cavaliers will be more rested for this matchup, having last played on November 25th, while the Heat played more recently on November 27th.
+📈**Value on Home Underdog**
+Our analysis indicates a 60% win probability for the Cavaliers, providing an 8.19% edge against the implied 51.81% probability from the 1.93 odds.
+Confidence Level: High, Units: 1.5u, Win Probability: 60%
