@@ -4704,9 +4704,7 @@
         const displayGP = typeof r.gp === 'number' && hasLive
           ? `<span style="color:var(--green)">${r.gp + 1}</span>`
           : r.col1;
-        const swapDateChip = r._fromSwap
-          ? `<span class="swap-date-chip">${r.tenure}</span>`
-          : r._acqDateChip ? `<span class="swap-date-chip">${r._acqDateChip}</span>` : '';
+        const swapDateChip = '';
         const swapReasonPill = r._swapReason === 'injury'
           ? `<span class="swap-reason injury">🩹 Injury</span>`
           : r._swapReason === 'swap' ? `<span class="swap-reason swap">🔄 Swap</span>`
