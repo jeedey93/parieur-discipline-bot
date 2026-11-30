@@ -480,6 +480,15 @@
           cursor: pointer;
         }
         .podium-footer:hover { color: rgba(255,255,255,0.55); }
+        @media (max-width: 400px) {
+          .podium { gap: 0.25rem; padding: 1rem 0.25rem 0; }
+          .podium-block { padding: 0.75rem 0.3rem 0.6rem; }
+          .podium-medal { font-size: 1.1rem; }
+          .podium-name { font-size: 0.88rem; }
+          .podium-block.p1 .podium-name { font-size: 0.95rem; }
+          .podium-pts { font-size: 1.2rem; }
+          .podium-block.p1 .podium-pts { font-size: 1.4rem; }
+        }
         /* First card in non-grouped insights spans full width */
         .insights .insight-card:first-child {
           grid-column: 1 / -1;
