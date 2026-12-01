@@ -1,33 +1,34 @@
 ============================================================
 SABRES - LINEUP
-Last Updated: 2026-11-27 04:55 PM ET
+Last Updated: 2026-12-01 05:07 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Josh Doan — Jiri Kulich — Tage Thompson
-Line 2: Peyton Krebs — Ryan McLeod — Jack Quinn
-Line 3: Jason Zucker — Josh Norris — Justin Danforth
+Line 1: Peyton Krebs — Jiri Kulich — Tage Thompson
+Line 2: Konsta Helenius — Josh Norris — Jack Quinn
+Line 3: Jason Zucker — Ryan McLeod — Josh Doan
+Line 4: Beck Malenstyn — Sam Carrick — Justin Danforth
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Beck Malenstyn — Sam Carrick
-Pair 2: Rasmus Dahlin — Mattias Samuelsson
-Pair 3: Owen Power — Conor Timmins
-Pair 4: Olen Zellweger — Louis Crevier
+Pair 1: Mattias Samuelsson — Rasmus Dahlin
+Pair 2: Owen Power — Conor Timmins
+Pair 3: Olen Zellweger — Zach Metsa
 
 GOALIES:
 ----------------------------------------
-  Zach Metsa
-  Ukko-Pekka Luukkonen
+  Colten Ellis
+  Alex Lyon
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Colten Ellis (scratched)
+  Louis Crevier (scratched)
+  Ukko-Pekka Luukkonen (scratched)
+  Conor Sheary (scratched)
   Zach Benson (upper body) (injured)
-  Noah Ostlund (undisclosed) (injured)
-  Tyson Kozak (undisclosed) (injured)
-  Konsta Helenius (upper body) (injured)
   Matt Grzelcyk (lower body) (injured)
+  Tyson Kozak (undisclosed) (injured)
+  Noah Ostlund (undisclosed) (injured)
 
 ============================================================
