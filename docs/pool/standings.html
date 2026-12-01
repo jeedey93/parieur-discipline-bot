@@ -3302,11 +3302,14 @@
               _yesterdaySnapshot = Object.fromEntries(prevSnap.standings.map(s => [s.team_id, s.pts ?? 0]));
             }
             // Per-player yesterday delta: latest player_pts - previous player_pts
+            // Only count delta when previous snapshot had a real value (non-zero),
+            // otherwise a player absent from one snapshot shows their full season as +ytd.
             const latestPlayerPts  = latestSnap?.player_pts  || {};
             const prevPlayerPts    = prevSnap?.player_pts    || {};
             if (Object.keys(latestPlayerPts).length) {
               for (const [slug, pts] of Object.entries(latestPlayerPts)) {
-                const prev = prevPlayerPts[slug] ?? pts;
+                const prev = prevPlayerPts[slug];
+                if (prev == null || prev === 0) continue;
                 const delta = pts - prev;
                 if (delta > 0) _playerYesterdayPtsBySlug[slug] = delta;
               }

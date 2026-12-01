@@ -679,17 +679,17 @@ def save_standings_snapshots():
                     if slug:
                         pts, _ = score_player(slug, team_id, acq)
                         f_pts += pts
-                        player_pts[slug] = round(pts)
+                        if pts > 0: player_pts[slug] = round(pts)
                 for slug in (roster.get("D") or []):
                     if slug:
                         pts, _ = score_player(slug, team_id, acq)
                         d_pts += pts
-                        player_pts[slug] = round(pts)
+                        if pts > 0: player_pts[slug] = round(pts)
                 for slug in (roster.get("G") or []):
                     if slug:
                         pts, _ = score_player(slug, team_id, acq)
                         g_pts += pts
-                        player_pts[slug] = round(pts)
+                        if pts > 0: player_pts[slug] = round(pts)
                 total = f_pts + d_pts + g_pts + bench_pts_by_team.get(team_id, 0)
                 team_scores.append({
                     "team_id": team_id,
