@@ -1,12 +1,12 @@
 ============================================================
 PENGUINS - LINEUP
-Last Updated: 2026-11-28 03:53 PM ET
+Last Updated: 2026-11-30 10:41 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Rickard Rakell — Sidney Crosby — Evgeni Malkin
-Line 2: Tommy Novak — Ben Kindel — Avery Hayes
+Line 1: Rickard Rakell — Sidney Crosby — Bryan Rust
+Line 2: Tommy Novak — Ben Kindel — Evgeni Malkin
 Line 3: Rutger McGroarty — Hendrix Lapierre — Ville Koivunen
 Line 4: Connor Dewar — Blake Lizotte — Atley Calvert
 
@@ -18,16 +18,15 @@ Pair 3: Declan Carlile — Kris Letang
 
 GOALIES:
 ----------------------------------------
-  Arturs Silovs
   Sergei Murashov
+  Arturs Silovs
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Andrei Kuzmenko (scratched)
-  Justin Brazeau (scratched)
   Spencer Stastney (scratched)
+  Justin Brazeau (scratched)
+  Avery Hayes (scratched)
   Ryan Graves (knee) (injured)
-  Bryan Rust (lower body) (injured)
   Elmer Soderblom (upper body) (injured)
   Nick Robertson (lower body) (injured)
   Egor Chinakhov (undisclosed) (injured)

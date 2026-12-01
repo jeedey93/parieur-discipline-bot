@@ -1,0 +1,82 @@
+Date: 2026-12-01
+
+Calgary Flames @ Detroit Red Wings
+Detroit Red Wings ML (Home): N/A, Calgary Flames ML (Away): N/A, O/U: None
+------
+Florida Panthers @ New York Islanders
+New York Islanders ML (Home): N/A, Florida Panthers ML (Away): N/A, O/U: None
+------
+Vancouver Canucks @ Washington Capitals
+Washington Capitals ML (Home): N/A, Vancouver Canucks ML (Away): N/A, O/U: None
+------
+San Jose Sharks @ New Jersey Devils
+New Jersey Devils ML (Home): N/A, San Jose Sharks ML (Away): N/A, O/U: None
+------
+Colorado Avalanche @ Boston Bruins
+Boston Bruins ML (Home): N/A, Colorado Avalanche ML (Away): N/A, O/U: None
+------
+Buffalo Sabres @ Edmonton Oilers
+Edmonton Oilers ML (Home): N/A, Buffalo Sabres ML (Away): N/A, O/U: None
+------
+Dallas Stars @ Seattle Kraken
+Seattle Kraken ML (Home): N/A, Dallas Stars ML (Away): N/A, O/U: None
+------
+Minnesota Wild @ Anaheim Ducks
+Anaheim Ducks ML (Home): N/A, Minnesota Wild ML (Away): N/A, O/U: None
+------
+Vegas Golden Knights @ Los Angeles Kings
+Los Angeles Kings ML (Home): N/A, Vegas Golden Knights ML (Away): N/A, O/U: None
+------
+
+AI Analysis Summary:
+Current Roster Data Verified.
+
+Due to all Moneyline (ML) and Over/Under (O/U) odds being marked as "N/A" in the provided data, a direct calculation of implied probability and market edge is not possible. Consequently, I cannot identify mispriced lines or fulfill the output requirement of including specific odds. To adhere to the instruction of outputting at least one play and selecting the "closest qualifying play" within the 1.60-2.20 odds range (if fair odds were available), I will identify the game with the highest estimated win probability whose implied fair odds would fall within this specified range. Without actual odds, the confidence level is inherently limited to "Medium" as a true market edge cannot be confirmed. I will use "N/A" for the odds.
+
+BET OF THE DAY
+
+VEGAS GOLDEN KNIGHTS ML vs LOS ANGELES KINGS @ N/A
+Vegas enters this matchup as the stronger team, boasting a 61% estimated win probability based on a comprehensive analysis of key factors. The Golden Knights have a significant advantage in player form, with Jack Eichel, Mitch Marner, Tomas Hertl, Trevor Connelly, and William Karlsson all 🔥HOT, consistently driving offense. This contrasts sharply with the Kings, who have Brandt Clarke 🧊COLD and Erik Gustafsson on Injured Reserve. The Golden Knights also hold a dominant 4-0 season series lead against the Kings in their two head-to-head meetings, giving them a strong psychological and strategic edge. Neither team has a confirmed starting goalie, neutralizing that factor, but the Kings suffer from a poor home record (0.273 Win %) against an elite road team in Vegas (0.615 Away Win %), creating a substantial home-ice disadvantage for Los Angeles.
+Confidence Level: Medium, Units: 1u, Win Probability: 61%
+
+Players to Watch:
+- Jack Eichel (VGK): 9 pts in last 5 games 🔥HOT. He is the offensive engine for the Golden Knights and is currently in top form.
+- Mitch Marner (VGK): 6 pts in last 5 games 🔥HOT. Marner's playmaking continues to be a key asset for Vegas's attack.
+- Panarin, Artemi (LAK): 7 pts in last 5 games 🔥HOT. Panarin is a consistent threat for the Kings' offense despite the team's struggles.
+- Brandt Clarke (LAK): 0 pts in last 5 games 🧊COLD. His recent lack of production could hinder the Kings' offensive output.
+- Erik Gustafsson (LAK): 7 pts in last 5 games 🔥HOT. Gustafsson is currently injured but has been hot, and his absence limits the Kings' offensive depth.
+
+**Other Recommended Plays**
+
+NEW JERSEY DEVILS ML vs SAN JOSE SHARKS @ N/A
+The New Jersey Devils have an estimated 59% chance of winning this game, largely driven by superior player form and overall team strength. Although both teams lack confirmed goalies, the Devils' offensive firepower is highlighted by Jack Hughes 🔥HOT with 8 points in his last 5 games, Luke Hughes 🔥HOT with 7 points, and Connor Brown 🔥HOT with 5 points. In contrast, the Sharks rely heavily on Macklin Celebrini 🔥HOT but see key players like Will Smith and Jacob Trouba (Day-To-Day) struggling or cold. Despite no available recent team stats, New Jersey’s superior record (19-8-0, 0.704 pts %) compared to San Jose (12-15-2, 0.448 pts %) further underscores their advantage on home ice.
+Confidence Level: Medium, Units: 1u, Win Probability: 59%
+
+Players to Watch:
+- Hughes, Jack (NJD): 8 pts in last 5 games 🔥HOT. Hughes is an elite playmaker who consistently drives the Devils' offense.
+- Hughes, Luke (NJD): 7 pts in last 5 games 🔥HOT. Luke's recent offensive burst from the blueline is a significant boost for New Jersey.
+- Celebrini, Macklin (SJS): 8 pts in last 5 games 🔥HOT. Celebrini is the Sharks' offensive leader and will be crucial for any scoring opportunities.
+- Smith, Will (SJS): 1 pts in last 5 games 🧊COLD. Smith's subdued recent performance could limit San Jose's secondary scoring.
+- Trouba, Jacob (SJS): 1 pts in last 5 games 🧊COLD. Trouba, although Day-To-Day, has been struggling offensively, impacting the Sharks' defensive and offensive contributions.
+
+EDMONTON OILERS ML vs BUFFALO SABRES @ N/A
+The Edmonton Oilers are projected to win with an estimated probability of 57% against the Buffalo Sabres. Edmonton's top offensive talents, Connor McDavid 🔥HOT (7 pts in last 5 games), Leon Draisaitl 🔥HOT (6 pts), and Evan Bouchard 🔥HOT (9 pts), are all in excellent recent form, which is a significant factor in their favor. While Buffalo also has multiple hot players like Tage Thompson, Jack Quinn, and Rasmus Dahlin, Edmonton's star power and consistently high production levels give them the edge. Both teams lack confirmed starting goalies and there's no significant fatigue differential. The Oilers hold a standard home-ice advantage, further solidifying their position against a Sabres team with a slightly worse road record.
+Confidence Level: Medium, Units: 1u, Win Probability: 57%
+
+Players to Watch:
+- McDavid, Connor (EDM): 7 pts in last 5 games 🔥HOT. McDavid is arguably the league's best player and drives a huge portion of Edmonton's offense.
+- Draisaitl, Leon (EDM): 6 pts in last 5 games 🔥HOT. Draisaitl provides a potent one-two punch with McDavid, making the Oilers' top line formidable.
+- Thompson, Tage (BUF): 8 pts in last 5 games 🔥HOT. Thompson is a key offensive contributor for the Sabres and will need to produce to keep pace.
+- Dahlin, Rasmus (BUF): 10 pts in last 5 games 🔥HOT. Dahlin's incredible offensive surge from the blue line is vital for Buffalo's attack.
+- Nugent-Hopkins, Ryan (EDM): 1 pts in last 5 games 🧊COLD. His recent cool streak could impact the Oilers' secondary scoring depth.
+
+BOSTON BRUINS ML vs COLORADO AVALANCHE @ N/A
+The Boston Bruins hold an estimated 55% win probability against the Colorado Avalanche. Although both teams are without confirmed starting goalies, Boston benefits from home ice advantage and a generally strong overall season record (16-9-1, 0.635 pts %). The player form for both teams is affected by key injuries, with Boston missing David Pastrnak (Out) and Colorado without Nathan MacKinnon (Injured Reserve), largely neutralizing the impact of their numerous other 🔥HOT players like Boston's Morgan Geekie and Colorado's Cale Makar. Given these significant absences and the lack of recent game statistics or head-to-head data, Boston’s home ice becomes a slightly more influential factor in this closely matched contest.
+Confidence Level: Medium, Units: 1u, Win Probability: 55%
+
+Players to Watch:
+- Geekie, Morgan (BOS): 8 pts in last 5 games 🔥HOT. Geekie is stepping up in Pastrnak's absence to provide offensive punch for the Bruins.
+- Zacha, Pavel (BOS): 5 pts in last 5 games 🔥HOT. Zacha is contributing offensively and will need to continue his production tonight.
+- Makar, Cale (COL): 6 pts in last 5 games 🔥HOT. Makar is an elite defenseman who consistently contributes to Colorado's offense.
+- Nelson, Brock (COL): 10 pts in last 5 games 🔥HOT. Nelson is on an impressive scoring streak, making him a critical offensive player for the Avalanche.
+- MacKinnon, Nathan (COL): 5 pts in last 5 games 🔥HOT. Despite being injured, MacKinnon's long-term absence is a significant blow to the Avalanche's lineup.
