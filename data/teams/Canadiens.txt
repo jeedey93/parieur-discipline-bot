@@ -1,14 +1,14 @@
 ============================================================
 CANADIENS - LINEUP
-Last Updated: 2026-11-28 03:53 PM ET
+Last Updated: 2026-11-30 10:41 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Alex Newhook — Nick Suzuki — Ivan Demidov
 Line 2: Cole Caufield — Dylan Larkin — Juraj Slafkovsky
-Line 3: Zachary Bolduc — Phillip Danault — Alexandre Texier
-Line 4: Oliver Kapanen — Jake Evans — Owen Beck
+Line 3: Alexandre Texier — Phillip Danault — Jake Evans
+Line 4: Florian Xhekaj — Oliver Kapanen — Owen Beck
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,16 +18,16 @@ Pair 3: Arber Xhekaj — David Reinbacher
 
 GOALIES:
 ----------------------------------------
-  Jakub Dobes
   Jacob Fowler
+  Jakub Dobes
 
 SCRATCHED / INJURED:
 ----------------------------------------
   Brett Berard (scratched)
-  Florian Xhekaj (scratched)
   Chris Kreider (lower body) (injured)
   Josh Anderson (lower body) (injured)
   Mike Matheson (lower body) (injured)
   Kaiden Guhle (upper body) (injured)
+  Zachary Bolduc (undisclosed) (injured)
 
 ============================================================

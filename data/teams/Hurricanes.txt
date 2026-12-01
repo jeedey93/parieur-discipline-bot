@@ -1,14 +1,14 @@
 ============================================================
 HURRICANES - LINEUP
-Last Updated: 2026-11-28 03:53 PM ET
+Last Updated: 2026-11-30 10:41 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: William Carrier — Sebastian Aho — Andrei Svechnikov
-Line 2: Taylor Hall — Logan Stankoven — Jackson Blake
+Line 2: Taylor Hall — Mark Jankowski — Jackson Blake
 Line 3: Jordan Martinook — Jordan Staal — Seth Jarvis
-Line 4: Eric Robinson — Mark Jankowski — Nicolas Deslauriers
+Line 4: Eric Robinson — Jesperi Kotkaniemi — Nicolas Deslauriers
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,13 +18,13 @@ Pair 3: Shayne Gostisbehere — Alexander Nikishin
 
 GOALIES:
 ----------------------------------------
-  Pyotr Kochetkov
   Brandon Bussi
+  Pyotr Kochetkov
 
 SCRATCHED / INJURED:
 ----------------------------------------
   Juuso Valimaki (scratched)
-  Jesperi Kotkaniemi (scratched)
   Nikolaj Ehlers (lower body) (injured)
+  Logan Stankoven (undisclosed) (injured)
 
 ============================================================
