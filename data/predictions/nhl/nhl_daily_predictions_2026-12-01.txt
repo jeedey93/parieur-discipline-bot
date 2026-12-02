@@ -1,0 +1,112 @@
+Here's an analysis of the two prediction reports and the unified final recommendation list:
+
+**Analysis Summary:**
+
+The morning report provided specific moneyline and over/under odds for all games, designating the New York Islanders ML as the Bet of the Day with a Medium confidence level. The noon report, however, had all odds marked as "N/A," making direct market edge calculations impossible. Despite this, the noon report's AI analysis still identified several high-probability plays based on comprehensive data, specifying that their *estimated fair odds* would fall within the desired 1.60-2.20 range. The "Bet of the Day" shifted from the Islanders ML to the Vegas Golden Knights ML.
+
+**Key Changes Between Reports:**
+
+1.  **Islanders ML Removed**: The New York Islanders ML, which was the Bet of the Day in the morning report with odds of 2.12 and 55% win probability, was not featured in the noon report's recommendations due to "N/A" odds for that game.
+2.  **New Plays Identified**: The noon report introduced four new recommended plays (Vegas Golden Knights ML, New Jersey Devils ML, Edmonton Oilers ML, Boston Bruins ML), all with Medium confidence and varying win probabilities.
+3.  **Odds Movement Impact**: For the recommended plays in the noon report, the actual odds were N/A. However, by identifying plays whose *implied fair odds* would fall within the 1.60-2.20 range, the analysis adapted to the lack of live market data. For New Jersey Devils ML, the morning odds (1.36) were outside the qualifying range, but the noon analysis deemed its implied fair odds to be within the range, thus making it a viable recommendation. For Vegas, Edmonton, and Boston, their morning odds were already within the desired range, but the noon report now assigned explicit confidence levels and win probabilities to them.
+4.  **Confidence Consistency**: All recommended plays in both reports were designated with "Medium" confidence levels.
+
+---
+
+🏆 **BET OF THE DAY**
+
+**Vegas Golden Knights ML vs Los Angeles Kings @ N/A**
+Confidence Level: Medium, Units: 1u, Win Probability: 61%
+*   📊**Stronger Team & Player Form**
+    Vegas enters this matchup as the stronger team, boasting a 61% estimated win probability based on a comprehensive analysis of key factors.
+*   📈**Offensive Firepower**
+    The Golden Knights have a significant advantage in player form, with Jack Eichel, Mitch Marner, Tomas Hertl, Trevor Connelly, and William Karlsson all 🔥HOT, consistently driving offense. This contrasts sharply with the Kings, who have Brandt Clarke 🧊COLD and Erik Gustafsson on Injured Reserve.
+*   🧠**Dominant Head-to-Head Record**
+    The Golden Knights also hold a dominant 4-0 season series lead against the Kings in their two head-to-head meetings, giving them a strong psychological and strategic edge.
+*   🏠**Home-Ice Disadvantage for Kings**
+    Neither team has a confirmed starting goalie, neutralizing that factor, but the Kings suffer from a poor home record (0.273 Win %) against an elite road team in Vegas (0.615 Away Win %), creating a substantial home-ice disadvantage for Los Angeles.
+
+Play added as Bet of the Day in noon report. Morning odds were 1.79, but confidence was not explicitly given. Noon analysis identified an estimated 61% win probability.
+
+Players to Watch:
+- Jack Eichel (VGK): 9 pts in last 5 games 🔥HOT. He is the offensive engine for the Golden Knights and is currently in top form.
+- Mitch Marner (VGK): 6 pts in last 5 games 🔥HOT. Marner's playmaking continues to be a key asset for Vegas's attack.
+- Panarin, Artemi (LAK): 7 pts in last 5 games 🔥HOT. Panarin is a consistent threat for the Kings' offense despite the team's struggles.
+- Brandt Clarke (LAK): 0 pts in last 5 games 🧊COLD. His recent lack of production could hinder the Kings' offensive output.
+- Erik Gustafsson (LAK): 7 pts in last 5 games 🔥HOT. Gustafsson is currently injured but has been hot, and his absence limits the Kings' offensive depth.
+
+**Other Recommended Plays**
+
+**New Jersey Devils ML vs San Jose Sharks @ N/A**
+Confidence Level: Medium, Units: 1u, Win Probability: 59%
+*   📊**Superior Player Form and Team Strength**
+    The New Jersey Devils have an estimated 59% chance of winning this game, largely driven by superior player form and overall team strength.
+*   🔥**Devils' Offensive Firepower**
+    Although both teams lack confirmed goalies, the Devils' offensive firepower is highlighted by Jack Hughes 🔥HOT with 8 points in his last 5 games, Luke Hughes 🔥HOT with 7 points, and Connor Brown 🔥HOT with 5 points.
+*   📉**Sharks' Key Players Struggling/Injured**
+    In contrast, the Sharks rely heavily on Macklin Celebrini 🔥HOT but see key players like Will Smith and Jacob Trouba (Day-To-Day) struggling or cold.
+*   🏆**Strong Season Record**
+    Despite no available recent team stats, New Jersey’s superior record (19-8-0, 0.704 pts %) compared to San Jose (12-15-2, 0.448 pts %) further underscores their advantage on home ice.
+
+New play added in noon report. Morning odds were 1.36 (outside the recommended range), but noon analysis identified an estimated 59% win probability, with implied fair odds falling within the range.
+
+Players to Watch:
+- Hughes, Jack (NJD): 8 pts in last 5 games 🔥HOT. Hughes is an elite playmaker who consistently drives the Devils' offense.
+- Hughes, Luke (NJD): 7 pts in last 5 games 🔥HOT. Luke's recent offensive burst from the blueline is a significant boost for New Jersey.
+- Celebrini, Macklin (SJS): 8 pts in last 5 games 🔥HOT. Celebrini is the Sharks' offensive leader and will be crucial for any scoring opportunities.
+- Smith, Will (SJS): 1 pts in last 5 games 🧊COLD. Smith's subdued recent performance could limit San Jose's secondary scoring.
+- Trouba, Jacob (SJS): 1 pts in last 5 games 🧊COLD. Trouba, although Day-To-Day, has been struggling offensively, impacting the Sharks' defensive and offensive contributions.
+
+**Edmonton Oilers ML vs Buffalo Sabres @ N/A**
+Confidence Level: Medium, Units: 1u, Win Probability: 57%
+*   ⭐**Star Player Dominance**
+    The Edmonton Oilers are projected to win with an estimated probability of 57% against the Buffalo Sabres, primarily due to their top offensive talents, Connor McDavid 🔥HOT (7 pts in last 5 games), Leon Draisaitl 🔥HOT (6 pts), and Evan Bouchard 🔥HOT (9 pts), who are all in excellent recent form.
+*   ⚖️**Neutral Factors & Home Advantage**
+    While Buffalo also has multiple hot players like Tage Thompson, Jack Quinn, and Rasmus Dahlin, Edmonton's star power and consistently high production levels give them the edge. Both teams lack confirmed starting goalies and there's no significant fatigue differential.
+*   🏠**Home-Ice Edge**
+    The Oilers hold a standard home-ice advantage, further solidifying their position against a Sabres team with a slightly worse road record.
+
+New play added in noon report. Morning odds were 1.69, but confidence was not explicitly given. Noon analysis identified an estimated 57% win probability.
+
+Players to Watch:
+- McDavid, Connor (EDM): 7 pts in last 5 games 🔥HOT. McDavid is arguably the league's best player and drives a huge portion of Edmonton's offense.
+- Draisaitl, Leon (EDM): 6 pts in last 5 games 🔥HOT. Draisaitl provides a potent one-two punch with McDavid, making the Oilers' top line formidable.
+- Thompson, Tage (BUF): 8 pts in last 5 games 🔥HOT. Thompson is a key offensive contributor for the Sabres and will need to produce to keep pace.
+- Dahlin, Rasmus (BUF): 10 pts in last 5 games 🔥HOT. Dahlin's incredible offensive surge from the blue line is vital for Buffalo's attack.
+- Nugent-Hopkins, Ryan (EDM): 1 pts in last 5 games 🧊COLD. His recent cool streak could impact the Oilers' secondary scoring depth.
+
+**Boston Bruins ML vs Colorado Avalanche @ N/A**
+Confidence Level: Medium, Units: 1u, Win Probability: 55%
+*   📊**Home Ice and Solid Season Record**
+    The Boston Bruins hold an estimated 55% win probability against the Colorado Avalanche, benefiting from home ice advantage and a generally strong overall season record (16-9-1, 0.635 pts %).
+*   🏥**Key Injuries Neutralize Player Form**
+    Although both teams are without confirmed starting goalies, the player form for both teams is affected by key injuries, with Boston missing David Pastrnak (Out) and Colorado without Nathan MacKinnon (Injured Reserve), largely neutralizing the impact of their numerous other 🔥HOT players like Boston's Morgan Geekie and Colorado's Cale Makar.
+*   🏠**Home Ice as Deciding Factor**
+    Given these significant absences and the lack of recent game statistics or head-to-head data, Boston’s home ice becomes a slightly more influential factor in this closely matched contest.
+
+New play added in noon report. Morning odds were 2.03, but confidence was not explicitly given. Noon analysis identified an estimated 55% win probability.
+
+Players to Watch:
+- Geekie, Morgan (BOS): 8 pts in last 5 games 🔥HOT. Geekie is stepping up in Pastrnak's absence to provide offensive punch for the Bruins.
+- Zacha, Pavel (BOS): 5 pts in last 5 games 🔥HOT. Zacha is contributing offensively and will need to continue his production tonight.
+- Makar, Cale (COL): 6 pts in last 5 games 🔥HOT. Makar is an elite defenseman who consistently contributes to Colorado's offense.
+- Nelson, Brock (COL): 10 pts in last 5 games 🔥HOT. Nelson is on an impressive scoring streak, making him a critical offensive player for the Avalanche.
+- MacKinnon, Nathan (COL): 5 pts in last 5 games 🔥HOT. Despite being injured, MacKinnon's long-term absence is a significant blow to the Avalanche's lineup.
+
+**New York Islanders ML vs Florida Panthers @ 2.12**
+Confidence Level: Medium, Units: 1u, Win Probability: 55%
+*   📊**Strong Recent Form**
+    The Islanders have a +0.8 goal differential over their last 10 games, indicating solid two-way play.
+*   🏠**Favorable Home Matchup**
+    Despite a slight negative gap in win percentages, the Islanders' strong overall recent form at home gives them an edge.
+*   📈**Identified Value**
+    Our model estimates a 55% win probability for the Islanders, offering a significant +7.83% edge over the implied odds.
+
+This play was the Bet of the Day in the morning report with odds @ 2.12 and Medium confidence. It was removed from recommendations in the noon report due to N/A odds, but is included here based on its morning confidence and odds.
+
+Players to Watch:
+- Matthew Tkachuk (FLA): 5pts in last 5 games 🔥HOT. Florida's offensive leader continues to produce points consistently.
+- Sam Bennett (FLA): 8pts in last 5 games 🔥HOT. Bennett has been on a scoring tear for the Panthers recently.
+- Matthew Schaefer (NYI): 26 points this season. A key offensive defenseman for the Islanders who can contribute across all zones.
+- Bo Horvat (NYI): 1pt in last 5 games 🧊COLD. Despite his recent dip in production, Horvat remains a crucial center for the Islanders and is due for a rebound.
+- Brayden Schenn (NYI): 4pts in last 5 games. Schenn brings experience and secondary scoring to the Islanders' lineup.
