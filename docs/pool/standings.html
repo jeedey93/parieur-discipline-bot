@@ -2120,7 +2120,7 @@
       const homeRec = _teamRecords[homeAbbr];
       const recLabel = r => {
         if (!r) return '';
-        const streak = r.streak ? `<span style="font-size:0.68rem;color:${r.streak.startsWith('W')?'#4ade80':r.streak.startsWith('L')?'#f87171':'rgba(255,255,255,0.4)'};margin-left:4px;font-weight:700;">${r.streak}</span>` : '';
+        const streak = r.streak ? `<span style="font-size:0.68rem;color:${r.streak.startsWith('W')?'#4ade80':'#f87171'};margin-left:4px;font-weight:700;">${r.streak}</span>` : '';
         return `<div style="font-size:0.72rem;color:rgba(255,255,255,0.45);letter-spacing:0.5px;margin-top:2px;">${r.w}–${r.l}–${r.otl}${streak}</div>`;
       };
 
@@ -4783,7 +4783,8 @@
       const totalYtdHtml = totalYtd > 0
         ? `<span class="hist-ytd pos">+${totalYtd}</span>`
         : `<span class="hist-ytd zero">—</span>`;
-      const total    = rowData.reduce((s, r) => s + (typeof r.pts === 'number' ? r.pts : 0), 0);
+      const currentRows = rowData.filter(r => r.isCurrent);
+      const total = rowData.reduce((s, r) => s + (typeof r.pts === 'number' ? r.pts : 0), 0);
       const totalLive = currentRows.reduce((s, r) => s + (r.nhlId ? (_livePts[r.nhlId] ?? 0) : 0), 0);
       const totalLiveGP = currentRows.reduce((s, r) => s + (r.nhlId && _livePlayerIds.has(Number(r.nhlId)) ? 1 : 0), 0);
       const totalGP  = currentRows.reduce((s, r) => s + (r.gp || 0), 0);
