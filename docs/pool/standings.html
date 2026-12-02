@@ -1476,7 +1476,11 @@
           .gm-desktop-team-name { font-family: 'Bebas Neue', cursive; font-size: 2rem; letter-spacing: 3px; color: white; text-align: center; line-height: 1.1; }
           .gm-desktop-team-sog { font-size: 0.95rem; font-family: 'Barlow Condensed', sans-serif; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
           .gm-desktop-score-block { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0 3.5rem; flex-shrink: 0; }
-          .gm-desktop-score { font-family: 'Bebas Neue', cursive; font-size: 9.5rem; letter-spacing: 10px; color: white; line-height: 1; }
+          .gm-desktop-score { font-family: 'Bebas Neue', cursive; font-size: 9.5rem; letter-spacing: 10px; color: white; line-height: 1; display: flex; align-items: baseline; gap: 0.15em; }
+          .gm-desktop-score-num { transition: color 0.3s; }
+          .gm-desktop-score-num.leading { color: white; }
+          .gm-desktop-score-num.trailing { color: rgba(255,255,255,0.28); }
+          .gm-desktop-score-dash { font-size: 5rem; color: rgba(255,255,255,0.18); align-self: center; letter-spacing: 0; }
           .gm-desktop-time { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 3px; color: rgba(255,255,255,0.45); text-transform: uppercase; text-align: center; margin-top: 0.2rem; }
           .gm-desktop-score.future { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; color: rgba(255,255,255,0.35); letter-spacing: 1px; }
           /* Pool strip */
@@ -1487,7 +1491,7 @@
           /* Scoring: 2-col grid on wide modal */
           .gm-scoring { padding: 0 0 1.5rem; }
           .gm-scoring-title { font-size: 1.1rem; padding: 1.4rem 3rem 0.7rem; }
-          .gm-period-header { font-size: 0.85rem; padding: 7px 3rem; letter-spacing: 2px; }
+          .gm-period-header { font-size: 0.85rem; padding: 7px 3rem; letter-spacing: 2px; border-left-width: 4px; }
           .gm-goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
           .gm-goal-row { padding: 1rem 3rem; gap: 1.2rem; }
           .gm-goal-headshot { width: 64px; height: 64px; }
@@ -1516,7 +1520,7 @@
         /* Scoring summary */
         .gm-scoring { padding: 0 0 1.25rem; }
         .gm-scoring-title { font-size: 0.92rem; font-weight: 800; color: white; padding: 0.9rem 1.25rem 0.55rem; letter-spacing: 0.5px; text-transform: uppercase; }
-        .gm-period-header { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.03); padding: 6px 1.25rem; }
+        .gm-period-header { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.03); padding: 6px 1.25rem; border-left: 3px solid var(--gold); margin-top: 0.5rem; }
         .gm-goals-grid { display: block; }
         .gm-goal-row { display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
         .gm-goal-row:last-child { border-bottom: none; }
@@ -2135,7 +2139,7 @@
         const timeEl = isLive ? `<div class="gm-mob-time">${statusText}</div>` : '';
         const scoreEl = isFut
           ? `<div class="gm-mob-vs">VS</div>`
-          : `<div class="gm-mob-score-block"><div class="gm-mob-score">${awayScore}<span class="gm-mob-dash">–</span>${homeScore}</div>${timeEl}</div>`;
+          : `<div class="gm-mob-score-block"><div class="gm-mob-score"><span style="color:${awayLeading?'white':homeLeading?'rgba(255,255,255,0.28)':'white'}">${awayScore}</span><span class="gm-mob-dash">–</span><span style="color:${homeLeading?'white':awayLeading?'rgba(255,255,255,0.28)':'white'}">${homeScore}</span></div>${timeEl}</div>`;
         const awaySogEl = !isFut && awaySog !== null ? `<div class="gm-mob-sog">${awaySog} SOG</div>` : '';
         const homeSogEl = !isFut && homeSog !== null ? `<div class="gm-mob-sog">${homeSog} SOG</div>` : '';
         return `<div class="gm-mob-board">
@@ -2164,9 +2168,11 @@
         return `<div class="gm-desktop-team">${logoImg}<div class="gm-desktop-team-name">${fullName.trim()}</div>${recLabel(rec)}${sogEl}</div>`;
       };
       const desktopTimeEl = isLive ? `<div class="gm-desktop-time">${statusText}</div>` : '';
+      const awayLeading = !isFut && awayScore > homeScore;
+      const homeLeading = !isFut && homeScore > awayScore;
       const desktopScoreBlock = isFut
         ? `<div class="gm-desktop-score-block"><div class="gm-desktop-score future">${statusText}</div></div>`
-        : `<div class="gm-desktop-score-block"><div class="gm-desktop-score">${awayScore} – ${homeScore}</div>${desktopTimeEl}</div>`;
+        : `<div class="gm-desktop-score-block"><div class="gm-desktop-score"><span class="gm-desktop-score-num${awayLeading?' leading':homeLeading?' trailing':''}">${awayScore}</span><span class="gm-desktop-score-dash">–</span><span class="gm-desktop-score-num${homeLeading?' leading':awayLeading?' trailing':''}">${homeScore}</span></div>${desktopTimeEl}</div>`;
       const desktopScoreboard = `<div class="gm-teams-desktop">${desktopTeam(awayLogo, awayFullName, awaySog, awayRec)}${desktopScoreBlock}${desktopTeam(homeLogo, homeFullName, homeSog, homeRec)}</div>`;
 
       // ── Pool strip ──
