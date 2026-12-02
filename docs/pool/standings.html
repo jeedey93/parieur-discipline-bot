@@ -579,8 +579,9 @@
           display: inline-flex; align-items: center; gap: 6px;
           font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem;
           font-weight: 700; letter-spacing: 0.5px; color: var(--gold);
-          background: none; border: none; cursor: pointer; padding: 0;
-          margin-bottom: 1rem; opacity: 0.85;
+          background: rgba(255,184,28,0.08); border: 1px solid rgba(255,184,28,0.2);
+          border-radius: 8px; cursor: pointer; padding: 6px 12px;
+          margin-bottom: 1rem; opacity: 0.9;
         }
         .detail-back-btn:hover { opacity: 1; }
         .detail-back-btn svg { width: 16px; height: 16px; }
@@ -1720,6 +1721,7 @@
     let _livePtsDate = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' }); // date _livePts belongs to
     let _liveTimer = null;
     let _liveActive = false;
+    let _teamRecords = {}; // abbrev → { w, l, otl } — loaded once on first game modal open
     let _currentModalData = null; // set by showPlayerModal, read by sharePlayerCard
     let _anyGameLive = false; // true when at least one game is in progress
 
@@ -2043,6 +2045,20 @@
       modal.classList.add('show');
       content.innerHTML = '<div class="gm-loading">Loading…</div>';
 
+      // Fetch team records once
+      if (!Object.keys(_teamRecords).length) {
+        try {
+          const sr = await fetch(`${NHL_PROXY}?path=/v1/standings/now`);
+          if (sr.ok) {
+            const sd = await sr.json();
+            (sd.standings || []).forEach(s => {
+              const abbr = s.teamAbbrev?.default || s.teamAbbrev;
+              if (abbr) _teamRecords[abbr] = { w: s.wins ?? 0, l: s.losses ?? 0, otl: s.otLosses ?? 0, streak: s.streakCode && s.streakCount ? `${s.streakCode}${s.streakCount}` : null };
+            });
+          }
+        } catch(_) {}
+      }
+
       // Fetch play-by-play for goal detail + headshots
       let pbp = null;
       try {
@@ -2100,6 +2116,14 @@
         statusBarHtml = `<div class="gm-statusbar"><span>Upcoming</span><span>${statusText}</span></div>`;
       }
 
+      const awayRec = _teamRecords[awayAbbr];
+      const homeRec = _teamRecords[homeAbbr];
+      const recLabel = r => {
+        if (!r) return '';
+        const streak = r.streak ? `<span style="font-size:0.68rem;color:${r.streak.startsWith('W')?'#4ade80':r.streak.startsWith('L')?'#f87171':'rgba(255,255,255,0.4)'};margin-left:4px;font-weight:700;">${r.streak}</span>` : '';
+        return `<div style="font-size:0.72rem;color:rgba(255,255,255,0.45);letter-spacing:0.5px;margin-top:2px;">${r.w}–${r.l}–${r.otl}${streak}</div>`;
+      };
+
       // ── Mobile scoreboard: both teams in one compact row ──
       const mobileScoreboard = (() => {
         const awayLogoImg = awayLogo
@@ -2118,30 +2142,32 @@
           <div class="gm-mob-team away">
             ${awayLogoImg}
             <div class="gm-mob-name">${awayFullName.trim()}</div>
+            ${recLabel(awayRec)}
             ${awaySogEl}
           </div>
           ${scoreEl}
           <div class="gm-mob-team home">
             ${homeLogoImg}
             <div class="gm-mob-name">${homeFullName.trim()}</div>
+            ${recLabel(homeRec)}
             ${homeSogEl}
           </div>
         </div>`;
       })();
 
       // Desktop scoreboard: side-by-side with big centred score
-      const desktopTeam = (logo, fullName, sog) => {
+      const desktopTeam = (logo, fullName, sog, rec) => {
         const logoImg = logo
           ? `<img class="gm-desktop-team-logo" src="/api/nhl-schedule?img=${encodeURIComponent(logo)}" alt="" onerror="this.style.display='none'">`
           : `<div style="width:80px;height:80px"></div>`;
         const sogEl = !isFut && sog !== null ? `<div class="gm-desktop-team-sog">${sog} SOG</div>` : '';
-        return `<div class="gm-desktop-team">${logoImg}<div class="gm-desktop-team-name">${fullName.trim()}</div>${sogEl}</div>`;
+        return `<div class="gm-desktop-team">${logoImg}<div class="gm-desktop-team-name">${fullName.trim()}</div>${recLabel(rec)}${sogEl}</div>`;
       };
       const desktopTimeEl = isLive ? `<div class="gm-desktop-time">${statusText}</div>` : '';
       const desktopScoreBlock = isFut
         ? `<div class="gm-desktop-score-block"><div class="gm-desktop-score future">${statusText}</div></div>`
         : `<div class="gm-desktop-score-block"><div class="gm-desktop-score">${awayScore} – ${homeScore}</div>${desktopTimeEl}</div>`;
-      const desktopScoreboard = `<div class="gm-teams-desktop">${desktopTeam(awayLogo, awayFullName, awaySog)}${desktopScoreBlock}${desktopTeam(homeLogo, homeFullName, homeSog)}</div>`;
+      const desktopScoreboard = `<div class="gm-teams-desktop">${desktopTeam(awayLogo, awayFullName, awaySog, awayRec)}${desktopScoreBlock}${desktopTeam(homeLogo, homeFullName, homeSog, homeRec)}</div>`;
 
       // ── Pool strip ──
       const NHL_COLORS = {
@@ -4229,7 +4255,7 @@
         const hasLiveGame = [...rp.F, ...rp.D, ...rp.G].filter(Boolean).some(p => p.nhl_player_id && _livePlayerIds.has(Number(p.nhl_player_id)));
         const liveBadge = hasLiveGame
           ? `<span class="live-badge"><span class="live-badge-dot"></span>${livePtsTeam > 0 ? '+' + livePtsTeam : ''}</span>`
-          : (livePtsTeam > 0 ? `<span class="live-badge">+${livePtsTeam}</span>` : '');
+          : (livePtsTeam > 0 ? `<span class="live-badge"><span class="live-badge-dot"></span>+${livePtsTeam}</span>` : '');
         const ytdCls = ytd > 0 ? 'pos' : 'zero';
         const ytdLabel = ytd > 0 ? `+${ytd}` : '—';
         const tonightHtml = teamsPlayingToday.size > 0
@@ -4264,7 +4290,7 @@
           ${hdr('pts', 'Total')}
           ${hdr('ppg', 'PPG', ' lb-col-hide-mobile')}
           ${hdr('tonight', '🏒', '', 'color:var(--gold);opacity:0.7')}
-          ${hdr('ytd', 'Ytd', '', 'color:var(--green);opacity:0.7')}
+          ${hdr('ytd', 'Yest', '', 'color:var(--green);opacity:0.7')}
           ${hdr('gap', 'Gap', ' lb-col-hide-mobile')}
         </div>
         ${rowsHtml}
@@ -4572,7 +4598,7 @@
             <div class="lb-col-label hist-g-hide-mobile" style="color:rgba(255,255,255,0.4)" title="Shutouts">SO</div>
             <div class="lb-col-label hist-g-show-mobile" style="color:rgba(255,255,255,0.4)" title="Points per games played">PPG</div>
           ` : `<div class="lb-col-label" style="color:rgba(255,255,255,0.4)" title="Points per games played">PPG</div>`}
-          <div class="lb-col-label" style="color:var(--green);opacity:0.7" title="Points scored yesterday">Ytd</div>
+          <div class="lb-col-label" style="color:var(--green);opacity:0.7" title="Points scored yesterday">Yest</div>
         </div>`;
 
       // Build data objects for all rows so we can sort before rendering
@@ -4753,7 +4779,10 @@
         </div>`;
       });
 
-      const currentRows = rowData.filter(r => r.isCurrent);
+      const totalYtd = mergedRowData.filter(r => r.isCurrent).reduce((s, r) => s + (r.ytd || 0), 0);
+      const totalYtdHtml = totalYtd > 0
+        ? `<span class="hist-ytd pos">+${totalYtd}</span>`
+        : `<span class="hist-ytd zero">—</span>`;
       const total    = rowData.reduce((s, r) => s + (typeof r.pts === 'number' ? r.pts : 0), 0);
       const totalLive = currentRows.reduce((s, r) => s + (r.nhlId ? (_livePts[r.nhlId] ?? 0) : 0), 0);
       const totalLiveGP = currentRows.reduce((s, r) => s + (r.nhlId && _livePlayerIds.has(Number(r.nhlId)) ? 1 : 0), 0);
@@ -4792,7 +4821,7 @@
             <div class="hist-pts total">${totalDisplay}</div>
             <span class="hist-stat" style="color:rgba(255,255,255,0.4);font-size:0.78rem">${avgPPG}</span>
           `}
-          <div></div>
+          ${totalYtdHtml}
         </div>
       </div>`;
     }
