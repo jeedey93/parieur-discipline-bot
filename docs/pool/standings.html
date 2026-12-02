@@ -4193,6 +4193,9 @@
       // Re-compute visual rank from sorted order (live pts included in r.pts)
       const ptsSorted = [...rowData].sort((a, b) => b.pts - a.pts);
       const ptsRankOf = id => ptsSorted.findIndex(r => r.t.id === id) + 1;
+      // Prev-day rank derived from snapshot pts (same ordering logic, avoids stored rank drift)
+      const prevSnapEntries = Object.entries(_prevDaySnapshot).sort((a, b) => b[1].pts - a[1].pts);
+      const prevRankOf = id => { const i = prevSnapEntries.findIndex(([tid]) => tid === id); return i >= 0 ? i + 1 : null; };
 
       const ind = c => {
         if (c !== col) return '';
@@ -4212,8 +4215,7 @@
           : `<span class="lb-rank-num">${rankNum}</span>`;
         const tierCls = rankNum <= 3 ? ` rank-${rankNum}` : '';
         const isActive = t.id === activeTeamId;
-        const snapEntry = _prevDaySnapshot[t.id];
-        const prevRank = snapEntry?.rank ?? null;
+        const prevRank = prevRankOf(t.id);
         let rankChangeBadge = '';
         if (prevRank && prevRank !== rankNum) {
           const diff = prevRank - rankNum;
