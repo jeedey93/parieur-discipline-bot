@@ -63,9 +63,10 @@ jobs:
           elif [ "$SCHEDULE" = "0 13 * * *" ]; then
             echo "time=3pm" >> $GITHUB_OUTPUT
           else
-            # Fallback: hour-based guess (UTC)
+            # Fallback: hour-based guess (UTC). 7am cron = 0 4 UTC, 3pm cron = 0 13 UTC.
+            # Use midpoint (8) to handle queue delays: anything before 13 UTC is the morning run.
             HOUR=$(date -u +%H)
-            if [ "$HOUR" -lt 11 ]; then
+            if [ "$HOUR" -lt 13 ]; then
               echo "time=7am" >> $GITHUB_OUTPUT
             else
               echo "time=3pm" >> $GITHUB_OUTPUT
