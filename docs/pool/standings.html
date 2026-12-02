@@ -1472,7 +1472,7 @@
           /* Scoreboard: side-by-side on desktop */
           .gm-teams-desktop { display: flex; align-items: center; padding: 3rem 4rem 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); gap: 0; }
           .gm-desktop-team { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-          .gm-desktop-team-logo { width: 140px; height: 140px; object-fit: contain; }
+          .gm-desktop-team-logo { width: 140px; height: 140px; object-fit: contain; filter: drop-shadow(0 4px 20px rgba(0,0,0,0.5)); }
           .gm-desktop-team-name { font-family: 'Bebas Neue', cursive; font-size: 2rem; letter-spacing: 3px; color: white; text-align: center; line-height: 1.1; }
           .gm-desktop-team-sog { font-size: 0.95rem; font-family: 'Barlow Condensed', sans-serif; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
           .gm-desktop-score-block { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0 3.5rem; flex-shrink: 0; }
@@ -1508,21 +1508,24 @@
         .gm-sheet { position: relative; }
         /* Status bar */
         .gm-statusbar { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.75rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); text-transform: uppercase; }
-        .gm-statusbar .live-dot::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: middle; animation: pulse 1.5s infinite; }
+        .gm-statusbar .live-dot { display: inline-flex; align-items: center; gap: 6px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); color: var(--green); border-radius: 20px; padding: 2px 10px 2px 7px; letter-spacing: 1px; }
+        .gm-statusbar .live-dot::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; flex-shrink: 0; }
         /* Pool impact strip */
         .gm-pool-strip { padding: 0.65rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
         .gm-pool-group { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
         .gm-pool-team-logo { width: 20px; height: 20px; object-fit: contain; opacity: 0.75; flex-shrink: 0; }
         .gm-pool-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.1); flex-shrink: 0; margin: 0 0.15rem; align-self: center; }
-        .gm-pool-badge { font-size: 0.78rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; padding: 3px 9px; border-radius: 5px; border: 1px solid; white-space: nowrap; color: rgba(255,255,255,0.65); }
-        .gm-pool-badge.scoring { color: white; }
+        .gm-pool-badge { font-size: 0.78rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; padding: 3px 9px; border-radius: 5px; border: 1px solid; white-space: nowrap; color: rgba(255,255,255,0.65); transition: box-shadow 0.2s, border-color 0.2s; }
+        .gm-pool-badge.scoring { color: white; border-color: rgba(34,197,94,0.5) !important; background: rgba(34,197,94,0.08) !important; box-shadow: 0 0 8px rgba(34,197,94,0.2); }
         .gm-pool-badge.scoring strong { color: var(--green); font-weight: 700; }
         /* Scoring summary */
         .gm-scoring { padding: 0 0 1.25rem; }
-        .gm-scoring-title { font-size: 0.92rem; font-weight: 800; color: white; padding: 0.9rem 1.25rem 0.55rem; letter-spacing: 0.5px; text-transform: uppercase; }
+        .gm-scoring-title { font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.5); padding: 0.9rem 1.25rem 0.55rem; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 0.75rem; }
+        .gm-scoring-title::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
         .gm-period-header { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.03); padding: 6px 1.25rem; border-left: 3px solid var(--gold); margin-top: 0.5rem; }
         .gm-goals-grid { display: block; }
         .gm-goal-row { display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .gm-goal-row.pool-goal { background: rgba(34,197,94,0.05); border-left: 3px solid rgba(34,197,94,0.4); padding-left: calc(1.25rem - 3px); }
         .gm-goal-row:last-child { border-bottom: none; }
         .gm-goal-headshot { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,0.05); flex-shrink: 0; }
         .gm-goal-team-logo { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; opacity: 0.9; }
@@ -1536,7 +1539,7 @@
         /* Mobile scoreboard */
         .gm-mob-board { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.25rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); gap: 0.5rem; }
         .gm-mob-team { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; flex: 1; }
-        .gm-mob-team .gm-team-logo { width: 52px; height: 52px; }
+        .gm-mob-team .gm-team-logo { width: 52px; height: 52px; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5)); }
         .gm-mob-name { font-family: 'Bebas Neue', cursive; font-size: 1.1rem; letter-spacing: 1.5px; color: white; text-align: center; line-height: 1.1; }
         .gm-mob-sog { font-size: 0.68rem; font-family: 'Barlow Condensed', sans-serif; color: rgba(255,255,255,0.3); letter-spacing: 0.5px; }
         .gm-mob-score-block { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; flex-shrink: 0; min-width: 120px; }
@@ -2253,7 +2256,7 @@
                 ? `<img class="gm-goal-team-logo" src="https://assets.nhle.com/logos/nhl/svg/${teamAbbrev}_dark.svg" alt="${teamAbbrev}">`
                 : '';
 
-              periodRows += `<div class="gm-goal-row">
+              periodRows += `<div class="gm-goal-row${(isPoolScorer||isPoolA1||isPoolA2)?' pool-goal':''}">
                 ${headshotImg}
                 ${teamLogoImg}
                 <div class="gm-goal-info">
