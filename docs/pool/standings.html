@@ -2131,6 +2131,9 @@
         return `<div style="font-size:0.72rem;color:rgba(255,255,255,0.45);letter-spacing:0.5px;margin-top:2px;">${r.w}–${r.l}–${r.otl}${streak}</div>`;
       };
 
+      const awayLeading = !isFut && awayScore > homeScore;
+      const homeLeading = !isFut && homeScore > awayScore;
+
       // ── Mobile scoreboard: both teams in one compact row ──
       const mobileScoreboard = (() => {
         const awayLogoImg = awayLogo
@@ -2171,8 +2174,6 @@
         return `<div class="gm-desktop-team">${logoImg}<div class="gm-desktop-team-name">${fullName.trim()}</div>${recLabel(rec)}${sogEl}</div>`;
       };
       const desktopTimeEl = isLive ? `<div class="gm-desktop-time">${statusText}</div>` : '';
-      const awayLeading = !isFut && awayScore > homeScore;
-      const homeLeading = !isFut && homeScore > awayScore;
       const desktopScoreBlock = isFut
         ? `<div class="gm-desktop-score-block"><div class="gm-desktop-score future">${statusText}</div></div>`
         : `<div class="gm-desktop-score-block"><div class="gm-desktop-score"><span class="gm-desktop-score-num${awayLeading?' leading':homeLeading?' trailing':''}">${awayScore}</span><span class="gm-desktop-score-dash">–</span><span class="gm-desktop-score-num${homeLeading?' leading':awayLeading?' trailing':''}">${homeScore}</span></div>${desktopTimeEl}</div>`;
