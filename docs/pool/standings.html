@@ -4226,11 +4226,12 @@
       };
       rowData.sort((a, b) => dir * (colVal(a) - colVal(b)));
 
-      // Re-compute visual rank from sorted order (live pts included in r.pts)
+      // Visual rank from live pts (for display number and crown)
       const ptsSorted = [...rowData].sort((a, b) => b.pts - a.pts);
       const ptsRankOf = id => ptsSorted.findIndex(r => r.t.id === id) + 1;
-      // Prev-day rank from stored rank field in snapshot (most reliable — avoids pts drift between snapshot and live calc)
-      const prevRankOf = id => _prevDaySnapshot[id]?.rank ?? null;
+      // Rank arrows: compare stored snapshot ranks (both from same scoring system)
+      const todayRankOf  = id => _lastSnapshot[id]?.rank    ?? null;
+      const prevRankOf   = id => _prevDaySnapshot[id]?.rank ?? null;
 
       const ind = c => {
         if (c !== col) return '';
@@ -4250,14 +4251,15 @@
           : `<span class="lb-rank-num">${rankNum}</span>`;
         const tierCls = rankNum <= 3 ? ` rank-${rankNum}` : '';
         const isActive = t.id === activeTeamId;
-        const prevRank = prevRankOf(t.id);
+        const todayRank = todayRankOf(t.id);
+        const prevRank  = prevRankOf(t.id);
         let rankChangeBadge = '';
-        if (prevRank && prevRank !== rankNum) {
-          const diff = prevRank - rankNum;
+        if (todayRank && prevRank && prevRank !== todayRank) {
+          const diff = prevRank - todayRank;
           rankChangeBadge = diff > 0
             ? `<div class="rank-change up">▲${diff}</div>`
             : `<div class="rank-change down">▼${Math.abs(diff)}</div>`;
-        } else if (prevRank) {
+        } else if (todayRank && prevRank) {
           rankChangeBadge = `<div class="rank-change same">—</div>`;
         }
         const rp = rosterPlayers(t.roster);
