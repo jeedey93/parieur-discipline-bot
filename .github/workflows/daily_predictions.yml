@@ -13,8 +13,8 @@ on:
           - 7am
           - 3pm
   schedule:
-    - cron: '0 4 * * *'   # targets ~7am Montreal (EST=UTC-5, ~8h queue delay)
-    - cron: '0 13 * * *'  # targets ~3pm Montreal (EST=UTC-5, ~8h queue delay)
+    - cron: '0 10 * * *'   # 7am run: 10am UTC = 5am EST + ~2h queue delay ≈ 7am EST
+    - cron: '0 18 * * *'   # 3pm run: 6pm UTC = 1pm EST + ~2h queue delay ≈ 3pm EST
 
 jobs:
   run-dual-predictions:
@@ -58,9 +58,9 @@ jobs:
           SCHEDULE="${{ github.event.schedule }}"
           if [ -n "$FORCE" ]; then
             echo "time=$FORCE" >> $GITHUB_OUTPUT
-          elif [ "$SCHEDULE" = "0 4 * * *" ]; then
+          elif [ "$SCHEDULE" = "0 10 * * *" ]; then
             echo "time=7am" >> $GITHUB_OUTPUT
-          elif [ "$SCHEDULE" = "0 13 * * *" ]; then
+          elif [ "$SCHEDULE" = "0 18 * * *" ]; then
             echo "time=3pm" >> $GITHUB_OUTPUT
           else
             # Fallback: hour-based guess (UTC). 7am cron = 0 4 UTC, 3pm cron = 0 13 UTC.
