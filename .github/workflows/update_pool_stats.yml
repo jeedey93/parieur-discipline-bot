@@ -3,7 +3,7 @@ name: Update Pool Player Stats
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 4 * * *'  # 4am UTC = 11pm EST + ~7h queue delay ≈ 6am EST
+    - cron: '0 0 * * *'  # midnight UTC = 7pm EST + ~5h queue delay ≈ 5am EST
 
 jobs:
   update-stats:
