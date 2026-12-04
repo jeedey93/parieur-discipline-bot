@@ -13,8 +13,8 @@ on:
           - 7am
           - 3pm
   schedule:
-    - cron: '0 10 * * *'   # 7am run: 10am UTC = 5am EST + ~2h queue delay ≈ 7am EST
-    - cron: '0 18 * * *'   # 3pm run: 6pm UTC = 1pm EST + ~2h queue delay ≈ 3pm EST
+    - cron: '0 12 * * *'   # 7am run: 12pm UTC = 7am EST
+    - cron: '0 20 * * *'   # 3pm run: 8pm UTC = 3pm EST
 
 jobs:
   run-dual-predictions:
