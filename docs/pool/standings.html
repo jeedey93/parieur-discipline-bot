@@ -2113,6 +2113,36 @@
         };
       });
 
+      // Build roster map with headshots from play-by-play
+      const rosterMap = {}; // playerId → { name, headshot, teamAbbrev }
+      (pbp?.rosterSpots || []).forEach(p => {
+        rosterMap[p.playerId] = {
+          name: (p.firstName?.default || '') + ' ' + (p.lastName?.default || ''),
+          headshot: p.headshot || null,
+          teamAbbrev: teamIdToAbbrev[p.teamId] || '',
+        };
+      });
+
+      // Extract starting goalie per side (most TOI = starter/current)
+      const toiSecs = t => { const [m, s] = (t || '0:00').split(':').map(Number); return (m||0)*60+(s||0); };
+      const getStartingGoalie = side => {
+        const goalies = (bs?.playerByGameStats?.[side]?.goalies || []).filter(g => toiSecs(g.toi) > 0);
+        if (!goalies.length) return null;
+        const g = goalies.reduce((best, g) => toiSecs(g.toi) >= toiSecs(best.toi) ? g : best);
+        const info = rosterMap[g.playerId] || {};
+        const lastName = (info.name || '').split(' ').slice(1).join(' ') || info.name || `#${g.sweaterNumber||'?'}`;
+        const sv = g.saveShotsAgainst || '';  // e.g. "24/26"
+        const isPool = poolIds.has(Number(g.playerId));
+        return { name: lastName, sv, isPool, headshot: info.headshot };
+      };
+      const awayGoalie = !isFut ? getStartingGoalie('awayTeam') : null;
+      const homeGoalie = !isFut ? getStartingGoalie('homeTeam') : null;
+      const goalieHtml = g => {
+        if (!g) return '';
+        const svEl = g.sv ? `<span style="font-size:0.65rem;color:rgba(255,255,255,0.35);margin-left:5px;">${g.sv}</span>` : '';
+        return `<div style="font-size:0.72rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.5px;margin-top:3px;color:${g.isPool?'var(--green)':'rgba(255,255,255,0.5)'};">🥅 ${g.name}${svEl}</div>`;
+      };
+
       // ── Status bar ──
       let statusBarHtml = '';
       if (isLive) {
@@ -2153,6 +2183,7 @@
             ${awayLogoImg}
             <div class="gm-mob-name">${awayFullName.trim()}</div>
             ${recLabel(awayRec)}
+            ${goalieHtml(awayGoalie)}
             ${awaySogEl}
           </div>
           ${scoreEl}
@@ -2160,24 +2191,25 @@
             ${homeLogoImg}
             <div class="gm-mob-name">${homeFullName.trim()}</div>
             ${recLabel(homeRec)}
+            ${goalieHtml(homeGoalie)}
             ${homeSogEl}
           </div>
         </div>`;
       })();
 
       // Desktop scoreboard: side-by-side with big centred score
-      const desktopTeam = (logo, fullName, sog, rec) => {
+      const desktopTeam = (logo, fullName, sog, rec, goalie) => {
         const logoImg = logo
           ? `<img class="gm-desktop-team-logo" src="/api/nhl-schedule?img=${encodeURIComponent(logo)}" alt="" onerror="this.style.display='none'">`
           : `<div style="width:80px;height:80px"></div>`;
         const sogEl = !isFut && sog !== null ? `<div class="gm-desktop-team-sog">${sog} SOG</div>` : '';
-        return `<div class="gm-desktop-team">${logoImg}<div class="gm-desktop-team-name">${fullName.trim()}</div>${recLabel(rec)}${sogEl}</div>`;
+        return `<div class="gm-desktop-team">${logoImg}<div class="gm-desktop-team-name">${fullName.trim()}</div>${recLabel(rec)}${goalieHtml(goalie)}${sogEl}</div>`;
       };
       const desktopTimeEl = isLive ? `<div class="gm-desktop-time">${statusText}</div>` : '';
       const desktopScoreBlock = isFut
         ? `<div class="gm-desktop-score-block"><div class="gm-desktop-score future">${statusText}</div></div>`
         : `<div class="gm-desktop-score-block"><div class="gm-desktop-score"><span class="gm-desktop-score-num${awayLeading?' leading':homeLeading?' trailing':''}">${awayScore}</span><span class="gm-desktop-score-dash">–</span><span class="gm-desktop-score-num${homeLeading?' leading':awayLeading?' trailing':''}">${homeScore}</span></div>${desktopTimeEl}</div>`;
-      const desktopScoreboard = `<div class="gm-teams-desktop">${desktopTeam(awayLogo, awayFullName, awaySog, awayRec)}${desktopScoreBlock}${desktopTeam(homeLogo, homeFullName, homeSog, homeRec)}</div>`;
+      const desktopScoreboard = `<div class="gm-teams-desktop">${desktopTeam(awayLogo, awayFullName, awaySog, awayRec, awayGoalie)}${desktopScoreBlock}${desktopTeam(homeLogo, homeFullName, homeSog, homeRec, homeGoalie)}</div>`;
 
       // ── Pool strip ──
       const NHL_COLORS = {
