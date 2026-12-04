@@ -1,20 +1,20 @@
 ============================================================
 BRUINS - LINEUP
-Last Updated: 2026-12-01 06:41 PM ET
+Last Updated: 2026-12-04 04:50 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: JJ Peterka — Matthew Poitras — Morgan Geekie
-Line 2: Casey Mittelstadt — Pavel Zacha — James Hagens
-Line 3: Marat Khusnutdinov — Fraser Minten — Riley Duran
+Line 1: Casey Mittelstadt — Pavel Zacha — David Pastrnak
+Line 2: JJ Peterka — Fraser Minten — Morgan Geekie
+Line 3: Marat Khusnutdinov — Matthew Poitras — James Hagens
 Line 4: Tanner Jeannot — Sean Kuraly — Mark Kastelic
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Jonathan Aspirot — Charlie McAvoy
-Pair 2: Nikita Zadorov — Will Borgen
-Pair 3: Hampus Lindholm — Mason Lohrei
+Pair 1: Hampus Lindholm — Charlie McAvoy
+Pair 2: Nikita Zadorov — Connor Clifton
+Pair 3: Mason Lohrei — Will Borgen
 
 GOALIES:
 ----------------------------------------
@@ -24,8 +24,8 @@ GOALIES:
 SCRATCHED / INJURED:
 ----------------------------------------
   Frederic Brunet (scratched)
-  Connor Clifton (scratched)
-  David Pastrnak (lower body) (injured)
+  Riley Duran (scratched)
+  Jonathan Aspirot (scratched)
   Elias Lindholm (hand) (injured)
 
 ============================================================

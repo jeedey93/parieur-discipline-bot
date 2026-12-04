@@ -1,6 +1,6 @@
 ============================================================
 PENGUINS - LINEUP
-Last Updated: 2026-11-30 10:41 PM ET
+Last Updated: 2026-12-04 04:50 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -12,20 +12,20 @@ Line 4: Connor Dewar — Blake Lizotte — Atley Calvert
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Erik Karlsson — Kaedan Korczak
-Pair 2: Samuel Girard — Trevor van Riemsdyk
-Pair 3: Declan Carlile — Kris Letang
+Pair 1: Trevor van Riemsdyk — Erik Karlsson
+Pair 2: Samuel Girard — Kaedan Korczak
+Pair 3: Spencer Stastney — Kris Letang
 
 GOALIES:
 ----------------------------------------
-  Sergei Murashov
   Arturs Silovs
+  Sergei Murashov
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Spencer Stastney (scratched)
   Justin Brazeau (scratched)
   Avery Hayes (scratched)
+  Declan Carlile (scratched)
   Ryan Graves (knee) (injured)
   Elmer Soderblom (upper body) (injured)
   Nick Robertson (lower body) (injured)

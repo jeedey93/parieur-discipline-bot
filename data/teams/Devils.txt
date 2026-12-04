@@ -1,14 +1,14 @@
 ============================================================
 DEVILS - LINEUP
-Last Updated: 2026-12-01 06:41 PM ET
+Last Updated: 2026-12-04 04:50 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Timo Meier — Jack Hughes — Connor Brown
-Line 2: Arseny Gritsyuk — Nico Hischier — Jesper Bratt
-Line 3: Stefan Noesen — Evan Rodrigues — Luke Evangelista
-Line 4: Amadeus Lombardi — Cody Glass — Jesper Boqvist
+Line 2: Arseny Gritsyuk — Nico Hischier — Luke Evangelista
+Line 3: Jesper Boqvist — Cody Glass — Evan Rodrigues
+Line 4: Stefan Noesen — Riley Tufte — Lenni Hameenaho
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -24,7 +24,10 @@ GOALIES:
 SCRATCHED / INJURED:
 ----------------------------------------
   Vladislav Kolyachonok (scratched)
+  Brenden Dillon (scratched)
   Anthony Mantha (throat) (injured)
   Johnathan Kovacevic (ankle) (injured)
+  Jesper Bratt (face) (injured)
+  Amadeus Lombardi (head) (injured)
 
 ============================================================

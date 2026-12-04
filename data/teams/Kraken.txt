@@ -1,6 +1,6 @@
 ============================================================
 KRAKEN - LINEUP
-Last Updated: 2026-12-01 06:41 PM ET
+Last Updated: 2026-12-04 04:50 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -8,7 +8,7 @@ FORWARD LINES:
 Line 1: Kaapo Kakko — Matty Beniers — Mackie Samoskevich
 Line 2: Ryan Winterton — Chandler Stephenson — Jordan Eberle
 Line 3: Jani Nyman — Frederick Gaudreau — Matthew Wood
-Line 4: Jacob Melanson — Ben Meyers — Curtis Douglas
+Line 4: Jacob Melanson — Ben Meyers — Jagger Firkus
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -25,7 +25,7 @@ SCRATCHED / INJURED:
 ----------------------------------------
   Cale Fleury (scratched)
   Ville Ottavainen (scratched)
-  Jagger Firkus (scratched)
+  Curtis Douglas (scratched)
   Jared McCann (lower body) (injured)
   Philipp Grubauer (upper body) (injured)
   Berkly Catton (lower body) (injured)
