@@ -949,7 +949,7 @@
   }
 
   let allPlayers=[], teams=[], activeTeamId=null;
-  let _scoring={ f_points:1, d_goals:2, d_assists:1, g_wins:2, g_shutouts:3 };
+  let _scoring={ f_points:1, d_goals:2, d_assists:1, g_wins:2, g_shutouts:3, g_otl:1, g_goals:3, g_assists:1 };
   let _maxTradesPerTeam=5;
   let currentTrades=[], loadWarnings=[];
   let tradeContext=null, isSubmittingTrade=false, showLeagueFeed=false;
@@ -1009,7 +1009,7 @@
   ═══════════════════════════════════════════════════ */
   function escapeHtml(v){ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function normalizePos(pos){ if(!pos)return'F'; const p=pos.toUpperCase(); if(p.includes('G'))return'G'; if(p==='D'||p.includes('LD')||p.includes('RD'))return'D'; return'F'; }
-  function poolScore(p){ const pos=normalizePos(p.position); if(pos==='G')return(p.wins??0)*_scoring.g_wins+(p.shutouts??0)*_scoring.g_shutouts; if(pos==='D')return(p.goals??0)*_scoring.d_goals+(p.assists??0)*_scoring.d_assists; return(p.points??0)*_scoring.f_points; }
+  function poolScore(p){ const pos=normalizePos(p.position); if(pos==='G')return(p.wins??0)*_scoring.g_wins+(p.shutouts??0)*_scoring.g_shutouts+(p.ot_losses??0)*(_scoring.g_otl??1)+(p.goals??0)*(_scoring.g_goals??3)+(p.assists??0)*(_scoring.g_assists??1); if(pos==='D')return(p.goals??0)*_scoring.d_goals+(p.assists??0)*_scoring.d_assists; return(p.points??0)*_scoring.f_points; }
   function poolScoreOwned(p,team,slug){
     const acq=team?.acquisitions?.[slug];
     const snap=acq?.stats_snapshot;
@@ -1017,7 +1017,7 @@
     const frozen=acq?.frozen_points??0;
     const pos=normalizePos(p.position);
     let delta;
-    if(pos==='G'){const w=Math.max(0,(p.wins??0)-(snap.wins??0)),s=Math.max(0,(p.shutouts??0)-(snap.shutouts??0));delta=w*_scoring.g_wins+s*_scoring.g_shutouts;}
+    if(pos==='G'){const w=Math.max(0,(p.wins??0)-(snap.wins??0)),s=Math.max(0,(p.shutouts??0)-(snap.shutouts??0)),otl=Math.max(0,(p.ot_losses??0)-(snap.ot_losses??0)),g=Math.max(0,(p.goals??0)-(snap.goals??0)),a=Math.max(0,(p.assists??0)-(snap.assists??0));delta=w*_scoring.g_wins+s*_scoring.g_shutouts+otl*(_scoring.g_otl??1)+g*(_scoring.g_goals??3)+a*(_scoring.g_assists??1);}
     else if(pos==='D'){const g=Math.max(0,(p.goals??0)-(snap.goals??0)),a=Math.max(0,(p.assists??0)-(snap.assists??0));delta=g*_scoring.d_goals+a*_scoring.d_assists;}
     else{delta=Math.max(0,((p.points??0)-(snap.points??0)))*_scoring.f_points;}
     return frozen+delta;
@@ -1054,7 +1054,7 @@
 
   /* ── Sparkline ── */
   function buildSparklineSvg(p,slug){
-    let pts=[],isReal=false; let raw5=p.last5_game_pts; if(typeof raw5==='string'){try{raw5=JSON.parse(raw5);}catch(_){raw5=null;}} if(Array.isArray(raw5)&&raw5.length>=3){pts=raw5.slice(-5);isReal=true;}else{ const gp=Number(p.games_played??p.gp??0); if(gp<3)return`<svg width="44" height="18" viewBox="0 0 44 18"><title>Not enough games</title><line x1="2" y1="9" x2="42" y2="9" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 2"/></svg>`; const pos=normalizePos(p.position); let sp=pos==='G'?(p.wins??0)*_scoring.g_wins+(p.shutouts??0)*_scoring.g_shutouts:pos==='D'?(p.goals??0)*_scoring.d_goals+(p.assists??0)*_scoring.d_assists:(p.points??0)*_scoring.f_points; const pace=sp/gp; const seed=(slug||'').split('').reduce((a,c)=>a+c.charCodeAt(0),0); const rand=i=>(Math.sin(seed*9301+i*49297+233871)+1)/2; for(let i=0;i<5;i++)pts.push(Math.max(0,pace*(0.4+rand(i)*1.3))); }
+    let pts=[],isReal=false; let raw5=p.last5_game_pts; if(typeof raw5==='string'){try{raw5=JSON.parse(raw5);}catch(_){raw5=null;}} if(Array.isArray(raw5)&&raw5.length>=3){pts=raw5.slice(-5);isReal=true;}else{ const gp=Number(p.games_played??p.gp??0); if(gp<3)return`<svg width="44" height="18" viewBox="0 0 44 18"><title>Not enough games</title><line x1="2" y1="9" x2="42" y2="9" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 2"/></svg>`; const pos=normalizePos(p.position); let sp=pos==='G'?(p.wins??0)*_scoring.g_wins+(p.shutouts??0)*_scoring.g_shutouts+(p.ot_losses??0)*(_scoring.g_otl??1)+(p.goals??0)*(_scoring.g_goals??3)+(p.assists??0)*(_scoring.g_assists??1):pos==='D'?(p.goals??0)*_scoring.d_goals+(p.assists??0)*_scoring.d_assists:(p.points??0)*_scoring.f_points; const pace=sp/gp; const seed=(slug||'').split('').reduce((a,c)=>a+c.charCodeAt(0),0); const rand=i=>(Math.sin(seed*9301+i*49297+233871)+1)/2; for(let i=0;i<5;i++)pts.push(Math.max(0,pace*(0.4+rand(i)*1.3))); }
     const n=pts.length,W=44,H=18,PAD=3,maxVal=Math.max(...pts,0.5);
     const xs=pts.map((_,i)=>PAD+(i/(n-1))*(W-PAD*2)),ys=pts.map(v=>H-PAD-((v/maxVal)*(H-PAD*2)));
     const fA=pts.slice(0,Math.max(1,Math.floor(n/2))).reduce((a,b)=>a+b,0)/Math.max(1,Math.floor(n/2)),lA=pts.slice(Math.ceil(n/2)).reduce((a,b)=>a+b,0)/Math.max(1,n-Math.ceil(n/2));
@@ -1342,7 +1342,7 @@
 
   async function loadScoringSettings(){
     try{
-      const r=await fetch(`${SUPABASE_URL}/rest/v1/pool_settings?league_code=eq.${_leagueCode}&select=f_points,d_goals,d_assists,g_wins,g_shutouts,max_trades_per_team`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});
+      const r=await fetch(`${SUPABASE_URL}/rest/v1/pool_settings?league_code=eq.${_leagueCode}&select=f_points,d_goals,d_assists,g_wins,g_shutouts,g_otl,g_goals,g_assists,max_trades_per_team`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});
       if(r.ok){const rows=await r.json();if(rows.length){_scoring={..._scoring,...rows[0]};const mt=parseInt(rows[0].max_trades_per_team);_maxTradesPerTeam=Number.isFinite(mt)&&mt>=0?mt:5;}}
     }catch(e){}
   }
@@ -2337,7 +2337,7 @@
     const SECS=[{key:'F',label:'FORWARDS',slots:12},{key:'D',label:'DEFENCE',slots:6},{key:'G',label:'GOALIES',slots:2},{key:'B',label:'BENCH',slots:6}];
     const SALARY_CAP=CAP_MAX,m=slugMap();
     function rp(r){return{F:(r.F||[]).map(s=>s&&m[s]?{...m[s],_slug:s}:null),D:(r.D||[]).map(s=>s&&m[s]?{...m[s],_slug:s}:null),G:(r.G||[]).map(s=>s&&m[s]?{...m[s],_slug:s}:null),B:(r.B||[]).map(s=>s&&m[s]?{...m[s],_slug:s}:null)};}
-    function lps(p){const pos=normalizePos(p.position);if(pos==='G')return(p.wins??0)*_scoring.g_wins+(p.shutouts??0)*_scoring.g_shutouts;if(pos==='D')return(p.goals??0)*_scoring.d_goals+(p.assists??0)*_scoring.d_assists;return(p.points??0)*_scoring.f_points;}
+    function lps(p){const pos=normalizePos(p.position);if(pos==='G')return(p.wins??0)*_scoring.g_wins+(p.shutouts??0)*_scoring.g_shutouts+(p.ot_losses??0)*(_scoring.g_otl??1)+(p.goals??0)*(_scoring.g_goals??3)+(p.assists??0)*(_scoring.g_assists??1);if(pos==='D')return(p.goals??0)*_scoring.d_goals+(p.assists??0)*_scoring.d_assists;return(p.points??0)*_scoring.f_points;}
     function lpso(p,t,s){
       const acq=t?.acquisitions?.[s];
       const sd=typeof acq==='object'&&acq!==null?acq.stats_snapshot:null;
@@ -2345,7 +2345,7 @@
       const frozen=acq?.frozen_points??0;
       const pos=normalizePos(p.position);
       let delta;
-      if(pos==='G'){const w=Math.max(0,(p.wins??0)-(sd.wins??0)),so=Math.max(0,(p.shutouts??0)-(sd.shutouts??0));delta=w*_scoring.g_wins+so*_scoring.g_shutouts;}
+      if(pos==='G'){const w=Math.max(0,(p.wins??0)-(sd.wins??0)),so=Math.max(0,(p.shutouts??0)-(sd.shutouts??0)),otl=Math.max(0,(p.ot_losses??0)-(sd.ot_losses??0)),g=Math.max(0,(p.goals??0)-(sd.goals??0)),a=Math.max(0,(p.assists??0)-(sd.assists??0));delta=w*_scoring.g_wins+so*_scoring.g_shutouts+otl*(_scoring.g_otl??1)+g*(_scoring.g_goals??3)+a*(_scoring.g_assists??1);}
       else if(pos==='D'){const g=Math.max(0,(p.goals??0)-(sd.goals??0)),a=Math.max(0,(p.assists??0)-(sd.assists??0));delta=g*_scoring.d_goals+a*_scoring.d_assists;}
       else{delta=Math.max(0,((p.points??0)-(sd.points??0)))*_scoring.f_points;}
       return frozen+delta;

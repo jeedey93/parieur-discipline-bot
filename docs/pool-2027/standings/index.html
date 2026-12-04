@@ -596,14 +596,14 @@
     }
     for (const slug of (roster.G || [])) {
       const p = playerMap[slug];
-      if (p) gPts += (p.wins ?? 0) * 2 + (p.ot_losses ?? 0) * 1 + (p.shutouts ?? 0) * 3;
+      if (p) gPts += (p.wins ?? 0) * 2 + (p.ot_losses ?? 0) * 1 + (p.shutouts ?? 0) * 3 + (p.goals ?? 0) * 3 + (p.assists ?? 0) * 1;
     }
     return { fPts, dPts, gPts, total: fPts + dPts + gPts };
   }
 
   function playerPoolScore(p) {
     const pos = normalizePos(p.position);
-    if (pos === 'G') return (p.wins ?? 0) * 2 + (p.ot_losses ?? 0) * 1 + (p.shutouts ?? 0) * 3;
+    if (pos === 'G') return (p.wins ?? 0) * 2 + (p.ot_losses ?? 0) * 1 + (p.shutouts ?? 0) * 3 + (p.goals ?? 0) * 3 + (p.assists ?? 0) * 1;
     if (pos === 'D') return (p.goals ?? 0) * 2 + (p.assists ?? 0) * 1;
     return (p.points ?? 0) * 1;
   }
@@ -948,7 +948,7 @@
       const pos = (p.position || '').toUpperCase().includes('G') ? 'G'
         : (p.position || '').toUpperCase() === 'D' ? 'D' : 'F';
       const pts = pos === 'G'
-        ? (p.wins || 0) * 2 + (p.ot_losses || 0) + (p.shutouts || 0) * 3
+        ? (p.wins || 0) * 2 + (p.ot_losses || 0) + (p.shutouts || 0) * 3 + (p.goals || 0) * 3 + (p.assists || 0)
         : pos === 'D' ? (p.goals || 0) * 2 + (p.assists || 0)
         : (p.points || 0);
       if (pts > bestPts) { bestPts = pts; bestSlug = slug; }
@@ -1001,7 +1001,7 @@
       const colspan = isG ? 6 : 6;
       let headerCols = '';
       if (isG) {
-        headerCols = `<th class="td-stat">GP</th><th class="td-stat td-desktop">W</th><th class="td-stat td-desktop">OTL</th><th class="td-stat td-desktop">SO</th>`;
+        headerCols = `<th class="td-stat">GP</th><th class="td-stat td-desktop">W</th><th class="td-stat td-desktop">OTL</th><th class="td-stat td-desktop">SO</th><th class="td-stat td-desktop">G</th><th class="td-stat td-desktop">A</th>`;
       } else {
         headerCols = `<th class="td-stat">GP</th><th class="td-stat td-desktop">G</th><th class="td-stat td-desktop">A</th><th class="td-stat td-desktop">PTS</th>`;
       }
@@ -1032,7 +1032,7 @@
           : '';
         let statCols = '';
         if (pos === 'G') {
-          statCols = `<td class="td-stat">${p.games_played ?? '—'}</td><td class="td-stat td-desktop">${p.wins ?? '—'}</td><td class="td-stat td-desktop">${p.ot_losses ?? '—'}</td><td class="td-stat td-desktop">${p.shutouts ?? '—'}</td>`;
+          statCols = `<td class="td-stat">${p.games_played ?? '—'}</td><td class="td-stat td-desktop">${p.wins ?? '—'}</td><td class="td-stat td-desktop">${p.ot_losses ?? '—'}</td><td class="td-stat td-desktop">${p.shutouts ?? '—'}</td><td class="td-stat td-desktop">${p.goals ?? '—'}</td><td class="td-stat td-desktop">${p.assists ?? '—'}</td>`;
         } else {
           statCols = `<td class="td-stat">${p.games_played ?? '—'}</td><td class="td-stat td-desktop">${p.goals ?? '—'}</td><td class="td-stat td-desktop">${p.assists ?? '—'}</td><td class="td-stat td-desktop">${p.points ?? '—'}</td>`;
         }

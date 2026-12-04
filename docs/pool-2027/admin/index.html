@@ -320,13 +320,13 @@
     let fPts = 0, dPts = 0, gPts = 0;
     for (const slug of (roster.F || [])) { const p = playerMap[slug]; if (p) fPts += (p.points ?? 0); }
     for (const slug of (roster.D || [])) { const p = playerMap[slug]; if (p) dPts += (p.goals ?? 0) * 2 + (p.assists ?? 0); }
-    for (const slug of (roster.G || [])) { const p = playerMap[slug]; if (p) gPts += (p.wins ?? 0) * 2 + (p.ot_losses ?? 0) * 1 + (p.shutouts ?? 0) * 3; }
+    for (const slug of (roster.G || [])) { const p = playerMap[slug]; if (p) gPts += (p.wins ?? 0) * 2 + (p.ot_losses ?? 0) * 1 + (p.shutouts ?? 0) * 3 + (p.goals ?? 0) * 3 + (p.assists ?? 0) * 1; }
     return { fPts, dPts, gPts, total: fPts + dPts + gPts };
   }
 
   function playerScore(p) {
     const pos = normalizePos(p.position);
-    if (pos === 'G') return (p.wins ?? 0) * 2 + (p.ot_losses ?? 0) * 1 + (p.shutouts ?? 0) * 3;
+    if (pos === 'G') return (p.wins ?? 0) * 2 + (p.ot_losses ?? 0) * 1 + (p.shutouts ?? 0) * 3 + (p.goals ?? 0) * 3 + (p.assists ?? 0) * 1;
     if (pos === 'D') return (p.goals ?? 0) * 2 + (p.assists ?? 0);
     return p.points ?? 0;
   }

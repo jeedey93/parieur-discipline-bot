@@ -60,7 +60,9 @@ def score_team(roster, player_map):
                 for s in roster.get("D", []) if s in player_map)
     g_pts = sum((player_map[s].get("wins", 0) or 0) * 2 +
                 (player_map[s].get("ot_losses", 0) or 0) +
-                (player_map[s].get("shutouts", 0) or 0) * 3
+                (player_map[s].get("shutouts", 0) or 0) * 3 +
+                (player_map[s].get("goals", 0) or 0) * 3 +
+                (player_map[s].get("assists", 0) or 0)
                 for s in roster.get("G", []) if s in player_map)
     return f_pts + d_pts + g_pts
 
@@ -111,7 +113,7 @@ Rules:
 - Only reference stats that are actually in the data — never invent numbers or claim a player is struggling/excelling without evidence in the stats.
 - No emojis. No hashtags. No bullet points. Plain prose only.
 - Do not add quotes around your response.
-- Pool scoring: Forwards score 1pt per NHL point. Defence score 2pts/goal + 1pt/assist. Goalies score 2pts/win + 3pts/shutout + 1pt/OT loss. Goalie pts/GP is the right way to judge them — a goalie with 1.5pts/GP is performing well even if their total is lower than forwards.
+- Pool scoring: Forwards score 1pt per NHL point. Defence score 2pts/goal + 1pt/assist. Goalies score 2pts/win + 3pts/shutout + 1pt/OT loss + 3pts/goal + 1pt/assist. Goalie pts/GP is the right way to judge them — a goalie with 1.5pts/GP is performing well even if their total is lower than forwards.
 
 Team: {team_name} (managed by {owner})
 Current rank: #{rank} {rank_note}
@@ -166,7 +168,7 @@ def build_roster_summary(roster: dict, player_map: dict) -> str:
                 name = p.get("player_name", s)
                 gp = p.get("games_played", 0) or 0
                 if pos == "G":
-                    pts = (p.get("wins", 0) or 0) * 2 + (p.get("ot_losses", 0) or 0) + (p.get("shutouts", 0) or 0) * 3
+                    pts = (p.get("wins", 0) or 0) * 2 + (p.get("ot_losses", 0) or 0) + (p.get("shutouts", 0) or 0) * 3 + (p.get("goals", 0) or 0) * 3 + (p.get("assists", 0) or 0)
                     ppg = f"{pts / gp:.2f}" if gp > 0 else "0.00"
                     players.append(f"{name} ({pts}pts in {gp}GP, {ppg}pts/GP)")
                 elif pos == "D":
@@ -190,7 +192,7 @@ def best_player_and_weak_pos(roster: dict, player_map: dict) -> tuple[str, str]:
             if not p:
                 continue
             if pos == "G":
-                pts = (p.get("wins", 0) or 0) * 2 + (p.get("ot_losses", 0) or 0) + (p.get("shutouts", 0) or 0) * 3
+                pts = (p.get("wins", 0) or 0) * 2 + (p.get("ot_losses", 0) or 0) + (p.get("shutouts", 0) or 0) * 3 + (p.get("goals", 0) or 0) * 3 + (p.get("assists", 0) or 0)
             elif pos == "D":
                 pts = (p.get("goals", 0) or 0) * 2 + (p.get("assists", 0) or 0)
             else:
@@ -267,7 +269,7 @@ def playerPoolScore_py(p: dict, pos: str) -> int:
     """Compute pool points for a single player row given their position."""
     pos = normalize_pos(pos)
     if pos == "G":
-        return (p.get("wins") or 0) * 2 + (p.get("ot_losses") or 0) + (p.get("shutouts") or 0) * 3
+        return (p.get("wins") or 0) * 2 + (p.get("ot_losses") or 0) + (p.get("shutouts") or 0) * 3 + (p.get("goals") or 0) * 3 + (p.get("assists") or 0)
     if pos == "D":
         return (p.get("goals") or 0) * 2 + (p.get("assists") or 0)
     return (p.get("points") or 0)
@@ -497,7 +499,9 @@ def main():
                 wins = 1 if decision == "W" else 0
                 otl  = 1 if decision == "O" else 0  # game log uses 'O' for OTL
                 so   = g.get("shutouts") or 0
-                return wins * 2 + otl * 1 + so * 3
+                goals = g.get("goals") or 0
+                assists = g.get("assists") or 0
+                return wins * 2 + otl * 1 + so * 3 + goals * 3 + assists
             if pos == "D":
                 return (g.get("goals") or 0) * 2 + (g.get("assists") or 0)
             return (g.get("points") or 0) or ((g.get("goals") or 0) + (g.get("assists") or 0))

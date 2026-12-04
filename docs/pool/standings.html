@@ -2358,7 +2358,7 @@
     }
 
     // ── SCORING ──────────────────────────────────────────────────────────────────
-    let _scoring = { f_points:1, d_goals:2, d_assists:1, g_wins:2, g_shutouts:3, g_otl:1, g_goals:1, g_assists:1 };
+    let _scoring = { f_points:1, d_goals:2, d_assists:1, g_wins:2, g_shutouts:3, g_otl:1, g_goals:3, g_assists:1 };
     async function loadScoringSettings() {
       try {
         const r = await fetch(`${SUPABASE_URL}/rest/v1/pool_settings?league_code=eq.${_leagueCode}&select=f_points,d_goals,d_assists,g_wins,g_shutouts,g_otl,g_goals,g_assists`,
@@ -2790,15 +2790,17 @@
 
         if (isGoalie) {
           const hw = d.fullW ?? 0; const hso = d.fullSo ?? 0; const hotl = d.fullOtl ?? 0;
+          const hg = d.fullG ?? 0; const ha = d.fullA ?? 0;
           const hl = d.fullL != null ? d.fullL : Math.max(0, (d.fullGp ?? 0) - hw - hotl);
           const pw = d.w ?? 0;    const pso = d.so ?? 0;    const potl = d.otl ?? 0;
+          const pg = d.g ?? 0;    const pa = d.a ?? 0;
           const pl = Math.max(0, poolGp - pw - potl);
-          const fullRow = `<tr class="pm-srow full"><td>2026-27 Season</td><td>${abbr||'—'}</td><td>${fgp}</td><td class="blue">${hw}</td><td class="red">${hl}</td><td class="gold">${hso}</td><td class="blue">${hotl}</td></tr>`;
-          const poolRow = poolGp > 0 ? `<tr class="pm-srow pool"><td>Pool (my team)</td><td></td><td>${poolGp}</td><td class="green">${pw}</td><td class="red">${pl}</td><td class="gold">${pso}</td><td class="green">${potl}</td></tr>` : '';
+          const fullRow = `<tr class="pm-srow full"><td>2026-27 Season</td><td>${abbr||'—'}</td><td>${fgp}</td><td class="blue">${hw}</td><td class="red">${hl}</td><td class="gold">${hso}</td><td class="blue">${hotl}</td><td class="pink">${hg}</td><td class="pink">${ha}</td></tr>`;
+          const poolRow = poolGp > 0 ? `<tr class="pm-srow pool"><td>Pool (my team)</td><td></td><td>${poolGp}</td><td class="green">${pw}</td><td class="red">${pl}</td><td class="gold">${pso}</td><td class="green">${potl}</td><td class="green">${pg}</td><td class="green">${pa}</td></tr>` : '';
           fullStatsHtml = `
             <div class="pm-season-table">
               <div class="pm-section-label">NHL STATS 2026-27</div>
-              <table><thead><tr><th>Season</th><th>Team</th><th>GP</th><th>W</th><th>L</th><th>SO</th><th>OTL</th></tr></thead>
+              <table><thead><tr><th>Season</th><th>Team</th><th>GP</th><th>W</th><th>L</th><th>SO</th><th>OTL</th><th>G</th><th>A</th></tr></thead>
               <tbody>${fullRow}${poolRow}</tbody></table>
             </div>`;
         } else {
