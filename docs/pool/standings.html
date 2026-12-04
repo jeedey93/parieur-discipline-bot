@@ -2113,16 +2113,6 @@
         };
       });
 
-      // Build roster map with headshots from play-by-play
-      const rosterMap = {}; // playerId → { name, headshot, teamAbbrev }
-      (pbp?.rosterSpots || []).forEach(p => {
-        rosterMap[p.playerId] = {
-          name: (p.firstName?.default || '') + ' ' + (p.lastName?.default || ''),
-          headshot: p.headshot || null,
-          teamAbbrev: teamIdToAbbrev[p.teamId] || '',
-        };
-      });
-
       // Extract starting goalie per side (most TOI = starter/current)
       const toiSecs = t => { const [m, s] = (t || '0:00').split(':').map(Number); return (m||0)*60+(s||0); };
       const getStartingGoalie = side => {
