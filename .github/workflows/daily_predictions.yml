@@ -53,20 +53,20 @@ jobs:
         id: run_time
         run: |
           # Use the scheduled cron expression to identify which run this is.
-          # Crons: "0 4 * * *" = 7am Montreal run, "0 8 * * *" = 3pm Montreal run
+          # Crons: "0 12 * * *" = 7am EST, "0 20 * * *" = 3pm EST
           FORCE="${{ github.event.inputs.force_run_time }}"
           SCHEDULE="${{ github.event.schedule }}"
           if [ -n "$FORCE" ]; then
             echo "time=$FORCE" >> $GITHUB_OUTPUT
-          elif [ "$SCHEDULE" = "0 10 * * *" ]; then
+          elif [ "$SCHEDULE" = "0 12 * * *" ]; then
             echo "time=7am" >> $GITHUB_OUTPUT
-          elif [ "$SCHEDULE" = "0 18 * * *" ]; then
+          elif [ "$SCHEDULE" = "0 20 * * *" ]; then
             echo "time=3pm" >> $GITHUB_OUTPUT
           else
-            # Fallback: hour-based guess (UTC). 7am cron = 0 4 UTC, 3pm cron = 0 13 UTC.
-            # Use midpoint (8) to handle queue delays: anything before 13 UTC is the morning run.
+            # Fallback: hour-based guess (UTC). 12 UTC = 7am EST, 20 UTC = 3pm EST.
+            # Midpoint at 16 UTC separates morning from afternoon runs.
             HOUR=$(date -u +%H)
-            if [ "$HOUR" -lt 13 ]; then
+            if [ "$HOUR" -lt 16 ]; then
               echo "time=7am" >> $GITHUB_OUTPUT
             else
               echo "time=3pm" >> $GITHUB_OUTPUT

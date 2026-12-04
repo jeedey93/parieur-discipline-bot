@@ -1500,6 +1500,7 @@
           .gm-goal-num { font-size: 1.1rem; }
           .gm-goal-assists { font-size: 1rem; margin-top: 4px; }
           .gm-goal-time { font-size: 1.15rem; }
+          .gm-goal-score-state { font-size: 0.85rem; }
           .gm-no-goals { font-size: 1.05rem; padding: 1.2rem 3rem; }
           .gm-loading { padding: 4rem 0; font-size: 1.15rem; }
         }
@@ -1510,22 +1511,34 @@
         .gm-statusbar { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.75rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); text-transform: uppercase; }
         .gm-statusbar .live-dot { display: inline-flex; align-items: center; gap: 6px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); color: var(--green); border-radius: 20px; padding: 2px 10px 2px 7px; letter-spacing: 1px; }
         .gm-statusbar .live-dot::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; flex-shrink: 0; }
+        .gm-statusbar .live-clock { font-size: 0.95rem; font-family: 'Bebas Neue', cursive; letter-spacing: 2px; color: white; margin-left: 10px; }
+        /* Goalie chip */
+        .gm-goalie-chip { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 2px 8px 2px 6px; border-radius: 5px; border-left: 3px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.55); letter-spacing: 0.3px; }
+        .gm-goalie-chip.pool { border-left-color: var(--green); color: white; background: rgba(34,197,94,0.07); box-shadow: 0 0 6px rgba(34,197,94,0.15); }
+        .gm-goalie-chip .gm-goalie-sv { font-size: 0.7rem; font-weight: 600; padding: 1px 5px; border-radius: 3px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.4); margin-left: 2px; letter-spacing: 0.5px; }
+        .gm-goalie-chip.pool .gm-goalie-sv { background: rgba(34,197,94,0.15); color: var(--green); }
         /* Pool impact strip */
         .gm-pool-strip { padding: 0.65rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .gm-pool-label { font-family: 'Bebas Neue', cursive; font-size: 0.65rem; letter-spacing: 2px; color: rgba(255,255,255,0.25); flex-shrink: 0; align-self: center; padding-right: 2px; }
         .gm-pool-group { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
         .gm-pool-team-logo { width: 20px; height: 20px; object-fit: contain; opacity: 0.75; flex-shrink: 0; }
         .gm-pool-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.1); flex-shrink: 0; margin: 0 0.15rem; align-self: center; }
-        .gm-pool-badge { font-size: 0.78rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; padding: 3px 9px; border-radius: 5px; border: 1px solid; white-space: nowrap; color: rgba(255,255,255,0.65); transition: box-shadow 0.2s, border-color 0.2s; }
+        .gm-pool-badge { font-size: 0.78rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; padding: 3px 9px; border-radius: 5px; border: 1px solid; white-space: nowrap; color: rgba(255,255,255,0.55); transition: box-shadow 0.2s, border-color 0.2s; display: inline-flex; align-items: center; gap: 4px; }
         .gm-pool-badge.scoring { color: white; border-color: rgba(34,197,94,0.5) !important; background: rgba(34,197,94,0.08) !important; box-shadow: 0 0 8px rgba(34,197,94,0.2); }
         .gm-pool-badge.scoring strong { color: var(--green); font-weight: 700; }
+        .gm-pos-pill { font-family: 'Bebas Neue', cursive; font-size: 0.6rem; letter-spacing: 1px; padding: 0 4px; border-radius: 3px; line-height: 1.5; flex-shrink: 0; }
+        .gm-pos-pill.F { background: rgba(244,114,182,0.15); color: rgba(244,114,182,0.8); }
+        .gm-pos-pill.D { background: rgba(96,165,250,0.15); color: rgba(96,165,250,0.8); }
+        .gm-pos-pill.G { background: rgba(255,184,28,0.15); color: rgba(255,184,28,0.8); }
         /* Scoring summary */
         .gm-scoring { padding: 0 0 1.25rem; }
         .gm-scoring-title { font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.5); padding: 0.9rem 1.25rem 0.55rem; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 0.75rem; }
         .gm-scoring-title::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
-        .gm-period-header { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.03); padding: 6px 1.25rem; border-left: 3px solid var(--gold); margin-top: 0.5rem; }
+        .gm-period-header { display: flex; align-items: center; justify-content: space-between; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.03); padding: 6px 1.25rem; border-left: 3px solid var(--gold); margin-top: 0.5rem; }
+        .gm-period-goal-count { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; color: rgba(255,184,28,0.55); font-weight: 600; letter-spacing: 0.5px; text-transform: none; }
         .gm-goals-grid { display: block; }
         .gm-goal-row { display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
-        .gm-goal-row.pool-goal { background: rgba(34,197,94,0.05); border-left: 3px solid rgba(34,197,94,0.4); padding-left: calc(1.25rem - 3px); }
+        .gm-goal-row.pool-goal { background: rgba(34,197,94,0.06); border-left: 3px solid rgba(34,197,94,0.7); padding-left: calc(1.25rem - 3px); }
         .gm-goal-row:last-child { border-bottom: none; }
         .gm-goal-headshot { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,0.05); flex-shrink: 0; }
         .gm-goal-team-logo { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; opacity: 0.9; }
@@ -1535,7 +1548,9 @@
         .gm-goal-num { font-size: 0.82rem; color: rgba(255,255,255,0.35); font-weight: 400; margin-left: 3px; }
         .gm-goal-assists { font-size: 0.82rem; font-family: 'Barlow Condensed', sans-serif; color: rgba(255,255,255,0.4); margin-top: 2px; }
         .gm-goal-assists .pool { color: var(--green); font-weight: 600; }
-        .gm-goal-time { font-size: 0.85rem; font-family: 'Barlow Condensed', sans-serif; color: rgba(255,255,255,0.3); flex-shrink: 0; }
+        .gm-goal-time-block { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; gap: 2px; }
+        .gm-goal-time { font-size: 0.85rem; font-family: 'Barlow Condensed', sans-serif; color: rgba(255,255,255,0.3); }
+        .gm-goal-score-state { font-size: 0.72rem; font-family: 'Bebas Neue', cursive; letter-spacing: 1px; color: rgba(255,255,255,0.2); }
         /* Mobile scoreboard */
         .gm-mob-board { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.25rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); gap: 0.5rem; }
         .gm-mob-team { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; flex: 1; }
@@ -2129,14 +2144,14 @@
       const homeGoalie = !isFut ? getStartingGoalie('homeTeam') : null;
       const goalieHtml = g => {
         if (!g) return '';
-        const svEl = g.sv ? `<span style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-left:5px;">${g.sv}</span>` : '';
-        return `<div style="font-size:0.82rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.5px;margin-top:3px;color:${g.isPool?'var(--green)':'rgba(255,255,255,0.5)'};">🥅 ${g.name}${svEl}</div>`;
+        const svEl = g.sv ? `<span class="gm-goalie-sv">${g.sv} SVS</span>` : '';
+        return `<div class="gm-goalie-chip${g.isPool?' pool':''}">🥅 ${g.name}${svEl}</div>`;
       };
 
       // ── Status bar ──
       let statusBarHtml = '';
       if (isLive) {
-        statusBarHtml = `<div class="gm-statusbar"><span class="live-dot">LIVE</span></div>`;
+        statusBarHtml = `<div class="gm-statusbar"><span class="live-dot">LIVE<span class="live-clock">${statusText}</span></span></div>`;
       } else if (isFinal) {
         statusBarHtml = `<div class="gm-statusbar"><span>Final</span><span>${awaySog !== null ? `${awaySog} – ${homeSog} shots` : ''}</span></div>`;
       } else {
@@ -2217,7 +2232,9 @@
           const badges = players.map(pl => {
             const isScoring = pl.livePts > 0;
             const label = isScoring ? `${pl.name} <strong>+${pl.livePts}</strong>` : pl.name;
-            return `<span class="gm-pool-badge${isScoring ? ' scoring' : ''}" style="border-color:${color}40;background:${color}18">${label}</span>`;
+            const posNorm = pl.pos ? (pl.pos.toUpperCase().startsWith('G') ? 'G' : pl.pos.toUpperCase() === 'D' ? 'D' : 'F') : 'F';
+            const posPill = `<span class="gm-pos-pill ${posNorm}">${posNorm}</span>`;
+            return `<span class="gm-pool-badge${isScoring ? ' scoring' : ''}" style="border-color:${color}40;background:${color}18">${posPill}${label}</span>`;
           }).join('');
           const logoHtml = `<img class="gm-pool-team-logo" src="https://assets.nhle.com/logos/nhl/svg/${abbr}_dark.svg" alt="${abbr}">`;
           return `<div class="gm-pool-group">${logoHtml}${badges}</div>`;
@@ -2225,7 +2242,7 @@
         const awayGroup = awayPool.length ? renderGroup(awayPool, awayAbbr) : '';
         const homeGroup = homePool.length ? renderGroup(homePool, homeAbbr) : '';
         const sep = awayPool.length && homePool.length ? `<div class="gm-pool-sep"></div>` : '';
-        poolStripHtml = `<div class="gm-pool-strip">${awayGroup}${sep}${homeGroup}</div>`;
+        poolStripHtml = `<div class="gm-pool-strip"><span class="gm-pool-label">YOUR POOL</span>${awayGroup}${sep}${homeGroup}</div>`;
       }
 
       // ── Scoring summary ──
@@ -2241,8 +2258,10 @@
           });
 
           let rows = '';
+          let runAwayScore = 0, runHomeScore = 0;
           Object.entries(byPeriod).forEach(([pNum, pGoals]) => {
             const pLabel = pNum == 4 ? 'OT' : pNum == 5 ? 'SO' : `${['','1st','2nd','3rd'][pNum] || pNum + 'th'} Period`;
+            const pEmoji = pNum == 4 ? '⏱' : pNum == 5 ? '🥅' : (['','1️⃣','2️⃣','3️⃣'][pNum] || '🏒');
             let periodRows = '';
             pGoals.forEach(g => {
               const d = g.details || {};
@@ -2258,6 +2277,10 @@
               const isPoolA1 = a1Id && poolIds.has(a1Id);
               const isPoolA2 = a2Id && poolIds.has(a2Id);
               const time = g.timeInPeriod || '';
+              // Track running score before this goal
+              const scoreState = `${runAwayScore}–${runHomeScore}`;
+              const isAwayGoal = scorer.teamAbbrev === awayAbbr;
+              if (isAwayGoal) runAwayScore++; else runHomeScore++;
 
               const headshotUrl = scorer.headshot
                 ? `/api/nhl-schedule?img=${encodeURIComponent(scorer.headshot)}`
@@ -2283,13 +2306,13 @@
                 ${headshotImg}
                 ${teamLogoImg}
                 <div class="gm-goal-info">
-                  <div class="gm-goal-scorer${isPoolScorer ? ' pool' : ''}">${scorerName}<span class="gm-goal-num">${goalNum}</span></div>
+                  <div class="gm-goal-scorer${isPoolScorer ? ' pool' : ''}">${isPoolScorer ? '🏒 ' : ''}${scorerName}<span class="gm-goal-num">${goalNum}</span></div>
                   ${assistsHtml}
                 </div>
-                <div class="gm-goal-time">${time}</div>
+                <div class="gm-goal-time-block"><div class="gm-goal-time">${time}</div><div class="gm-goal-score-state">${scoreState}</div></div>
               </div>`;
             });
-            rows += `<div class="gm-period-header">${pLabel}</div><div class="gm-goals-grid">${periodRows}</div>`;
+            rows += `<div class="gm-period-header"><span>${pEmoji} ${pLabel}</span><span class="gm-period-goal-count">${pGoals.length} ${pGoals.length === 1 ? 'goal' : 'goals'}</span></div><div class="gm-goals-grid">${periodRows}</div>`;
           });
 
           scoringHtml = `<div class="gm-scoring"><div class="gm-scoring-title">Goals</div>${rows}</div>`;
