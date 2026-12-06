@@ -1,14 +1,14 @@
 ============================================================
 OILERS - LINEUP
-Last Updated: 2026-12-01 06:41 PM ET
+Last Updated: 2026-12-06 02:46 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Vasily Podkolzin — Connor McDavid — Leon Draisaitl
-Line 2: Isaac Howard — Ryan Nugent-Hopkins — Kasperi Kapanen
+Line 2: Colton Dach — Ryan Nugent-Hopkins — Kasperi Kapanen
 Line 3: Alex Formenton — Jason Dickinson — Mathieu Joseph
-Line 4: Max Jones — Owen Michaels — Trent Frederic
+Line 4: Trent Frederic — Viljami Marjala — Owen Michaels
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -23,11 +23,12 @@ GOALIES:
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Colton Dach (scratched)
   Jake Walman (scratched)
+  Isaac Howard (scratched)
   Frederik Andersen (knee) (injured)
   Zach Hyman (migrane) (injured)
   Filip Hallander (knee) Mattias Janmark (undisclosed) (injured)
+  Max Jones (back spasms) (injured)
   Alec Regula (undisclosed) (injured)
   Matthew Savoie (undisclosed) (injured)
 

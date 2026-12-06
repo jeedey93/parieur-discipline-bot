@@ -1,12 +1,12 @@
 ============================================================
 SENATORS - LINEUP
-Last Updated: 2026-12-05 08:19 PM ET
+Last Updated: 2026-12-06 02:46 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Fabian Zetterlund — Tim Stutzle — Dylan Cozens
-Line 2: Warren Foegele — Shane Pinto — Drake Batherson
+Line 2: Andre Burakovsky — Shane Pinto — Drake Batherson
 Line 3: Michael Amadio — Ridly Greig — Claude Giroux
 Line 4: Nick Cousins — Stephen Halliday — Hayden Hodgson
 
@@ -18,13 +18,14 @@ Pair 3: Tyler Kleven — Nikolas Matinpalo
 
 GOALIES:
 ----------------------------------------
-  Linus Ullmark
   Samuel Ersson
+  Jackson Parsons
 
 SCRATCHED / INJURED:
 ----------------------------------------
   Philip Tomasino (scratched)
-  Andre Burakovsky (scratched)
+  Linus Ullmark (scratched)
   William Eklund (ankle) (injured)
+  Warren Foegele (upper body) (injured)
 
 ============================================================
