@@ -2135,10 +2135,10 @@
         if (!goalies.length) return null;
         const g = goalies.reduce((best, g) => toiSecs(g.toi) >= toiSecs(best.toi) ? g : best);
         const info = rosterMap[g.playerId] || {};
-        const lastName = (info.name || '').split(' ').slice(1).join(' ') || info.name || `#${g.sweaterNumber||'?'}`;
+        const fullName = info.name || `#${g.sweaterNumber||'?'}`;
         const sv = g.saveShotsAgainst || '';  // e.g. "24/26"
         const isPool = poolIds.has(Number(g.playerId));
-        return { name: lastName, sv, isPool, headshot: info.headshot };
+        return { name: fullName, sv, isPool, headshot: info.headshot };
       };
       const awayGoalie = !isFut ? getStartingGoalie('awayTeam') : null;
       const homeGoalie = !isFut ? getStartingGoalie('homeTeam') : null;
@@ -3291,7 +3291,7 @@
           if (raw) { const { ts, data } = JSON.parse(raw); if (Date.now() - ts < CACHE_TTL_MS && Array.isArray(data) && data.length) { allPlayers = data; cacheHit = true; } }
         } catch(_) {}
         if (!cacheHit) {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/nhl_players?select=puckpedia_slug,player_name,position,cap_hit,team,goals,assists,points,wins,shutouts,ot_losses,games_played,save_pct,nhl_player_id,last5_game_pts,injury_status&games_played=gt.0&order=cap_hit.desc&limit=1000`,
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/nhl_players?select=puckpedia_slug,player_name,position,cap_hit,team,goals,assists,points,wins,shutouts,ot_losses,games_played,save_pct,nhl_player_id,last5_game_pts,injury_status&games_played=gt.0&order=cap_hit.desc&limit=1200`,
             { headers: sbHeaders() });
           if (!res.ok) throw new Error(res.status);
           allPlayers = await res.json();
