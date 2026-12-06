@@ -1,6 +1,6 @@
 ============================================================
 STARS - LINEUP
-Last Updated: 2026-12-01 06:41 PM ET
+Last Updated: 2026-12-05 08:19 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -8,7 +8,7 @@ FORWARD LINES:
 Line 1: Justin Hryckowian — Wyatt Johnston — Mikko Rantanen
 Line 2: Jason Robertson — Roope Hintz — Arttu Hyry
 Line 3: Tyler Seguin — Sam Steel — Jamie Benn
-Line 4: Oskar Back — Radek Faksa — Colin Blackwell
+Line 4: Joel Kiviranta — Oskar Back — Colin Blackwell
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -29,5 +29,6 @@ SCRATCHED / INJURED:
   Lian Bichsel (lower body) (injured)
   Kyle Capobianco (lower body) (injured)
   Matt Duchene (lower body) (injured)
+  Radek Faksa (leg cut) (injured)
 
 ============================================================

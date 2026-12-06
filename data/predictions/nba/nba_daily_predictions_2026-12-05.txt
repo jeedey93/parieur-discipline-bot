@@ -1,0 +1,47 @@
+1. **Identify which plays appeared in both reports (consistency):**
+   - Detroit Pistons ML vs Boston Celtics (appeared in both as Bet of the Day in morning and Other Play at noon).
+   - Portland Trail Blazers vs Memphis Grizzlies (appeared in both as Other Play in morning and Bet of the Day at noon).
+
+2. **Identify which plays were added/removed between reports (line movement impact):**
+   - No plays were completely added or removed; both matchups appeared in both reports, but their roles swapped between Bet of the Day and Other Recommended Plays.
+   - Detroit Pistons ML odds remained at 2.81, but its win probability and confidence shifted from High (54%, 1.5u) in the morning to Medium (43.0%, 1u) at noon.
+   - Portland Trail Blazers ML odds shifted from 1.56 in the morning to 1.52 at noon, and win probability increased from 65% (Medium, 1u) to 72.0% (Medium, 1u).
+
+3. **Identify confidence level changes for the same plays:**
+   - Detroit Pistons ML: Confidence dropped from High to Medium (win probability from 54% to 43.0%).
+   - Portland Trail Blazers ML: Confidence remained Medium, but win probability increased from 65% to 72.0%.
+
+4. **Identify odds changes that affected recommendations:**
+   - Detroit Pistons ML odds remained constant at 2.81.
+   - Portland Trail Blazers ML odds shortened from 1.56 to 1.52.
+   - Over/Under for Detroit vs Boston moved from 207.5 to 206.5.
+
+5. **Apply filtering rules for the unified final recommendation list:**
+   - Both Portland Trail Blazers ML (@ 1.52) and Detroit Pistons ML (@ 2.81) fall outside the strict 1.60 to 2.20 odds range.
+   - Per the **Exception rule**: "if no plays fall within the 1.60–2.20 odds range in either report, you MUST still output exactly one play — the one closest to the range with the highest confidence. Never output 'No qualified plays today.'"
+   - Portland Trail Blazers ML @ 1.52 is closer to the 1.60–2.20 range than Detroit Pistons ML @ 2.81, and features a higher win probability (72.0% vs 43.0%). Therefore, Portland Trail Blazers ML @ 1.52 is selected as the sole play.
+
+---
+
+🏆 **BET OF THE DAY**
+
+**Portland Trail Blazers ML vs Memphis Grizzlies @ 1.52**
+Confidence Level: [Unknown] Units: [Unknown] | Win Probability: [Unknown]%
+
+🏠**Home Court Edge**
+The Portland Trail Blazers hold a strong 7-3 home record compared to the Memphis Grizzlies' 5-5 home record, establishing a solid foundational advantage.
+
+📊**Recent Form & Scoring**
+The Portland Trail Blazers enter this matchup with a 6-4 record in their last 10 games, averaging 111.7 points scored while allowing 107.0 points.
+
+⚔️**Head-to-Head History**
+The Memphis Grizzlies previously defeated the Portland Trail Blazers 124-103 this season, but Portland looks to leverage their home court advantage to reverse the result.
+
+📈**Market Value & Probability**
+Priced at 1.52 decimal odds, the implied probability of 65.8% sits comfortably below our calculated win probability, providing clear betting value.
+
+Confidence Level: Medium, Units: 1u, Win Probability: 72.0%
+
+Starting goalies not yet announced
+
+Odds shortened from 1.56 in the morning to 1.52 at noon, and win probability increased from 65% to 72.0% while confidence remained Medium.
