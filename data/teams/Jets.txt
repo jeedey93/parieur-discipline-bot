@@ -1,6 +1,6 @@
 ============================================================
 JETS - LINEUP
-Last Updated: 2026-11-30 10:41 PM ET
+Last Updated: 2026-12-05 08:19 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -18,13 +18,13 @@ Pair 3: Mario Ferraro — Henry Thrun
 
 GOALIES:
 ----------------------------------------
-  Stuart Skinner
   Nico Daws
+  Stuart Skinner
 
 SCRATCHED / INJURED:
 ----------------------------------------
   Haydn Fleury (scratched)
-  Nino Niederreiter (scratched)
+  Ilya Lyubushkin (scratched)
   Nick Bjugstad (undisclosed) (injured)
   Vladislav Namestnikov (lower body) (injured)
   Dylan De Melo (lower body) (injured)

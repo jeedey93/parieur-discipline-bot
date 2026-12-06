@@ -1,6 +1,6 @@
 ============================================================
 PREDATORS - LINEUP
-Last Updated: 2026-12-04 04:50 PM ET
+Last Updated: 2026-12-05 08:19 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -18,13 +18,13 @@ Pair 3: Nicolas Hague — Jayden Struble
 
 GOALIES:
 ----------------------------------------
-  Juuse Saros
   Justus Annunen
+  Juuse Saros
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Daemon Hunt (scratched)
-  Ilya Lyubushkin (scratched)
+  Nino Niederreiter (scratched)
   Vitali Pinchuk (scratched)
+  Daemon Hunt (scratched)
 
 ============================================================
