@@ -388,7 +388,7 @@
     <div class="form-row" style="margin-top:0.75rem">
       <div class="form-group">
         <label>Note</label>
-        <textarea id="tr-note" placeholder="Optional note about the trade…"></textarea>
+        <textarea id="tr-note" placeholder="Auto-filled when players are added…"></textarea>
       </div>
     </div>
 
@@ -1140,14 +1140,24 @@
     const el = document.getElementById(`tr-players-${side}`);
     if (!_trade[side].length) {
       el.innerHTML = `<div style="font-size:0.8rem;color:rgba(255,255,255,0.2);padding:4px 0">No players selected</div>`;
-      return;
+    } else {
+      el.innerHTML = _trade[side].map(p =>
+        `<div class="trade-player-chip">
+          <span>${p.name}<span class="chip-pos">${p.pos}</span></span>
+          <span class="chip-remove" onclick="tradeRemovePlayer('${side}','${p.slug}')">×</span>
+        </div>`
+      ).join('');
     }
-    el.innerHTML = _trade[side].map(p =>
-      `<div class="trade-player-chip">
-        <span>${p.name}<span class="chip-pos">${p.pos}</span></span>
-        <span class="chip-remove" onclick="tradeRemovePlayer('${side}','${p.slug}')">×</span>
-      </div>`
-    ).join('');
+    // Auto-fill note whenever trade players change
+    const teamAName = (() => { const s = document.getElementById('tr-team-a'); return s.options[s.selectedIndex]?.text || 'Team A'; })();
+    const teamBName = (() => { const s = document.getElementById('tr-team-b'); return s.options[s.selectedIndex]?.text || 'Team B'; })();
+    if (_trade.a.length > 0 || _trade.b.length > 0) {
+      const aNames = _trade.a.map(p => p.name).join(', ') || '…';
+      const bNames = _trade.b.map(p => p.name).join(', ') || '…';
+      document.getElementById('tr-note').value = `Trade: ${teamAName} sends ${aNames} → ${teamBName} sends ${bNames}`;
+    } else {
+      document.getElementById('tr-note').value = '';
+    }
   }
 
   function updateTradeConfirmBtn() {
