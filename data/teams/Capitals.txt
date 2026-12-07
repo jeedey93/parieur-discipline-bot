@@ -1,20 +1,20 @@
 ============================================================
 CAPITALS - LINEUP
-Last Updated: 2026-12-05 08:19 PM ET
+Last Updated: 2026-12-07 02:51 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Aliaksei Protas — Pierre-Luc Dubois — Tom Wilson
-Line 2: Ryan Leonard — Ilya Protas — Alex Tuch
+Line 1: Aliaksei Protas — Pierre-Luc Dubois — Alex Tuch
+Line 2: Ryan Leonard — Ilya Protas — Tom Wilson
 Line 3: Alex Ovechkin — Dylan Strome — Anthony Beauvillier
-Line 4: Ivan Miroshnichenko — Boone Jenner — Justin Sourdif
+Line 4: Ethen Frank — Boone Jenner — Justin Sourdif
 
 DEFENSE PAIRS:
 ----------------------------------------
 Pair 1: Martin Fehervary — Matt Roy
 Pair 2: Cole Hutson — Jack St. Ivany
-Pair 3: Timothy Liljegren — Vincent Desharnais
+Pair 3: Rasmus Sandin — Vincent Desharnais
 
 GOALIES:
 ----------------------------------------
@@ -23,10 +23,8 @@ GOALIES:
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Ethen Frank (scratched)
-  Ryan Chesley (scratched)
-  Clay Stevenson (scratched)
-  Rasmus Sandin (knee) (injured)
+  Timothy Liljegren (scratched)
+  Ivan Miroshnichenko (scratched)
   Jordan Kyrou (upper body) (injured)
   Jakob Chychrun (upper body) (injured)
 
