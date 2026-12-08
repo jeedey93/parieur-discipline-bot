@@ -3866,7 +3866,9 @@
         const gp    = p.games_played ?? '—';
         const cap   = p.cap_hit ? `$${(p.cap_hit/1e6).toFixed(1)}M` : '—';
         const posChip = `<span class="hist-pos ${pos}" style="flex-shrink:0">${pos}</span>`;
-        return `<div class="fa-row">
+        const slug  = p.puckpedia_slug;
+        const nhlId = p.nhl_player_id || '';
+        return `<div class="fa-row" onclick="showPlayerLinks('${nhlId}','${slug}')" style="cursor:pointer">
           <div class="fa-rank">${rank}</div>
           <div class="fa-name">${posChip}${logo}${formatName(p.player_name)}</div>
           <div class="fa-stat fa-gp-col">${gp}</div>
@@ -3925,8 +3927,10 @@
     }
 
     function buildInsightsPage(sorted, leaderPts) {
-      const card = (color, icon, label, main, sub) =>
-        `<div class="insight-card ${color}"><div class="insight-label"><span class="insight-icon">${icon}</span>${label}</div><div class="insight-main ${color}">${main}</div><div class="insight-sub">${sub}</div></div>`;
+      const card = (color, icon, label, main, sub, slug, nhlId) => {
+        const click = slug ? ` onclick="showPlayerLinks('${nhlId||''}','${slug}')" style="cursor:pointer"` : '';
+        return `<div class="insight-card ${color}"><div class="insight-label"><span class="insight-icon">${icon}</span>${label}</div><div class="insight-main ${color}"${click}>${main}</div><div class="insight-sub">${sub}</div></div>`;
+      };
       const all = computeInsightData(sorted, leaderPts);
       if (!all.length) return '<div class="msg" style="padding:2rem 0">No insights available yet — check back after games have been played.</div>';
       const GROUP_ORDER = ['Race', 'Team Performance', 'Individual Stars', 'Player Picks'];
@@ -3948,7 +3952,7 @@
           const teamSections = teamOrder.map(teamName => {
             const teamCards = byTeam[teamName].map(d => {
               const shortLabel = d.label.split(' · ').slice(1).join(' · ');
-              return card(d.color, d.icon, shortLabel, d.main, d.sub);
+              return card(d.color, d.icon, shortLabel, d.main, d.sub, d.slug, d.nhlId);
             }).join('');
             return `<div style="margin-bottom:1rem">
               <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;color:rgba(255,255,255,0.5);margin-bottom:0.4rem;padding-left:2px">${teamName}</div>
@@ -3962,14 +3966,17 @@
         }
         return `<div class="insights-group">
           <div class="insights-group-label">${g}</div>
-          <div class="insights insights-full insights-grouped" style="margin-bottom:0">${cards.map(d => card(d.color, d.icon, d.label, d.main, d.sub)).join('')}</div>
+          <div class="insights insights-full insights-grouped" style="margin-bottom:0">${cards.map(d => card(d.color, d.icon, d.label, d.main, d.sub, d.slug, d.nhlId)).join('')}</div>
         </div>`;
       }).join('');
       return `<div class="insights-page-header"><span class="insights-page-title">Pool Insights</span><span class="insights-page-sub">Updated live · ${sorted.length} teams</span></div>${sections}`;
     }
 
     function buildInsights(sorted, leaderPts) {
-      const card = (color, icon, label, main, sub) =>
+      const card = (color, icon, label, main, sub, slug, nhlId) => {
+        const click = slug ? ` onclick="showPlayerLinks('${nhlId||''}','${slug}')" style="cursor:pointer"` : '';
+        return `<div class="insight-card ${color}"><div class="insight-label"><span class="insight-icon">${icon}</span>${label}</div><div class="insight-main ${color}"${click}>${main}</div><div class="insight-sub">${sub}</div></div>`;
+      };
         `<div class="insight-card ${color}"><div class="insight-label"><span class="insight-icon">${icon}</span>${label}</div><div class="insight-main ${color}">${main}</div><div class="insight-sub">${sub}</div></div>`;
       const cards = computeInsightData(sorted, leaderPts).map(d => card(d.color, d.icon, d.label, d.main, d.sub));
       return cards.length ? `<div class="insights">${cards.join('')}</div>` : '';
