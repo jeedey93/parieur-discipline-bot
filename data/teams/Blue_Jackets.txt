@@ -1,6 +1,6 @@
 ============================================================
 BLUE JACKETS - LINEUP
-Last Updated: 2026-12-05 08:19 PM ET
+Last Updated: 2026-12-07 02:51 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -8,7 +8,7 @@ FORWARD LINES:
 Line 1: Valeri Nichushkin — Adam Fantilli — Dmitri Voronkov
 Line 2: Matthew Knies — Luca Del Bel Belluz — Kent Johnson
 Line 3: Sean Monahan — Charlie Coyle — Cole Sillinger
-Line 4: Mikael Pyyhtia — Isac Lundestrom — Jack Williams
+Line 4: Mikael Pyyhtia — Conor Garland — Jack Williams
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,13 +18,13 @@ Pair 3: Jake Christiansen — Erik Gudbranson
 
 GOALIES:
 ----------------------------------------
-  Cam Talbot
   Jet Greaves
+  Cam Talbot
 
 SCRATCHED / INJURED:
 ----------------------------------------
   Ryan Lomberg (scratched)
-  Conor Garland (upper body) (injured)
+  Isac Lundestrom (scratched)
   Denton Mateychuk (upper body) (injured)
   Mathieu Olivier (upper body) (injured)
 
