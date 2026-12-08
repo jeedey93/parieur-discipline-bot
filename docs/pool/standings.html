@@ -1273,6 +1273,17 @@
         .pos-leader-team { font-family: 'Bebas Neue', cursive; font-size: 0.75rem; letter-spacing: 1px; color: var(--silver); flex-shrink: 0; }
         .pos-leader-sub-header { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 0.35rem 0.75rem 0.2rem; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 0.1rem; }
         .pos-leader-team-row .pos-leader-name { font-size: 0.8rem; }
+        .team-pos-rankings { background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 1.75rem; max-width: 560px; }
+        .team-pos-rankings-header, .team-pos-rankings-row { display: grid; grid-template-columns: 1fr repeat(3, 90px); align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .team-pos-rankings-row:last-child { border-bottom: none; }
+        .team-pos-rankings-header { background: rgba(255,255,255,0.03); }
+        .team-pos-rankings-row:hover { background: rgba(255,255,255,0.04); }
+        .tpr-name { font-size: 0.82rem; font-weight: 600; color: white; padding: 0.4rem 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .tpr-pos { font-family: 'Bebas Neue', cursive; font-size: 0.75rem; letter-spacing: 2px; text-align: center; padding: 0.4rem 0.5rem; }
+        .tpr-pos.F { color: var(--pink); } .tpr-pos.D { color: var(--blue); } .tpr-pos.G { color: var(--gold); }
+        .tpr-cell { display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.35rem 0.5rem; }
+        .tpr-rank { font-family: 'Bebas Neue', cursive; font-size: 0.75rem; color: rgba(255,255,255,0.3); min-width: 22px; }
+        .tpr-pts { font-family: 'Bebas Neue', cursive; font-size: 0.95rem; color: white; }
 
         /* "Pt/GP" tooltip on column header */
         .col-tooltip-wrap { position: relative; display: inline-flex; align-items: center; gap: 3px; cursor: help; }
@@ -4931,20 +4942,8 @@
             const slice = byPos[pos].slice(0, 10);
             const colTotal = slice.reduce((s, item) => s + item.pts, 0);
             grandTotal += colTotal;
-            const teamRows = [...teams].map(t => {
-              const s = teamSubScores(t);
-              const pts = pos === 'F' ? s.F + s.BF : pos === 'D' ? s.D + s.BD : s.G + s.BG;
-              return { name: t.name, pts };
-            }).sort((a, b) => b.pts - a.pts);
             return `<div class="pos-leader-col" id="pos-col-${pos}">
               <div class="pos-leader-col-header ${pos}">${posLabels[pos]} <small>POOL PTS</small></div>
-              <div class="pos-leader-sub-header">Team Rankings</div>
-              ${teamRows.map((row, i) => `<div class="pos-leader-row pos-leader-team-row">
-                <div class="pos-leader-rank">${i+1}</div>
-                <div class="pos-leader-name">${row.name}</div>
-                <div class="pos-leader-pts">${row.pts}</div>
-              </div>`).join('')}
-              <div class="pos-leader-sub-header">Player Leaders</div>
               ${slice.map((item, i) => {
                 const abbr = TEAM_ABBR[item.player.team];
                 return `<div class="pos-leader-row" onclick="showPlayerLinks('${item.player.nhl_player_id||''}','${item.player._slug||''}')" style="cursor:pointer">
@@ -4964,6 +4963,34 @@
         </div>
         <div class="pos-leaders-grand-total" style="display:none">
           Combined top-10 pool pts across all positions <strong>${grandTotal}</strong>
+        </div>`;
+
+      // Team rankings by position — all 3 positions in one compact horizontal table
+      const teamRankingRows = [...teams].map(t => {
+        const s = teamSubScores(t);
+        return { name: t.name, F: s.F + s.BF, D: s.D + s.BD, G: s.G + s.BG };
+      });
+      const rankFor = pos => {
+        const sorted = [...teamRankingRows].sort((a, b) => b[pos] - a[pos]);
+        return Object.fromEntries(sorted.map((r, i) => [r.name, i + 1]));
+      };
+      const rankF = rankFor('F'), rankD = rankFor('D'), rankG = rankFor('G');
+      const teamRankings = `
+        <div class="pool-section-title">Team Rankings <span>by Position</span></div>
+        <div class="team-pos-rankings">
+          <div class="team-pos-rankings-header">
+            <div class="tpr-name"></div>
+            <div class="tpr-pos F">FWD</div>
+            <div class="tpr-pos D">DEF</div>
+            <div class="tpr-pos G">GOA</div>
+          </div>
+          ${[...teamRankingRows].sort((a, b) => (rankF[a.name] + rankD[a.name] + rankG[a.name]) - (rankF[b.name] + rankD[b.name] + rankG[b.name])).map(row => `
+          <div class="team-pos-rankings-row">
+            <div class="tpr-name">${row.name}</div>
+            <div class="tpr-cell F"><span class="tpr-rank">#${rankF[row.name]}</span><span class="tpr-pts">${row.F}</span></div>
+            <div class="tpr-cell D"><span class="tpr-rank">#${rankD[row.name]}</span><span class="tpr-pts">${row.D}</span></div>
+            <div class="tpr-cell G"><span class="tpr-rank">#${rankG[row.name]}</span><span class="tpr-pts">${row.G}</span></div>
+          </div>`).join('')}
         </div>`;
 
       const allS = drafted.map(({ player, owner, pos, team }) => ({ player, owner, pos, team, pts: poolScoreAllStints(player, team, player._slug) })).sort((a, b) => b.pts - a.pts).slice(0, 10);
@@ -5143,7 +5170,7 @@
           }).join('')}
         </div>`;
 
-      return grid + top + injured + streaks;
+      return grid + teamRankings + top + injured + streaks;
     }
 
     // ── HISTORY / BUMP CHART ─────────────────────────────────────────────────────
