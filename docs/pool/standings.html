@@ -1271,7 +1271,8 @@
         .pos-leader-name { font-size: 0.85rem; font-weight: 700; color: white; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .pos-leader-owner { font-size: 0.72rem; font-weight: 700; border-radius: 3px; padding: 1px 5px; flex-shrink: 0; white-space: nowrap; max-width: 70px; overflow: hidden; text-overflow: ellipsis; }
         .pos-leader-team { font-family: 'Bebas Neue', cursive; font-size: 0.75rem; letter-spacing: 1px; color: var(--silver); flex-shrink: 0; }
-        .pos-leader-pts { font-family: 'Bebas Neue', cursive; font-size: 0.95rem; letter-spacing: 1px; color: white; min-width: 28px; text-align: right; flex-shrink: 0; }
+        .pos-leader-sub-header { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 0.35rem 0.75rem 0.2rem; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 0.1rem; }
+        .pos-leader-team-row .pos-leader-name { font-size: 0.8rem; }
 
         /* "Pt/GP" tooltip on column header */
         .col-tooltip-wrap { position: relative; display: inline-flex; align-items: center; gap: 3px; cursor: help; }
@@ -4930,8 +4931,20 @@
             const slice = byPos[pos].slice(0, 10);
             const colTotal = slice.reduce((s, item) => s + item.pts, 0);
             grandTotal += colTotal;
+            const teamRows = [...teams].map(t => {
+              const s = teamSubScores(t);
+              const pts = pos === 'F' ? s.F + s.BF : pos === 'D' ? s.D + s.BD : s.G + s.BG;
+              return { name: t.name, pts };
+            }).sort((a, b) => b.pts - a.pts);
             return `<div class="pos-leader-col" id="pos-col-${pos}">
               <div class="pos-leader-col-header ${pos}">${posLabels[pos]} <small>POOL PTS</small></div>
+              <div class="pos-leader-sub-header">Team Rankings</div>
+              ${teamRows.map((row, i) => `<div class="pos-leader-row pos-leader-team-row">
+                <div class="pos-leader-rank">${i+1}</div>
+                <div class="pos-leader-name">${row.name}</div>
+                <div class="pos-leader-pts">${row.pts}</div>
+              </div>`).join('')}
+              <div class="pos-leader-sub-header">Player Leaders</div>
               ${slice.map((item, i) => {
                 const abbr = TEAM_ABBR[item.player.team];
                 return `<div class="pos-leader-row" onclick="showPlayerLinks('${item.player.nhl_player_id||''}','${item.player._slug||''}')" style="cursor:pointer">
@@ -4951,27 +4964,6 @@
         </div>
         <div class="pos-leaders-grand-total" style="display:none">
           Combined top-10 pool pts across all positions <strong>${grandTotal}</strong>
-        </div>`;
-
-      // Team rankings by position
-      const teamRankings = `
-        <div class="pool-section-title">Team Rankings <span>by Position</span></div>
-        <div class="pos-leaders-grid">
-          ${['F','D','G'].map(pos => {
-            const rows = [...teams].map(t => {
-              const s = teamSubScores(t);
-              const pts = pos === 'F' ? s.F + s.BF : pos === 'D' ? s.D + s.BD : s.G + s.BG;
-              return { name: t.name, pts };
-            }).sort((a, b) => b.pts - a.pts);
-            return `<div class="pos-leader-col">
-              <div class="pos-leader-col-header ${pos}">${posLabels[pos]} <small>POOL PTS</small></div>
-              ${rows.map((row, i) => `<div class="pos-leader-row">
-                <div class="pos-leader-rank">${i+1}</div>
-                <div class="pos-leader-name" style="font-weight:600">${row.name}</div>
-                <div class="pos-leader-pts">${row.pts}</div>
-              </div>`).join('')}
-            </div>`;
-          }).join('')}
         </div>`;
 
       const allS = drafted.map(({ player, owner, pos, team }) => ({ player, owner, pos, team, pts: poolScoreAllStints(player, team, player._slug) })).sort((a, b) => b.pts - a.pts).slice(0, 10);
@@ -5151,7 +5143,7 @@
           }).join('')}
         </div>`;
 
-      return grid + teamRankings + top + injured + streaks;
+      return grid + top + injured + streaks;
     }
 
     // ── HISTORY / BUMP CHART ─────────────────────────────────────────────────────
