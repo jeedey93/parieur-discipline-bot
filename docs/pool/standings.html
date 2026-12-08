@@ -1273,30 +1273,32 @@
         .pos-leader-team { font-family: 'Bebas Neue', cursive; font-size: 0.75rem; letter-spacing: 1px; color: var(--silver); flex-shrink: 0; }
         .pos-leader-sub-header { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 0.35rem 0.75rem 0.2rem; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 0.1rem; }
         .pos-leader-team-row .pos-leader-name { font-size: 0.8rem; }
-        .team-pos-rankings { border-radius: 14px; overflow: hidden; margin-bottom: 1.75rem; max-width: 640px; box-shadow: 0 4px 24px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.07); }
-        .team-pos-rankings-header { display: grid; grid-template-columns: 1fr repeat(3, 72px); align-items: center; background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .team-pos-rankings-row { display: grid; grid-template-columns: 1fr repeat(3, 72px); align-items: center; border-bottom: 1px solid rgba(255,255,255,0.04); transition: background 0.15s; }
+        .team-pos-rankings { border-radius: 16px; overflow: hidden; margin-bottom: 1.75rem; max-width: 680px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); background: rgba(10,16,28,0.95); }
+        .team-pos-rankings-header { display: grid; grid-template-columns: 1fr repeat(3, 80px); align-items: stretch; border-bottom: 2px solid rgba(255,255,255,0.08); }
+        .team-pos-rankings-row { display: grid; grid-template-columns: 1fr repeat(3, 80px); align-items: stretch; border-bottom: 1px solid rgba(255,255,255,0.04); transition: background 0.15s; }
         .team-pos-rankings-row:last-child { border-bottom: none; }
-        .team-pos-rankings-row:nth-child(even) { background: rgba(255,255,255,0.02); }
-        .team-pos-rankings-row:hover { background: rgba(255,255,255,0.06); }
-        .team-pos-rankings-row.tpr-top1 { background: linear-gradient(90deg, rgba(255,184,28,0.08) 0%, transparent 60%); }
-        .tpr-name { font-size: 0.85rem; font-weight: 700; color: white; padding: 0.6rem 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .tpr-row-rank { font-family: 'Bebas Neue', cursive; font-size: 0.8rem; color: rgba(255,255,255,0.25); margin-right: 0.4rem; }
-        .tpr-pos-header { font-family: 'Bebas Neue', cursive; font-size: 0.85rem; letter-spacing: 3px; text-align: center; padding: 0.55rem 0.5rem; }
-        .tpr-pos-header.F { color: var(--pink); } .tpr-pos-header.D { color: var(--blue); } .tpr-pos-header.G { color: var(--gold); }
-        .tpr-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.5rem 0.4rem; gap: 2px; }
-        .tpr-rank { font-family: 'Bebas Neue', cursive; font-size: 1.5rem; line-height: 1; color: rgba(255,255,255,0.4); }
-        .tpr-rank.rank-1 { color: var(--gold); }
+        .team-pos-rankings-row:hover { background: rgba(255,255,255,0.04); }
+        .team-pos-rankings-row.tpr-top1 .tpr-name { color: var(--gold); }
+        .tpr-name { font-size: 0.88rem; font-weight: 700; color: rgba(255,255,255,0.9); padding: 0.7rem 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 0.5rem; border-right: 1px solid rgba(255,255,255,0.05); }
+        .tpr-row-rank { font-family: 'Bebas Neue', cursive; font-size: 1rem; color: rgba(255,255,255,0.2); min-width: 18px; }
+        .tpr-top1 .tpr-row-rank { color: var(--gold); }
+        .tpr-pos-header { font-family: 'Bebas Neue', cursive; font-size: 1rem; letter-spacing: 3px; text-align: center; padding: 0.6rem 0.4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+        .tpr-pos-header .tpr-pos-icon { font-size: 1rem; }
+        .tpr-pos-header.F { color: var(--pink); background: rgba(255,122,138,0.06); border-left: 1px solid rgba(255,122,138,0.15); }
+        .tpr-pos-header.D { color: var(--blue); background: rgba(125,180,255,0.06); border-left: 1px solid rgba(125,180,255,0.15); }
+        .tpr-pos-header.G { color: var(--gold); background: rgba(255,184,28,0.06); border-left: 1px solid rgba(255,184,28,0.15); }
+        .tpr-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.55rem 0.3rem; gap: 1px; }
+        .tpr-cell.F { border-left: 1px solid rgba(255,122,138,0.08); }
+        .tpr-cell.D { border-left: 1px solid rgba(125,180,255,0.08); }
+        .tpr-cell.G { border-left: 1px solid rgba(255,184,28,0.08); }
+        .tpr-rank { font-family: 'Bebas Neue', cursive; font-size: 1.8rem; line-height: 1; color: rgba(255,255,255,0.25); }
+        .tpr-rank.rank-1 { color: var(--gold); text-shadow: 0 0 12px rgba(255,184,28,0.4); }
         .tpr-rank.rank-2 { color: var(--silver); }
         .tpr-rank.rank-3 { color: #cd7f32; }
-        .tpr-pts { font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.25); line-height: 1; }
-        .tpr-cell.F .tpr-rank.rank-1, .tpr-cell.F .tpr-rank.rank-2, .tpr-cell.F .tpr-rank.rank-3 { color: inherit; }
-        .tpr-cell.F .tpr-rank.rank-1 { color: var(--gold); }
-        .tpr-cell.F .tpr-rank.rank-2 { color: var(--silver); }
-        .tpr-cell.F .tpr-rank.rank-3 { color: #cd7f32; }
-        .tpr-cell.F .tpr-pts { color: rgba(255,122,138,0.5); }
-        .tpr-cell.D .tpr-pts { color: rgba(125,180,255,0.5); }
-        .tpr-cell.G .tpr-pts { color: rgba(255,184,28,0.5); }
+        .tpr-pts { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.5px; color: rgba(255,255,255,0.2); line-height: 1; margin-top: 1px; }
+        .tpr-cell.F .tpr-pts { color: rgba(255,122,138,0.4); }
+        .tpr-cell.D .tpr-pts { color: rgba(125,180,255,0.4); }
+        .tpr-cell.G .tpr-pts { color: rgba(255,184,28,0.4); }
 
         /* "Pt/GP" tooltip on column header */
         .col-tooltip-wrap { position: relative; display: inline-flex; align-items: center; gap: 3px; cursor: help; }
@@ -4995,10 +4997,10 @@
         <div class="pool-section-title">Team Rankings <span>by Position</span></div>
         <div class="team-pos-rankings">
           <div class="team-pos-rankings-header">
-            <div class="tpr-name"></div>
-            <div class="tpr-pos-header F">FWD</div>
-            <div class="tpr-pos-header D">DEF</div>
-            <div class="tpr-pos-header G">GOA</div>
+            <div class="tpr-name" style="border-right:1px solid rgba(255,255,255,0.05);font-size:0.7rem;letter-spacing:2px;color:rgba(255,255,255,0.3);font-weight:700">TEAM</div>
+            <div class="tpr-pos-header F"><span class="tpr-pos-icon">⚡</span>FWD</div>
+            <div class="tpr-pos-header D"><span class="tpr-pos-icon">🛡</span>DEF</div>
+            <div class="tpr-pos-header G"><span class="tpr-pos-icon">🧤</span>GOA</div>
           </div>
           ${sortedTeams.map((row, i) => `
           <div class="team-pos-rankings-row${i === 0 ? ' tpr-top1' : ''}">
