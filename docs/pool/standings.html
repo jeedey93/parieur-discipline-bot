@@ -4934,7 +4934,7 @@
               <div class="pos-leader-col-header ${pos}">${posLabels[pos]} <small>POOL PTS</small></div>
               ${slice.map((item, i) => {
                 const abbr = TEAM_ABBR[item.player.team];
-                return `<div class="pos-leader-row">
+                return `<div class="pos-leader-row" onclick="showPlayerLinks('${item.player.nhl_player_id||''}','${item.player._slug||''}')" style="cursor:pointer">
                   <div class="pos-leader-rank">${i+1}</div>
                   <div class="pos-leader-name">${formatName(item.player.player_name)}</div>
                   <div class="pos-leader-team">${abbr||'—'}</div>
@@ -4974,7 +4974,7 @@
             const d = ownedStatsAllStints(p, item.team, p._slug);
             const s1 = d.pos === 'G' ? d.wins      : d.goals;
             const s2 = d.pos === 'G' ? d.shutouts  : d.assists;
-            return `<div class="top-player-row">
+            return `<div class="top-player-row" onclick="showPlayerLinks('${p.nhl_player_id||''}','${p._slug||''}')" style="cursor:pointer">
               <div class="top-player-rank">${i+1}</div>
               <div class="top-player-info">${logo}
                 <div>
