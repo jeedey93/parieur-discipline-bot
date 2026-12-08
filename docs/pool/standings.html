@@ -4953,6 +4953,32 @@
           Combined top-10 pool pts across all positions <strong>${grandTotal}</strong>
         </div>`;
 
+      // Team rankings by position
+      const teamPosPts = {}; // { teamName: { F: 0, D: 0, G: 0 } }
+      teams.forEach(t => { teamPosPts[t.name] = { F: 0, D: 0, G: 0 }; });
+      drafted.forEach(({ owner, pos, player, team }) => {
+        if (teamPosPts[owner] && teamPosPts[owner][pos] !== undefined)
+          teamPosPts[owner][pos] += poolScoreAllStints(player, team, player._slug);
+      });
+      const teamRankings = `
+        <div class="pool-section-title">Team Rankings <span>by Position</span></div>
+        <div class="pos-leaders-grid">
+          ${['F','D','G'].map(pos => {
+            const rows = Object.entries(teamPosPts)
+              .map(([name, pts]) => ({ name, pts: pts[pos] }))
+              .sort((a, b) => b.pts - a.pts);
+            const posColor = pos === 'F' ? '#7db4ff' : pos === 'D' ? '#22c55e' : 'var(--gold)';
+            return `<div class="pos-leader-col">
+              <div class="pos-leader-col-header ${pos}">${posLabels[pos]} <small>POOL PTS</small></div>
+              ${rows.map((row, i) => `<div class="pos-leader-row">
+                <div class="pos-leader-rank">${i+1}</div>
+                <div class="pos-leader-name" style="font-weight:600">${row.name}</div>
+                <div class="pos-leader-pts">${row.pts}</div>
+              </div>`).join('')}
+            </div>`;
+          }).join('')}
+        </div>`;
+
       const allS = drafted.map(({ player, owner, pos, team }) => ({ player, owner, pos, team, pts: poolScoreAllStints(player, team, player._slug) })).sort((a, b) => b.pts - a.pts).slice(0, 10);
 
       const top = `
@@ -5130,7 +5156,7 @@
           }).join('')}
         </div>`;
 
-      return grid + top + injured + streaks;
+      return grid + teamRankings + top + injured + streaks;
     }
 
     // ── HISTORY / BUMP CHART ─────────────────────────────────────────────────────
