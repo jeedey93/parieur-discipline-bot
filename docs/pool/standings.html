@@ -1274,22 +1274,22 @@
         .pos-leader-sub-header { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 0.35rem 0.75rem 0.2rem; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 0.1rem; }
         .pos-leader-team-row .pos-leader-name { font-size: 0.8rem; }
         .team-pos-rankings { border-radius: 14px; overflow: hidden; margin-bottom: 1.75rem; max-width: 600px; box-shadow: 0 4px 24px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.07); }
-        .team-pos-rankings-header { display: grid; grid-template-columns: 1fr repeat(3, 100px); align-items: center; background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .team-pos-rankings-row { display: grid; grid-template-columns: 1fr repeat(3, 100px); align-items: center; border-bottom: 1px solid rgba(255,255,255,0.04); transition: background 0.15s; }
+        .team-pos-rankings-header { display: grid; grid-template-columns: 1fr repeat(3, 110px); align-items: center; background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .team-pos-rankings-row { display: grid; grid-template-columns: 1fr repeat(3, 110px); align-items: center; border-bottom: 1px solid rgba(255,255,255,0.04); transition: background 0.15s; }
         .team-pos-rankings-row:last-child { border-bottom: none; }
         .team-pos-rankings-row:nth-child(even) { background: rgba(255,255,255,0.02); }
         .team-pos-rankings-row:hover { background: rgba(255,255,255,0.06); }
         .team-pos-rankings-row.tpr-top1 { background: linear-gradient(90deg, rgba(255,184,28,0.08) 0%, transparent 60%); }
-        .tpr-name { font-size: 0.85rem; font-weight: 700; color: white; padding: 0.55rem 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .tpr-name { font-size: 0.85rem; font-weight: 700; color: white; padding: 0.6rem 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .tpr-row-rank { font-family: 'Bebas Neue', cursive; font-size: 0.8rem; color: rgba(255,255,255,0.25); margin-right: 0.4rem; }
-        .tpr-pos-header { font-family: 'Bebas Neue', cursive; font-size: 0.8rem; letter-spacing: 3px; text-align: center; padding: 0.5rem; }
+        .tpr-pos-header { font-family: 'Bebas Neue', cursive; font-size: 0.85rem; letter-spacing: 3px; text-align: center; padding: 0.55rem 0.5rem; }
         .tpr-pos-header.F { color: var(--pink); } .tpr-pos-header.D { color: var(--blue); } .tpr-pos-header.G { color: var(--gold); }
-        .tpr-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.45rem 0.5rem; gap: 1px; }
-        .tpr-rank { font-family: 'Bebas Neue', cursive; font-size: 0.7rem; color: rgba(255,255,255,0.3); line-height: 1; }
-        .tpr-rank.rank-1 { color: var(--gold); font-size: 0.75rem; }
-        .tpr-rank.rank-2 { color: var(--silver); }
-        .tpr-rank.rank-3 { color: #cd7f32; }
-        .tpr-pts { font-family: 'Bebas Neue', cursive; font-size: 1.05rem; color: white; line-height: 1; }
+        .tpr-cell { display: flex; flex-direction: row; align-items: center; justify-content: center; padding: 0.5rem 0.4rem; gap: 0.5rem; }
+        .tpr-rank { display: inline-flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', cursive; font-size: 0.75rem; background: rgba(255,255,255,0.08); border-radius: 4px; padding: 1px 5px; color: rgba(255,255,255,0.4); min-width: 26px; }
+        .tpr-rank.rank-1 { background: rgba(255,184,28,0.2); color: var(--gold); font-size: 0.85rem; }
+        .tpr-rank.rank-2 { background: rgba(168,178,190,0.15); color: var(--silver); }
+        .tpr-rank.rank-3 { background: rgba(205,127,50,0.15); color: #cd7f32; }
+        .tpr-pts { font-family: 'Bebas Neue', cursive; font-size: 1.2rem; line-height: 1; }
         .tpr-cell.F .tpr-pts { color: var(--pink); }
         .tpr-cell.D .tpr-pts { color: var(--blue); }
         .tpr-cell.G .tpr-pts { color: var(--gold); }
@@ -4985,7 +4985,7 @@
       };
       const rankF = rankFor('F'), rankD = rankFor('D'), rankG = rankFor('G');
       const rankClass = r => r === 1 ? 'rank-1' : r === 2 ? 'rank-2' : r === 3 ? 'rank-3' : '';
-      const medal = r => r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : `#${r}`;
+      const rankLabel = r => `#${r}`;
       const sortedTeams = [...teamRankingRows].sort((a, b) => (rankF[a.name] + rankD[a.name] + rankG[a.name]) - (rankF[b.name] + rankD[b.name] + rankG[b.name]));
       const teamRankings = `
         <div class="pool-section-title">Team Rankings <span>by Position</span></div>
@@ -4999,9 +4999,9 @@
           ${sortedTeams.map((row, i) => `
           <div class="team-pos-rankings-row${i === 0 ? ' tpr-top1' : ''}">
             <div class="tpr-name"><span class="tpr-row-rank">${i+1}</span>${row.name}</div>
-            <div class="tpr-cell F"><span class="tpr-rank ${rankClass(rankF[row.name])}">${medal(rankF[row.name])}</span><span class="tpr-pts">${row.F}</span></div>
-            <div class="tpr-cell D"><span class="tpr-rank ${rankClass(rankD[row.name])}">${medal(rankD[row.name])}</span><span class="tpr-pts">${row.D}</span></div>
-            <div class="tpr-cell G"><span class="tpr-rank ${rankClass(rankG[row.name])}">${medal(rankG[row.name])}</span><span class="tpr-pts">${row.G}</span></div>
+            <div class="tpr-cell F"><span class="tpr-rank ${rankClass(rankF[row.name])}">${rankLabel(rankF[row.name])}</span><span class="tpr-pts">${row.F}</span></div>
+            <div class="tpr-cell D"><span class="tpr-rank ${rankClass(rankD[row.name])}">${rankLabel(rankD[row.name])}</span><span class="tpr-pts">${row.D}</span></div>
+            <div class="tpr-cell G"><span class="tpr-rank ${rankClass(rankG[row.name])}">${rankLabel(rankG[row.name])}</span><span class="tpr-pts">${row.G}</span></div>
           </div>`).join('')}
         </div>`;
 
