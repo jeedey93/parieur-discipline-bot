@@ -4954,20 +4954,15 @@
         </div>`;
 
       // Team rankings by position
-      const teamPosPts = {}; // { teamName: { F: 0, D: 0, G: 0 } }
-      teams.forEach(t => { teamPosPts[t.name] = { F: 0, D: 0, G: 0 }; });
-      drafted.forEach(({ owner, pos, player, team }) => {
-        if (teamPosPts[owner] && teamPosPts[owner][pos] !== undefined)
-          teamPosPts[owner][pos] += poolScoreAllStints(player, team, player._slug);
-      });
       const teamRankings = `
         <div class="pool-section-title">Team Rankings <span>by Position</span></div>
         <div class="pos-leaders-grid">
           ${['F','D','G'].map(pos => {
-            const rows = Object.entries(teamPosPts)
-              .map(([name, pts]) => ({ name, pts: pts[pos] }))
-              .sort((a, b) => b.pts - a.pts);
-            const posColor = pos === 'F' ? '#7db4ff' : pos === 'D' ? '#22c55e' : 'var(--gold)';
+            const rows = [...teams].map(t => {
+              const s = teamSubScores(t);
+              const pts = pos === 'F' ? s.F + s.BF : pos === 'D' ? s.D + s.BD : s.G + s.BG;
+              return { name: t.name, pts };
+            }).sort((a, b) => b.pts - a.pts);
             return `<div class="pos-leader-col">
               <div class="pos-leader-col-header ${pos}">${posLabels[pos]} <small>POOL PTS</small></div>
               ${rows.map((row, i) => `<div class="pos-leader-row">
