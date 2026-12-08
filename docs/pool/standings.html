@@ -3269,8 +3269,8 @@
       if (rank === 1) return { text: `👑 ${ordinal(rank)}`, cls: 'r1' };
       if (rank === 2) return { text: ordinal(rank), cls: 'r2' };
       if (rank === 3) return { text: ordinal(rank), cls: 'r3' };
-      if (rank === total) return { text: `${ordinal(rank)} of ${total}`, cls: 'rlast' };
-      return { text: `${ordinal(rank)} of ${total}`, cls: 'rmid' };
+      if (rank === total) return { text: ordinal(rank), cls: 'rlast' };
+      return { text: ordinal(rank), cls: 'rmid' };
     }
 
     // ── NAV ──────────────────────────────────────────────────────────────────────
