@@ -4000,11 +4000,11 @@
       const allP = [];
       teams.forEach(t => { const rp = rosterPlayers(t.roster); [...rp.F, ...rp.D, ...rp.G].filter(Boolean).forEach(p => { const pts = poolScore(p), capM = (p.cap_hit || 0) / 1e6; if (pts > 0 && capM > 0) allP.push({ p, t, pts, capM, ratio: pts / capM }); }); });
       allP.sort((a, b) => b.ratio - a.ratio);
-      if (allP.length) { const steal = allP[0]; data.push({ group:'Individual Stars', color:'blue', icon:'🚀', label:'Best Steal in Pool', main:formatName(steal.p.player_name), sub:`${steal.pts} pts (season) · $${steal.capM.toFixed(1)}M · owned by ${steal.t.name}` }); }
+      if (allP.length) { const steal = allP[0]; data.push({ group:'Individual Stars', color:'blue', icon:'🚀', label:'Best Steal in Pool', main:formatName(steal.p.player_name), sub:`${steal.pts} pts (season) · $${steal.capM.toFixed(1)}M · owned by ${steal.t.name}`, slug:steal.p.puckpedia_slug, nhlId:steal.p.nhl_player_id }); }
 
       // 4. Pool-wide Worst Contract (cross-team highlight, kept in Individual Stars)
       const worstPool = allP.filter(x => x.capM >= 2 && x.pts >= 1).sort((a, b) => a.ratio - b.ratio);
-      if (worstPool.length) { const bust = worstPool[0]; data.push({ group:'Individual Stars', color:'red', icon:'💸', label:'Worst Contract in Pool', main:formatName(bust.p.player_name), sub:`${bust.pts} pts (season) · $${bust.capM.toFixed(1)}M · owned by ${bust.t.name}` }); }
+      if (worstPool.length) { const bust = worstPool[0]; data.push({ group:'Individual Stars', color:'red', icon:'💸', label:'Worst Contract in Pool', main:formatName(bust.p.player_name), sub:`${bust.pts} pts (season) · $${bust.capM.toFixed(1)}M · owned by ${bust.t.name}`, slug:bust.p.puckpedia_slug, nhlId:bust.p.nhl_player_id }); }
 
       // 5. Biggest Mover (yesterday → today delta via localStorage snapshot)
       const snap = loadPtsSnapshot();
@@ -4035,7 +4035,7 @@
       carryData.sort((a, b) => b.pct - a.pct);
       if (carryData.length) {
         const top = carryData[0];
-        data.push({ group:'Individual Stars', color:'blue', icon:'🏋️', label:'Biggest Carry', main:formatName(top.p.player_name), sub:`${top.pts} pts — ${Math.round(top.pct * 100)}% of ${top.t.name}'s total` });
+        data.push({ group:'Individual Stars', color:'blue', icon:'🏋️', label:'Biggest Carry', main:formatName(top.p.player_name), sub:`${top.pts} pts — ${Math.round(top.pct * 100)}% of ${top.t.name}'s total`, slug:top.p.puckpedia_slug, nhlId:top.p.nhl_player_id });
       }
 
       // 7. Coldest Team — position group ranked last in the pool
@@ -4058,17 +4058,17 @@
 
       // 8. Best Forward (most pts by a single F)
       const bestF = allP.filter(x => normalizePos(x.p.position) !== 'G' && normalizePos(x.p.position) !== 'D').sort((a, b) => b.pts - a.pts);
-      if (bestF.length) { const top = bestF[0]; data.push({ group:'Individual Stars', color:'gold', icon:'⚽', label:'Best Forward', main:formatName(top.p.player_name), sub:`${top.pts} pts · owned by ${top.t.name}` }); }
+      if (bestF.length) { const top = bestF[0]; data.push({ group:'Individual Stars', color:'gold', icon:'⚽', label:'Best Forward', main:formatName(top.p.player_name), sub:`${top.pts} pts · owned by ${top.t.name}`, slug:top.p.puckpedia_slug, nhlId:top.p.nhl_player_id }); }
 
       // 9. Best Defenceman (most pts by a single D)
       const bestD = allP.filter(x => normalizePos(x.p.position) === 'D').sort((a, b) => b.pts - a.pts);
-      if (bestD.length) { const top = bestD[0]; data.push({ group:'Individual Stars', color:'blue', icon:'🛡️', label:'Best Defenceman', main:formatName(top.p.player_name), sub:`${top.pts} pts · owned by ${top.t.name}` }); }
+      if (bestD.length) { const top = bestD[0]; data.push({ group:'Individual Stars', color:'blue', icon:'🛡️', label:'Best Defenceman', main:formatName(top.p.player_name), sub:`${top.pts} pts · owned by ${top.t.name}`, slug:top.p.puckpedia_slug, nhlId:top.p.nhl_player_id }); }
 
       // 10. Best Goalie (most pts by a single G)
       const gAllP = [];
       teams.forEach(t => { const rp = rosterPlayers(t.roster); [...rp.G].filter(Boolean).forEach(p => { const pts = poolScoreOwned(p, t, p._slug); gAllP.push({ p, t, pts }); }); });
       gAllP.sort((a, b) => b.pts - a.pts);
-      if (gAllP.length && gAllP[0].pts > 0) { const top = gAllP[0]; data.push({ group:'Individual Stars', color:'green', icon:'🧤', label:'Best Goalie', main:formatName(top.p.player_name), sub:`${top.pts} pts · owned by ${top.t.name}` }); }
+      if (gAllP.length && gAllP[0].pts > 0) { const top = gAllP[0]; data.push({ group:'Individual Stars', color:'green', icon:'🧤', label:'Best Goalie', main:formatName(top.p.player_name), sub:`${top.pts} pts · owned by ${top.t.name}`, slug:top.p.puckpedia_slug, nhlId:top.p.nhl_player_id }); }
 
       // 11. Most GP across a roster
       const gpTeams = sorted.map(t => {
@@ -4140,7 +4140,7 @@
         });
       });
       sniperData.sort((a, b) => b.g - a.g);
-      if (sniperData.length) { const top = sniperData[0]; data.push({ group:'Individual Stars', color:'red', icon:'🎯', label:'Top Sniper', main:formatName(top.p.player_name), sub:`${top.g} goals · owned by ${top.t.name}` }); }
+      if (sniperData.length) { const top = sniperData[0]; data.push({ group:'Individual Stars', color:'red', icon:'🎯', label:'Top Sniper', main:formatName(top.p.player_name), sub:`${top.g} goals · owned by ${top.t.name}`, slug:top.p.puckpedia_slug, nhlId:top.p.nhl_player_id }); }
 
       // 16. Playmaker (most assists by a single player pool-wide)
       const playmakerData = [];
@@ -4153,7 +4153,7 @@
         });
       });
       playmakerData.sort((a, b) => b.a - a.a);
-      if (playmakerData.length) { const top = playmakerData[0]; data.push({ group:'Individual Stars', color:'blue', icon:'🎪', label:'Top Playmaker', main:formatName(top.p.player_name), sub:`${top.a} assists · owned by ${top.t.name}` }); }
+      if (playmakerData.length) { const top = playmakerData[0]; data.push({ group:'Individual Stars', color:'blue', icon:'🎪', label:'Top Playmaker', main:formatName(top.p.player_name), sub:`${top.a} assists · owned by ${top.t.name}`, slug:top.p.puckpedia_slug, nhlId:top.p.nhl_player_id }); }
 
       // 17. Hottest Team (most pts scored yesterday via snapshot delta)
       {
