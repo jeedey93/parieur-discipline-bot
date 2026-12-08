@@ -4992,7 +4992,8 @@
       const rankF = rankFor('F'), rankD = rankFor('D'), rankG = rankFor('G');
       const rankClass = r => r === 1 ? 'rank-1' : r === 2 ? 'rank-2' : r === 3 ? 'rank-3' : '';
       const rankLabel = r => `#${r}`;
-      const sortedTeams = [...teamRankingRows].sort((a, b) => (rankF[a.name] + rankD[a.name] + rankG[a.name]) - (rankF[b.name] + rankD[b.name] + rankG[b.name]));
+      // Sort by total pool points (matches main standings order)
+      const sortedTeams = [...teamRankingRows].sort((a, b) => (b.F + b.D + b.G) - (a.F + a.D + a.G));
       const teamRankings = `
         <div class="pool-section-title">Team Rankings <span>by Position</span></div>
         <div class="team-pos-rankings">
