@@ -2401,6 +2401,8 @@
         teams.forEach(t => {
           const r = rosterPlayers(t.roster);
           ['F','D','G'].forEach(pos => r[pos].filter(Boolean).forEach(p => list.push({ player:p, owner:t.name, pos, team:t })));
+          // Include benched players (swapped out but still on team)
+          r.B.filter(Boolean).forEach(p => list.push({ player:p, owner:t.name, pos: normalizePos(p.position), team:t }));
         });
         _cache.drafted = list;
       }
@@ -4939,20 +4941,18 @@
       drafted.forEach(({ player, owner, pos, team }) => {
         byPos[pos].push({ player, owner, team, pts: poolScoreAllStints(player, team, player._slug), dropped: false });
       });
-      // Include dropped players (pickup swaps where player_out had pool pts)
+      // Include gone players (any swap where player_out is no longer on any team roster)
       const sm = slugMap();
-      const droppedSeen = new Set(); // avoid dupes if dropped multiple times
-      _benchSwaps.filter(s => s.reason === 'pickup' && typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0).forEach(s => {
-        const key = `${s.team_id}:${s.player_out_slug}`;
+      const allCurrentSlugs = new Set(teams.flatMap(t => [...(t.roster.F||[]), ...(t.roster.D||[]), ...(t.roster.G||[]), ...(t.roster.B||[])]).filter(Boolean));
+      const droppedSeen = new Set();
+      _benchSwaps.filter(s => typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0 && !allCurrentSlugs.has(s.player_out_slug)).forEach(s => {
+        const key = s.player_out_slug; // one entry per player regardless of team
         if (droppedSeen.has(key)) return;
         droppedSeen.add(key);
         const player = sm[s.player_out_slug];
         if (!player) return;
         const pos = normalizePos(s.player_out_position || player.position);
         const teamName = teams.find(t => t.id === s.team_id)?.name ?? '';
-        // Don't add if currently on a team (allDraftedPlayers already has them)
-        const alreadyDrafted = byPos[pos].some(e => e.player._slug === s.player_out_slug);
-        if (alreadyDrafted) return;
         byPos[pos].push({ player, owner: teamName, team: null, pts: s.player_out_pts_at_swap, dropped: true, nhlId: s.player_out_nhl_id || player.nhl_player_id });
       });
       ['F','D','G'].forEach(pos => byPos[pos].sort((a, b) => b.pts - a.pts));
@@ -5034,14 +5034,12 @@
 
       const allS = [
         ...drafted.map(({ player, owner, pos, team }) => ({ player, owner, pos, team, pts: poolScoreAllStints(player, team, player._slug), dropped: false })),
-        ..._benchSwaps.filter(s => s.reason === 'pickup' && typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0).reduce((acc, s) => {
-          const key = `${s.team_id}:${s.player_out_slug}`;
+        ..._benchSwaps.filter(s => typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0 && !allCurrentSlugs.has(s.player_out_slug)).reduce((acc, s) => {
+          const key = s.player_out_slug;
           if (acc.seen.has(key)) return acc;
           acc.seen.add(key);
           const player = sm[s.player_out_slug];
           if (!player) return acc;
-          const alreadyIn = drafted.some(d => d.player._slug === s.player_out_slug);
-          if (alreadyIn) return acc;
           const teamName = teams.find(t => t.id === s.team_id)?.name ?? '';
           acc.list.push({ player, owner: teamName, pos: normalizePos(s.player_out_position || player.position), team: null, pts: s.player_out_pts_at_swap, dropped: true });
           return acc;
