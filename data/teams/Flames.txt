@@ -1,13 +1,13 @@
 ============================================================
 FLAMES - LINEUP
-Last Updated: 2026-12-05 08:19 PM ET
+Last Updated: 2026-12-08 10:35 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Joel Farabee — Mikael Backlund — Matt Coronato
-Line 2: Matvei Gridin — Martin Pospisil — Ryan Strome
-Line 3: Yegor Sharangovich — Morgan Frost — Rory Kerins
+Line 1: Joel Farabee — Morgan Frost — Matt Coronato
+Line 2: Rory Kerins — Mikael Backlund — Yegor Sharangovich
+Line 3: Matvei Gridin — Martin Pospisil — Ryan Strome
 Line 4: Maxim Tsyplakov — Jonathan Castagna — Adam Klapka
 
 DEFENSE PAIRS:
@@ -23,6 +23,7 @@ GOALIES:
 
 SCRATCHED / INJURED:
 ----------------------------------------
+  Andreas Englund (scratched)
   Brayden Pachal (scratched)
   Alex Nylander (scratched)
   Kevin Bahl (lower body) (injured)

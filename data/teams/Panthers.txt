@@ -1,6 +1,6 @@
 ============================================================
 PANTHERS - LINEUP
-Last Updated: 2026-12-05 08:19 PM ET
+Last Updated: 2026-12-08 10:35 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -14,7 +14,7 @@ DEFENSE PAIRS:
 ----------------------------------------
 Pair 1: Gustav Forsling — Aaron Ekblad
 Pair 2: Niko Mikkola — Seth Jones
-Pair 3: Dmitry Kulikov — Radko Gudas
+Pair 3: Dmitry Kulikov — Uvis Balinskis
 
 GOALIES:
 ----------------------------------------
@@ -23,7 +23,7 @@ GOALIES:
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Uvis Balinskis (scratched)
+  Radko Gudas (scratched)
   Jonah Gadjovich (neck) (injured)
   Garnet Hathaway (lower body) (injured)
 
