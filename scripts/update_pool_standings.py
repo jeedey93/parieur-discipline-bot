@@ -533,6 +533,8 @@ def main():
     try:
         import urllib.request
         NHL_TODAY_FILE = "docs/data/nhl_today.json"
+        montreal_tz = ZoneInfo('America/Toronto')
+        today_str = datetime.now(montreal_tz).strftime('%Y-%m-%d')
         _req = urllib.request.Request(
             f"https://api-web.nhle.com/v1/schedule/{today_str}",
             headers={"User-Agent": "Mozilla/5.0"}
