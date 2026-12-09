@@ -4944,18 +4944,24 @@
       drafted.forEach(({ player, owner, pos, team }) => {
         byPos[pos].push({ player, owner, team, pts: poolScoreAllStints(player, team, player._slug), dropped: false });
       });
-      // Past stints: one row per swap record where player was on a different team than now
-      // This covers traded players (past team stint) and fully dropped players
+      // Past stints: sum pts per (slug, team) pair, one row per unique player+team combo
+      const pastStintMap = {}; // key: "slug|team_id" → { pts, teamName, player, pos }
       _benchSwaps.filter(s => typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0).forEach(s => {
         const player = sm[s.player_out_slug];
         if (!player) return;
-        const pos = normalizePos(s.player_out_position || player.position);
-        // Find which team the player is currently on (if any)
         const currentTeam = teams.find(t => [...(t.roster.F||[]), ...(t.roster.D||[]), ...(t.roster.G||[]), ...(t.roster.B||[])].includes(s.player_out_slug));
-        // Skip if this swap is from their current team (already counted above)
-        if (currentTeam && currentTeam.id === s.team_id) return;
-        const teamName = teams.find(t => t.id === s.team_id)?.name ?? '';
-        byPos[pos].push({ player, owner: teamName, team: null, pts: s.player_out_pts_at_swap, dropped: true, nhlId: s.player_out_nhl_id || player.nhl_player_id });
+        if (currentTeam && currentTeam.id === s.team_id) return; // current team — already counted above
+        const key = `${s.player_out_slug}|${s.team_id}`;
+        if (pastStintMap[key]) {
+          pastStintMap[key].pts += s.player_out_pts_at_swap;
+        } else {
+          const teamName = teams.find(t => t.id === s.team_id)?.name ?? '';
+          const pos = normalizePos(s.player_out_position || player.position);
+          pastStintMap[key] = { player, owner: teamName, pos, team: null, pts: s.player_out_pts_at_swap, dropped: true, nhlId: s.player_out_nhl_id || player.nhl_player_id };
+        }
+      });
+      Object.values(pastStintMap).forEach(entry => {
+        if (byPos[entry.pos]) byPos[entry.pos].push(entry);
       });
       ['F','D','G'].forEach(pos => byPos[pos].sort((a, b) => b.pts - a.pts));
       const posLabels = { F: 'Forwards', D: 'Defence', G: 'Goalies' };
@@ -5036,15 +5042,7 @@
 
       const allS = [
         ...drafted.map(({ player, owner, pos, team }) => ({ player, owner, pos, team, pts: poolScoreAllStints(player, team, player._slug), dropped: false })),
-        ..._benchSwaps.filter(s => typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0).reduce((acc, s) => {
-          const player = sm[s.player_out_slug];
-          if (!player) return acc;
-          const currentTeam = teams.find(t => [...(t.roster.F||[]), ...(t.roster.D||[]), ...(t.roster.G||[]), ...(t.roster.B||[])].includes(s.player_out_slug));
-          if (currentTeam && currentTeam.id === s.team_id) return acc;
-          const teamName = teams.find(t => t.id === s.team_id)?.name ?? '';
-          acc.push({ player, owner: teamName, pos: normalizePos(s.player_out_position || player.position), team: null, pts: s.player_out_pts_at_swap, dropped: true });
-          return acc;
-        }, []),
+        ...Object.values(pastStintMap),
       ].sort((a, b) => b.pts - a.pts).slice(0, 10);
 
       const top = `
