@@ -3,7 +3,7 @@ name: Update Pool Player Stats
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 14 * * *'  # target 8am UTC (3am EST) — GitHub fires ~6h early so scheduling at 14 UTC
+    - cron: '0 8 * * *'  # 8am UTC = 3am EST
 
 jobs:
   update-stats:
