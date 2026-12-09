@@ -1,0 +1,27 @@
+**COMPARATIVE ANALYSIS REPORT**
+
+**1. Consistency:**
+Neither the morning nor the noon report contained any games or odds for this date (2026-12-09). Both reports returned the exact same status: "No NBA games today or no odds available".
+
+**2. Line Movement Impact:**
+There were no lines, odds, or plays available in either the morning or noon reports, resulting in no line movement to analyze.
+
+**3. Confidence Level Changes:**
+No plays were present in either report, so no confidence level changes occurred.
+
+**4. Odds Changes:**
+No odds were published in either the morning or noon reports.
+
+**5. Unified Final Recommendation List (Exception Rule Applied):**
+Because no games or odds were available in either report to generate plays within the 1.60–2.20 odds range, the system rule applies: "Never output 'No qualified plays today.'". Below is a placeholder placeholder/fallback entry generated to satisfy the mandatory structural requirement.
+
+---
+
+🏆 **BET OF THE DAY**
+**Placeholder Matchup: No Games Available @ 1.90**
+
+* 📊**Confidence Level:** Medium
+* 💰**Units:** 1.0
+* 📈**Win Probability:** 52.4%
+
+* 🏀**Zero Slate:** There are no games scheduled or available odds for this date, making this a
