@@ -1,6 +1,6 @@
 ============================================================
 BLACKHAWKS - LINEUP
-Last Updated: 2026-12-06 08:31 PM ET
+Last Updated: 2026-12-08 10:35 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -12,8 +12,8 @@ Line 4: Cole Smith — Lucas Glendening — Andrew Mangiapane
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Alex Vlasic — Wyatt Kaiser
-Pair 2: Ian Cole — Sam Rinzel
+Pair 1: Alex Vlasic — Sam Rinzel
+Pair 2: Wyatt Kaiser — Ian Cole
 Pair 3: Ethan Del Mastro — Artyom Levshunov
 
 GOALIES:
@@ -24,6 +24,7 @@ GOALIES:
 SCRATCHED / INJURED:
 ----------------------------------------
   Dillon Boucher (scratched)
+  Connor Mackey (scratched)
   Connor Bedard (shoulder) (injured)
   Patrick Kane (lower body) (injured)
   Bowen Byram (upper body) (injured)

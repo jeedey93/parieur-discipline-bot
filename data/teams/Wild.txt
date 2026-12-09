@@ -1,14 +1,14 @@
 ============================================================
 WILD - LINEUP
-Last Updated: 2026-12-05 08:19 PM ET
+Last Updated: 2026-12-08 10:35 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Kirill Kaprizov — Joel Eriksson Ek — Matt Boldy
 Line 2: Blake Coleman — Ryan Hartman — Maxim Shabanov
-Line 3: Yakov Trenin — Michael McCarrron — Bobby Brink
-Line 4: Marcus Foligno — Nico Sturm — Nick Foligno
+Line 3: Marcus Foligno — Michael McCarrron — Bobby Brink
+Line 4: Nick Foligno — Nico Sturm — Tyler Pitlick
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,14 +18,15 @@ Pair 3: Matt Kiersted — Zach Bogosian
 
 GOALIES:
 ----------------------------------------
-  Filip Gustavsson
   Jesper Wallstedt
+  Filip Gustavsson
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Tyler Pitlick (scratched)
+  Dylan Gambrell (scratched)
   David Spacek (scratched)
   Danila Yurov (upper body) (injured)
   Olli Maatta (upper body) (injured)
+  Yakov Trenin (lower body) (injured)
 
 ============================================================

@@ -1,14 +1,14 @@
 ============================================================
 RANGERS - LINEUP
-Last Updated: 2026-12-07 08:07 PM ET
+Last Updated: 2026-12-08 10:35 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Will Cuylle — Mika Zibanejad — Vladimir Tarasenko
-Line 2: Tye Kartye — J.T. Miller — Alexis Lafreniere
-Line 3: Eeli Tolvanen — Noah Laba — Jaroslav Chmelar
-Line 4: Taylor Raddysh — Max Sasson — Matt Rempe
+Line 1: Tye Kartye — J.T. Miller — Alexis Lafreniere
+Line 2: Will Cuylle — Noah Laba — Vladimir Tarasenko
+Line 3: Anton Blidh — Max Sasson — Jaroslav Chmelar
+Line 4: Taylor Raddysh — Glenn Gawdin — Matt Rempe
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,15 +18,17 @@ Pair 3: Scott Morrow — Braden Schneider
 
 GOALIES:
 ----------------------------------------
-  Joonas Korpisalo
   Dylan Garand
+  Joonas Korpisalo
 
 SCRATCHED / INJURED:
 ----------------------------------------
+  Mika Zibanejad (personal) (scratched)
   Matthew Robertson (scratched)
-  Glenn Gawdin (scratched)
-  Marc Del Gaizo (scratched)
+  Justin Dowling (scratched)
+  Carey Terrance (scratched)
   Igor Shesterkin (lower body) (injured)
+  Eeli Tolvanen (lower body) (injured)
   Joseph Veleno (lower body) (injured)
   Alberts Smits (upper body) (injured)
   Oliver Bjorkstrand (upper body) (injured)
