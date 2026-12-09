@@ -4937,7 +4937,23 @@
       const drafted = allDraftedPlayers();
       const byPos = { F: [], D: [], G: [] };
       drafted.forEach(({ player, owner, pos, team }) => {
-        byPos[pos].push({ player, owner, team, pts: poolScoreAllStints(player, team, player._slug) });
+        byPos[pos].push({ player, owner, team, pts: poolScoreAllStints(player, team, player._slug), dropped: false });
+      });
+      // Include dropped players (pickup swaps where player_out had pool pts)
+      const sm = slugMap();
+      const droppedSeen = new Set(); // avoid dupes if dropped multiple times
+      _benchSwaps.filter(s => s.reason === 'pickup' && typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0).forEach(s => {
+        const key = `${s.team_id}:${s.player_out_slug}`;
+        if (droppedSeen.has(key)) return;
+        droppedSeen.add(key);
+        const player = sm[s.player_out_slug];
+        if (!player) return;
+        const pos = normalizePos(s.player_out_position || player.position);
+        const teamName = teams.find(t => t.id === s.team_id)?.name ?? '';
+        // Don't add if currently on a team (allDraftedPlayers already has them)
+        const alreadyDrafted = byPos[pos].some(e => e.player._slug === s.player_out_slug);
+        if (alreadyDrafted) return;
+        byPos[pos].push({ player, owner: teamName, team: null, pts: s.player_out_pts_at_swap, dropped: true, nhlId: s.player_out_nhl_id || player.nhl_player_id });
       });
       ['F','D','G'].forEach(pos => byPos[pos].sort((a, b) => b.pts - a.pts));
       const posLabels = { F: 'Forwards', D: 'Defence', G: 'Goalies' };
@@ -4961,11 +4977,15 @@
               <div class="pos-leader-col-header ${pos}">${posLabels[pos]} <small>POOL PTS</small></div>
               ${slice.map((item, i) => {
                 const abbr = TEAM_ABBR[item.player.team];
-                return `<div class="pos-leader-row" onclick="showPlayerLinks('${item.player.nhl_player_id||''}','${item.player._slug||''}')" style="cursor:pointer">
+                const nhlId = item.player.nhl_player_id || item.nhlId || '';
+                const slug = item.player._slug || '';
+                const ownerLabel = item.dropped ? `ex-${item.owner}` : item.owner;
+                const ownerStyle = item.dropped ? 'style="opacity:0.5;font-style:italic"' : ownerBadge(item.owner);
+                return `<div class="pos-leader-row" onclick="showPlayerLinks('${nhlId}','${slug}')" style="cursor:pointer${item.dropped ? ';opacity:0.75' : ''}">
                   <div class="pos-leader-rank">${i+1}</div>
                   <div class="pos-leader-name">${formatName(item.player.player_name)}</div>
                   <div class="pos-leader-team">${abbr||'—'}</div>
-                  <div class="pos-leader-owner" ${ownerBadge(item.owner)}>${item.owner}</div>
+                  <div class="pos-leader-owner" ${ownerStyle}>${ownerLabel}</div>
                   <div class="pos-leader-pts">${item.pts}</div>
                 </div>`;
               }).join('')}
@@ -5012,7 +5032,21 @@
           </div>`).join('')}
         </div>`;
 
-      const allS = drafted.map(({ player, owner, pos, team }) => ({ player, owner, pos, team, pts: poolScoreAllStints(player, team, player._slug) })).sort((a, b) => b.pts - a.pts).slice(0, 10);
+      const allS = [
+        ...drafted.map(({ player, owner, pos, team }) => ({ player, owner, pos, team, pts: poolScoreAllStints(player, team, player._slug), dropped: false })),
+        ..._benchSwaps.filter(s => s.reason === 'pickup' && typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0).reduce((acc, s) => {
+          const key = `${s.team_id}:${s.player_out_slug}`;
+          if (acc.seen.has(key)) return acc;
+          acc.seen.add(key);
+          const player = sm[s.player_out_slug];
+          if (!player) return acc;
+          const alreadyIn = drafted.some(d => d.player._slug === s.player_out_slug);
+          if (alreadyIn) return acc;
+          const teamName = teams.find(t => t.id === s.team_id)?.name ?? '';
+          acc.list.push({ player, owner: teamName, pos: normalizePos(s.player_out_position || player.position), team: null, pts: s.player_out_pts_at_swap, dropped: true });
+          return acc;
+        }, { seen: new Set(), list: [] }).list,
+      ].sort((a, b) => b.pts - a.pts).slice(0, 10);
 
       const top = `
         <div class="pool-section-title">Top <span>Pool Players</span></div>
@@ -5030,10 +5064,12 @@
             const p = item.player;
             const abbr = TEAM_ABBR[p.team];
             const logo = abbr ? `<img class="top-player-logo" src="https://assets.nhle.com/logos/nhl/svg/${abbr}_dark.svg" alt="${abbr}">` : '';
-            const d = ownedStatsAllStints(p, item.team, p._slug);
+            const d = item.dropped ? { pos: item.pos, gamesPlayed: '—', goals: '—', assists: '—', wins: '—', shutouts: '—' } : ownedStatsAllStints(p, item.team, p._slug);
             const s1 = d.pos === 'G' ? d.wins      : d.goals;
             const s2 = d.pos === 'G' ? d.shutouts  : d.assists;
-            return `<div class="top-player-row" onclick="showPlayerLinks('${p.nhl_player_id||''}','${p._slug||''}')" style="cursor:pointer">
+            const ownerLabel = item.dropped ? `ex-${item.owner}` : item.owner;
+            const ownerStyle = item.dropped ? 'style="opacity:0.5;font-style:italic"' : ownerBadge(item.owner);
+            return `<div class="top-player-row" onclick="showPlayerLinks('${p.nhl_player_id||''}','${p._slug||''}')" style="cursor:pointer${item.dropped ? ';opacity:0.75' : ''}">
               <div class="top-player-rank">${i+1}</div>
               <div class="top-player-info">${logo}
                 <div>
@@ -5041,7 +5077,7 @@
                 </div>
                 <span class="pos-pill ${item.pos}">${item.pos}</span>
               </div>
-              <div class="top-player-owner" ${ownerBadge(item.owner)}>${item.owner}</div>
+              <div class="top-player-owner" ${ownerStyle}>${ownerLabel}</div>
               <div class="top-player-stat top-col-hide">${d.gamesPlayed}</div>
               <div class="top-player-stat top-col-hide">${s1}</div>
               <div class="top-player-stat top-col-hide">${s2}</div>
