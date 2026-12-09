@@ -4937,23 +4937,34 @@
 
     function buildPoolLeaders() {
       const drafted = allDraftedPlayers();
-      const byPos = { F: [], D: [], G: [] };
-      drafted.forEach(({ player, owner, pos, team }) => {
-        byPos[pos].push({ player, owner, team, pts: poolScoreAllStints(player, team, player._slug), dropped: false });
-      });
-      // Include gone players (any swap where player_out is no longer on any team roster)
       const sm = slugMap();
       const allCurrentSlugs = new Set(teams.flatMap(t => [...(t.roster.F||[]), ...(t.roster.D||[]), ...(t.roster.G||[]), ...(t.roster.B||[])]).filter(Boolean));
+      // Pre-compute past stint pts on other teams for each slug
+      const pastStintPtsBySlug = {};
+      _benchSwaps.filter(s => typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0).forEach(s => {
+        // Only count swaps from teams the player is no longer on
+        const currentTeam = teams.find(t => [...(t.roster.F||[]), ...(t.roster.D||[]), ...(t.roster.G||[]), ...(t.roster.B||[])].includes(s.player_out_slug));
+        if (currentTeam && currentTeam.id === s.team_id) return; // still on same team — already counted
+        pastStintPtsBySlug[s.player_out_slug] = (pastStintPtsBySlug[s.player_out_slug] || 0) + s.player_out_pts_at_swap;
+      });
+      const byPos = { F: [], D: [], G: [] };
+      drafted.forEach(({ player, owner, pos, team }) => {
+        const currentPts = poolScoreAllStints(player, team, player._slug);
+        const pastPts = pastStintPtsBySlug[player._slug] || 0;
+        byPos[pos].push({ player, owner, team, pts: currentPts + pastPts, dropped: false });
+      });
+      // Include gone players (no longer on any roster) with their best swap record pts
       const droppedSeen = new Set();
       _benchSwaps.filter(s => typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0 && !allCurrentSlugs.has(s.player_out_slug)).forEach(s => {
-        const key = s.player_out_slug; // one entry per player regardless of team
+        const key = s.player_out_slug;
         if (droppedSeen.has(key)) return;
         droppedSeen.add(key);
         const player = sm[s.player_out_slug];
         if (!player) return;
         const pos = normalizePos(s.player_out_position || player.position);
         const teamName = teams.find(t => t.id === s.team_id)?.name ?? '';
-        byPos[pos].push({ player, owner: teamName, team: null, pts: s.player_out_pts_at_swap, dropped: true, nhlId: s.player_out_nhl_id || player.nhl_player_id });
+        const totalPts = pastStintPtsBySlug[s.player_out_slug] || s.player_out_pts_at_swap;
+        byPos[pos].push({ player, owner: teamName, team: null, pts: totalPts, dropped: true, nhlId: s.player_out_nhl_id || player.nhl_player_id });
       });
       ['F','D','G'].forEach(pos => byPos[pos].sort((a, b) => b.pts - a.pts));
       const posLabels = { F: 'Forwards', D: 'Defence', G: 'Goalies' };
@@ -5033,7 +5044,11 @@
         </div>`;
 
       const allS = [
-        ...drafted.map(({ player, owner, pos, team }) => ({ player, owner, pos, team, pts: poolScoreAllStints(player, team, player._slug), dropped: false })),
+        ...drafted.map(({ player, owner, pos, team }) => {
+          const currentPts = poolScoreAllStints(player, team, player._slug);
+          const pastPts = pastStintPtsBySlug[player._slug] || 0;
+          return { player, owner, pos, team, pts: currentPts + pastPts, dropped: false };
+        }),
         ..._benchSwaps.filter(s => typeof s.player_out_pts_at_swap === 'number' && s.player_out_pts_at_swap > 0 && !allCurrentSlugs.has(s.player_out_slug)).reduce((acc, s) => {
           const key = s.player_out_slug;
           if (acc.seen.has(key)) return acc;
