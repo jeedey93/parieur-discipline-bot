@@ -1,14 +1,14 @@
 ============================================================
 JETS - LINEUP
-Last Updated: 2026-12-08 10:35 PM ET
+Last Updated: 2026-12-10 03:30 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Kyle Connor — Mark Scheifele — Gabriel Vilardi
+Line 1: Kyle Connor — Mark Scheifele — Viggo Bjorck
 Line 2: Cole Perfetti — Morgan Barron — Dawson Mercer
-Line 3: Alex Iafallo — Adam Lowry — Viggo BjÃ¶rck
-Line 4: Cole Koepke — Brayden Yager — Vladislav Namestnikov
+Line 3: Isak Rosen — Adam Lowry — Gabriel Vilardi
+Line 4: Cole Koepke — Vladislav Namestnikov — Tyrel Bauer
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -24,9 +24,9 @@ GOALIES:
 SCRATCHED / INJURED:
 ----------------------------------------
   Haydn Fleury (scratched)
-  Tyrel Bauer (scratched)
+  Brayden Yager (scratched)
   Nick Bjugstad (undisclosed) (injured)
   Dylan De Melo (lower body) (injured)
-  Isak Rosen (upper body) (injured)
+  Alex Iafallo (lower body) (injured)
 
 ============================================================

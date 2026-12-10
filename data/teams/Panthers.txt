@@ -1,6 +1,6 @@
 ============================================================
 PANTHERS - LINEUP
-Last Updated: 2026-12-08 10:35 PM ET
+Last Updated: 2026-12-10 03:30 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -8,23 +8,23 @@ FORWARD LINES:
 Line 1: Brady Tkachuk — Aleksander Barkov — Sam Reinhart
 Line 2: Carter Verhaeghe — Sam Bennett — Matthew Tkachuk
 Line 3: Eetu Luostarinen — Anton Lundell — Brad Marchand
-Line 4: Bokondji Imama — Lars Eller — Sandis Vilmanis
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Gustav Forsling — Aaron Ekblad
-Pair 2: Niko Mikkola — Seth Jones
-Pair 3: Dmitry Kulikov — Uvis Balinskis
+Pair 1: Bokondji Imama — Sandis Vilmanis
+Pair 2: Gustav Forsling — Aaron Ekblad
+Pair 3: Niko Mikkola — Seth Jones
+Pair 4: Dmitry Kulikov — Uvis Balinskis
 
 GOALIES:
 ----------------------------------------
+  Radko Gudas
   Jacob Markstrom
-  Akira Schmid
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Radko Gudas (scratched)
   Jonah Gadjovich (neck) (injured)
   Garnet Hathaway (lower body) (injured)
+  Lars Eller (undisclosed) (injured)
 
 ============================================================
