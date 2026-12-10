@@ -13,8 +13,8 @@ on:
           - 7am
           - 3pm
   schedule:
-    - cron: '0 18 * * *'   # 7am run: target 12pm UTC but GitHub runs ~6h early → 18 UTC fires ~7am EST
-    - cron: '0 2 * * *'    # 3pm run: target 20pm UTC but GitHub runs ~6h early → 2 UTC fires ~3pm EST
+    - cron: '0 12 * * *'   # 7am run: 12pm UTC = 7am EST
+    - cron: '0 20 * * *'   # 3pm run: 20pm UTC = 3pm EST
 
 jobs:
   run-dual-predictions:
@@ -58,15 +58,15 @@ jobs:
           SCHEDULE="${{ github.event.schedule }}"
           if [ -n "$FORCE" ]; then
             echo "time=$FORCE" >> $GITHUB_OUTPUT
-          elif [ "$SCHEDULE" = "0 18 * * *" ]; then
+          elif [ "$SCHEDULE" = "0 12 * * *" ]; then
             echo "time=7am" >> $GITHUB_OUTPUT
-          elif [ "$SCHEDULE" = "0 2 * * *" ]; then
+          elif [ "$SCHEDULE" = "0 20 * * *" ]; then
             echo "time=3pm" >> $GITHUB_OUTPUT
           else
             # Fallback: hour-based guess (UTC). 18 UTC = 7am EST, 2 UTC = 3pm EST.
             # Midpoint at 10 UTC separates morning from afternoon runs.
             HOUR=$(date -u +%H)
-            if [ "$HOUR" -ge 10 ] && [ "$HOUR" -lt 22 ]; then
+            if [ "$HOUR" -ge 10 ] && [ "$HOUR" -lt 16 ]; then
               echo "time=7am" >> $GITHUB_OUTPUT
             else
               echo "time=3pm" >> $GITHUB_OUTPUT
