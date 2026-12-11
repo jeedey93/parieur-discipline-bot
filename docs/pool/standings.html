@@ -520,6 +520,29 @@
         @media (max-width: 600px) { .insight-sub { font-size: 0.7rem; } }
         @media (min-width: 861px) { .insight-sub { font-size: 0.88rem; } }
 
+        /* Player Picks — per-team scouting cards */
+        .scout-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+        @media (min-width: 861px) { .scout-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+        .scout-team {
+          background: rgba(255,255,255,0.025); border: 1px solid var(--line);
+          border-radius: 12px; padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem;
+        }
+        .scout-team-header {
+          font-family: 'Bebas Neue', cursive; font-size: 1.05rem; letter-spacing: 1.5px; color: white;
+          display: flex; align-items: center; gap: 0.5rem;
+        }
+        .scout-team-medal { font-size: 1.1rem; line-height: 1; }
+        .scout-take {
+          display: flex; align-items: flex-start; gap: 0.5rem;
+          background: linear-gradient(135deg, rgba(255,184,28,0.1), rgba(255,184,28,0.02));
+          border: 1px solid rgba(255,184,28,0.25); border-left: 3px solid var(--gold);
+          border-radius: 8px; padding: 0.6rem 0.75rem;
+        }
+        .scout-take-icon { font-size: 0.95rem; line-height: 1.3; flex-shrink: 0; }
+        .scout-take-text { font-size: 0.92rem; font-weight: 600; font-style: italic; color: #ffe2a3; line-height: 1.35; }
+        @media (min-width: 861px) { .scout-take-text { font-size: 0.98rem; } }
+        .scout-picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+
         /* Insights page */
         .insights-page-header { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.9rem; margin-top: 0.25rem; }
         .insights-page-title { font-family: 'Bebas Neue', cursive; font-size: 1.5rem; letter-spacing: 2px; color: white; }
@@ -3986,19 +4009,29 @@
             if (!byTeam[teamName]) { byTeam[teamName] = []; teamOrder.push(teamName); }
             byTeam[teamName].push(d);
           });
-          const teamSections = teamOrder.map(teamName => {
-            const teamCards = byTeam[teamName].map(d => {
+          const teamSections = teamOrder.map((teamName, i) => {
+            const teamCards = byTeam[teamName];
+            const tagline = teamCards.find(d => d.icon === '🎙');
+            const picks = teamCards.filter(d => d.icon !== '🎙');
+            const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+            const taglineHtml = tagline ? `
+              <div class="scout-take">
+                <span class="scout-take-icon">🎙</span>
+                <span class="scout-take-text">“${tagline.main.replace(/^“|”$/g, '')}”</span>
+              </div>` : '';
+            const pickCards = picks.map(d => {
               const shortLabel = d.label.split(' · ').slice(1).join(' · ');
               return card(d.color, d.icon, shortLabel, d.main, d.sub, d.slug, d.nhlId);
             }).join('');
-            return `<div style="margin-bottom:1rem">
-              <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;color:rgba(255,255,255,0.5);margin-bottom:0.4rem;padding-left:2px">${teamName}</div>
-              <div class="insights insights-full insights-grouped" style="margin-bottom:0">${teamCards}</div>
+            return `<div class="scout-team">
+              <div class="scout-team-header"><span class="scout-team-medal">${medal}</span>${teamName}</div>
+              ${taglineHtml}
+              <div class="scout-picks">${pickCards}</div>
             </div>`;
           }).join('');
           return `<div class="insights-group">
             <div class="insights-group-label">${g}</div>
-            ${teamSections}
+            <div class="scout-grid">${teamSections}</div>
           </div>`;
         }
         return `<div class="insights-group">
