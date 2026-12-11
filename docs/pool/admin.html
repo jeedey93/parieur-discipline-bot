@@ -105,6 +105,10 @@
     .msg { font-size: 0.9rem; padding: 0.5rem 0.75rem; border-radius: 6px; margin-top: 0.75rem; display: none; }
     .msg.success { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); color: var(--green); }
     .msg.error   { background: rgba(200,16,46,0.12); border: 1px solid rgba(200,16,46,0.3); color: #ff6b6b; }
+    .validation-status { font-size: 0.85rem; font-weight: 600; padding: 0.5rem 0.75rem; border-radius: 6px; margin-top: 0.75rem; line-height: 1.4; }
+    .validation-status.ok   { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: var(--green); }
+    .validation-status.warn { background: rgba(255,184,28,0.1); border: 1px solid rgba(255,184,28,0.35); color: var(--gold); }
+    .validation-status.bad  { background: rgba(200,16,46,0.12); border: 1px solid rgba(200,16,46,0.3); color: #ff6b6b; }
 
     /* ── SWAP LOG TABLE ── */
     .swap-log { display: flex; flex-direction: column; gap: 0.6rem; }
@@ -302,6 +306,7 @@
       </div>
     </div>
 
+    <div class="validation-status" id="swap-validation" style="display:none"></div>
     <button class="btn btn-primary" id="btn-confirm" onclick="confirmSwap()" disabled>Confirm Swap</button>
     <div class="msg" id="swap-msg"></div>
   </div>
@@ -348,6 +353,7 @@
       </div>
     </div>
 
+    <div class="validation-status" id="pu-validation" style="display:none"></div>
     <button class="btn btn-primary" id="pu-btn-confirm" onclick="confirmPickup()" disabled>Confirm Drop & Pick Up</button>
     <div class="msg" id="pu-msg"></div>
   </div>
@@ -401,6 +407,7 @@
       </div>
     </div>
 
+    <div class="validation-status" id="tr-validation" style="display:none"></div>
     <button class="btn btn-primary" id="tr-btn-confirm" onclick="confirmTrade()" disabled>Confirm Trade</button>
     <div id="tr-hint" style="display:none;font-size:0.85rem;color:var(--gold);margin-top:0.5rem"></div>
     <div class="msg" id="tr-msg"></div>
@@ -653,14 +660,43 @@
       document.getElementById('stats-in').innerHTML = statsPreviewHtml(p, snap);
     }
 
+    const vEl = document.getElementById('swap-validation');
     if (outSlug && inSlug) {
       const pOut = await fetchPlayerStats(outSlug);
-      const snap = team?.acquisitions?.[outSlug]?.stats_snapshot || null;
-      document.getElementById('swap-note').value = statsNote(pOut, outSlug, snap);
-      document.getElementById('btn-confirm').disabled = false;
+      const pIn  = await fetchPlayerStats(inSlug);
+      document.getElementById('swap-note').value = statsNote(pOut, outSlug, team?.acquisitions?.[outSlug]?.stats_snapshot || null);
+
+      const v = await validateSwap(team, outSlug, inSlug, pOut, pIn);
+      vEl.style.display = 'block';
+      vEl.className = `validation-status ${v.ok ? 'ok' : 'bad'}`;
+      vEl.textContent = v.msg;
+      document.getElementById('btn-confirm').disabled = !v.ok;
     } else {
+      vEl.style.display = 'none';
       document.getElementById('btn-confirm').disabled = true;
     }
+  }
+
+  // Shared swap validation — returns { ok, msg }. Used live (onPlayerChange) and at confirm.
+  async function validateSwap(team, outSlug, inSlug, pOut, pIn) {
+    const outName = formatName((pOut?.player_name) || outSlug.split('/').pop());
+    const inName  = formatName((pIn?.player_name) || inSlug.split('/').pop());
+    if (outSlug === inSlug) return { ok: false, msg: '❌ Out and In cannot be the same player.' };
+
+    const outOpt = document.querySelector(`#sel-out option[value="${outSlug}"]`);
+    const slotPos = outOpt?.dataset.pos;
+    const outRosterPos = (slotPos === 'F' || slotPos === 'D' || slotPos === 'G') ? slotPos : rosterPosOf(pOut);
+    const inRosterPos  = rosterPosOf(pIn);
+    if (outRosterPos !== inRosterPos) {
+      return { ok: false, msg: `❌ Position mismatch: ${outName} is a ${outRosterPos}, ${inName} is a ${inRosterPos}. A swap must keep the same slot.` };
+    }
+
+    const curCap = team ? await teamDressedCap(team) : 0;
+    const newCap = curCap - (pOut?.cap_hit || 0) + (pIn?.cap_hit || 0);
+    if (newCap > CAP_BUDGET) {
+      return { ok: false, msg: `❌ Cap exceeded: ${fmtCap(newCap)} / ${fmtCap(CAP_BUDGET)} (over by ${fmtCap(newCap - CAP_BUDGET)}).` };
+    }
+    return { ok: true, msg: `✅ Valid swap · cap after: ${fmtCap(newCap)} / ${fmtCap(CAP_BUDGET)}` };
   }
 
   function updateRadioStyle() {
@@ -691,25 +727,13 @@
 
     const pOut = await fetchPlayerStats(outSlug);
     const pIn  = await fetchPlayerStats(inSlug);
-
-    // ── Position match: the IN player must play the same slot as the OUT player ──
-    const outOpt  = document.querySelector(`#sel-out option[value="${outSlug}"]`);
-    const outPos  = outOpt?.dataset.pos || 'F';
-    const outRosterPos = (outPos === 'F' || outPos === 'D' || outPos === 'G') ? outPos : rosterPosOf(pOut);
-    const inRosterPos  = rosterPosOf(pIn);
-    if (outRosterPos !== inRosterPos) {
-      showMsg('swap-msg', 'error', `❌ Position mismatch: ${outName} is a ${outRosterPos} but ${inName} is a ${inRosterPos}. A swap must keep the same position slot.`);
-      return;
-    }
-
-    // ── Cap compliance: dressed cap after swapping inPlayer for outPlayer ──
     const team = _rosters.data.teams.find(t => t.id === teamId);
+
+    // Re-run the same validation shown live, as a final guard
+    const v = await validateSwap(team, outSlug, inSlug, pOut, pIn);
+    if (!v.ok) { showMsg('swap-msg', 'error', v.msg); return; }
     const curCap = team ? await teamDressedCap(team) : 0;
     const newCap = curCap - (pOut?.cap_hit || 0) + (pIn?.cap_hit || 0);
-    if (newCap > CAP_BUDGET) {
-      showMsg('swap-msg', 'error', `❌ Cap exceeded: this swap puts ${teamName} at ${fmtCap(newCap)} (limit ${fmtCap(CAP_BUDGET)}). Over by ${fmtCap(newCap - CAP_BUDGET)}.`);
-      return;
-    }
 
     if (!confirm(`Confirm swap for ${teamName}:\n\n  OUT → ${outName} (to bench)\n  IN  → ${inName} (dressed)\n\nDate: ${date} · Reason: ${reason}\nCap after swap: ${fmtCap(newCap)} / ${fmtCap(CAP_BUDGET)}`)) return;
 
@@ -783,6 +807,7 @@
       document.getElementById('stats-out').innerHTML = 'Select a player to see stats';
       document.getElementById('stats-in').innerHTML  = 'Select a player to see stats';
       document.getElementById('swap-note').value = '';
+      document.getElementById('swap-validation').style.display = 'none';
       // Reload roster data and swap log
       await loadTeams();
       await loadSwapLog();
@@ -891,6 +916,7 @@
     document.getElementById('pu-stats-in').innerHTML = 'Search and select a free agent above';
     document.getElementById('pu-btn-confirm').disabled = true;
     document.getElementById('pu-note').value = '';
+    document.getElementById('pu-validation').style.display = 'none';
     _puSelectedFa = null;
     _puDropIsFromBench = false;
     if (!teamId) return;
@@ -921,6 +947,7 @@
     const teamId = document.getElementById('pu-sel-team').value;
     document.getElementById('pu-stats-drop').innerHTML = 'Select a player to see stats';
     document.getElementById('pu-btn-confirm').disabled = true;
+    document.getElementById('pu-validation').style.display = 'none';
     document.getElementById('pu-fa-group').style.display = 'none';
     document.getElementById('fa-results').innerHTML = '';
     document.getElementById('pu-stats-in').innerHTML = 'Search and select a free agent above';
@@ -1015,9 +1042,43 @@
     document.getElementById('pu-note').value = statsNote(pOut, dropSlug, snap);
   }
 
-  function updatePuConfirmBtn() {
+  async function updatePuConfirmBtn() {
     const dropSlug = document.getElementById('pu-sel-drop').value;
-    document.getElementById('pu-btn-confirm').disabled = !(dropSlug && _puSelectedFa);
+    const vEl = document.getElementById('pu-validation');
+    if (!(dropSlug && _puSelectedFa)) {
+      vEl.style.display = 'none';
+      document.getElementById('pu-btn-confirm').disabled = true;
+      return;
+    }
+    const teamId = document.getElementById('pu-sel-team').value;
+    const team = _rosters.data.teams.find(t => t.id === teamId);
+    const pOut = await fetchPlayerStats(dropSlug);
+    const pIn  = await fetchPlayerStats(_puSelectedFa);
+    const v = await validatePickup(team, dropSlug, _puSelectedFa, pOut, pIn);
+    vEl.style.display = 'block';
+    vEl.className = `validation-status ${v.ok ? 'ok' : 'bad'}`;
+    vEl.textContent = v.msg;
+    document.getElementById('pu-btn-confirm').disabled = !v.ok;
+  }
+
+  // Shared pickup validation — { ok, msg }. Bench drops skip position + cap delta.
+  async function validatePickup(team, dropSlug, inSlug, pOut, pIn) {
+    const dropName = formatName((pOut?.player_name) || dropSlug.split('/').pop());
+    const inName   = formatName((pIn?.player_name) || inSlug.split('/').pop());
+    if (!_puDropIsFromBench) {
+      const dropPos = rosterPosOf(pOut);
+      const inPos   = rosterPosOf(pIn);
+      if (dropPos !== inPos) {
+        return { ok: false, msg: `❌ Position mismatch: ${dropName} is a dressed ${dropPos}, ${inName} is a ${inPos}. Pick up a ${dropPos}, or drop a bench player.` };
+      }
+    }
+    let newCap = team ? await teamDressedCap(team) : 0;
+    if (!_puDropIsFromBench) { newCap -= (pOut?.cap_hit || 0); newCap += (pIn?.cap_hit || 0); }
+    if (newCap > CAP_BUDGET) {
+      return { ok: false, msg: `❌ Cap exceeded: ${fmtCap(newCap)} / ${fmtCap(CAP_BUDGET)} (over by ${fmtCap(newCap - CAP_BUDGET)}).` };
+    }
+    const capNote = _puDropIsFromBench ? '(bench drop — dressed cap unchanged)' : `cap after: ${fmtCap(newCap)} / ${fmtCap(CAP_BUDGET)}`;
+    return { ok: true, msg: `✅ Valid move · ${capNote}` };
   }
 
   async function confirmPickup() {
@@ -1038,28 +1099,13 @@
 
     const pOut = await fetchPlayerStats(dropSlug);
     const pIn  = await fetchPlayerStats(inSlug);
-
-    // ── Position match (only when dropping a DRESSED player — bench drops can be any pos) ──
-    if (!_puDropIsFromBench) {
-      const dropRosterPos = rosterPosOf(pOut);
-      const inRosterPos   = rosterPosOf(pIn);
-      if (dropRosterPos !== inRosterPos) {
-        showMsg('pu-msg', 'error', `❌ Position mismatch: ${dropName} is a dressed ${dropRosterPos} but ${inName} is a ${inRosterPos}. Pick up a ${dropRosterPos} to fill that slot, or drop a bench player instead.`);
-        return;
-      }
-    }
-
-    // ── Cap compliance ──
     const puTeam = _rosters.data.teams.find(t => t.id === teamId);
+
+    // Re-run the same validation shown live, as a final guard
+    const v = await validatePickup(puTeam, dropSlug, inSlug, pOut, pIn);
+    if (!v.ok) { showMsg('pu-msg', 'error', v.msg); return; }
     let newCap = puTeam ? await teamDressedCap(puTeam) : 0;
-    // If dropping a dressed player, their cap leaves; if bench drop, dressed cap unchanged by the drop.
-    if (!_puDropIsFromBench) newCap -= (pOut?.cap_hit || 0);
-    // The picked-up player joins the dressed roster only when replacing a dressed slot.
-    if (!_puDropIsFromBench) newCap += (pIn?.cap_hit || 0);
-    if (newCap > CAP_BUDGET) {
-      showMsg('pu-msg', 'error', `❌ Cap exceeded: this move puts ${teamName} at ${fmtCap(newCap)} (limit ${fmtCap(CAP_BUDGET)}). Over by ${fmtCap(newCap - CAP_BUDGET)}.`);
-      return;
-    }
+    if (!_puDropIsFromBench) { newCap -= (pOut?.cap_hit || 0); newCap += (pIn?.cap_hit || 0); }
 
     const capLine = _puDropIsFromBench ? '' : `\nCap after move: ${fmtCap(newCap)} / ${fmtCap(CAP_BUDGET)}`;
     if (!confirm(`Confirm drop & pick up for ${teamName}:\n\n  DROP   → ${dropName}\n  PICK UP → ${inName}\n\nDate: ${date}${capLine}\n\nThe dropped player's pool points are frozen and they leave the roster.`)) return;
@@ -1143,6 +1189,7 @@
       document.getElementById('pu-stats-drop').innerHTML = 'Select a player to see stats';
       document.getElementById('pu-stats-in').innerHTML = 'Search and select a free agent above';
       document.getElementById('pu-note').value = '';
+      document.getElementById('pu-validation').style.display = 'none';
       document.getElementById('fa-results').innerHTML = '';
       _puSelectedFa = null;
       _puDropIsFromBench = false;
@@ -1268,13 +1315,13 @@
     }
   }
 
-  function updateTradeConfirmBtn() {
+  async function updateTradeConfirmBtn() {
     const teamA = document.getElementById('tr-team-a').value;
     const teamB = document.getElementById('tr-team-b').value;
     const sameTeam = teamA && teamB && teamA === teamB;
-    const ok = teamA && teamB && !sameTeam && _trade.a.length > 0 && _trade.b.length > 0;
-    document.getElementById('tr-btn-confirm').disabled = !ok;
+    const bothSides = teamA && teamB && !sameTeam && _trade.a.length > 0 && _trade.b.length > 0;
     const hint = document.getElementById('tr-hint');
+    const vEl = document.getElementById('tr-validation');
     if (sameTeam) {
       hint.textContent = '⚠️ Both teams are the same — select two different poolers.';
       hint.style.display = 'block';
@@ -1284,6 +1331,50 @@
     } else {
       hint.style.display = 'none';
     }
+    if (!bothSides) {
+      vEl.style.display = 'none';
+      document.getElementById('tr-btn-confirm').disabled = true;
+      return;
+    }
+    const v = await validateTrade(teamA, teamB);
+    vEl.style.display = 'block';
+    vEl.className = `validation-status ${v.cls}`;
+    vEl.textContent = v.msg;
+    // Cap overage hard-blocks; position imbalance warns but allows
+    document.getElementById('tr-btn-confirm').disabled = (v.cls === 'bad');
+  }
+
+  // Shared trade validation — { cls: 'ok'|'warn'|'bad', msg }
+  async function validateTrade(teamIdA, teamIdB) {
+    const nameA = document.querySelector(`#tr-team-a option[value="${teamIdA}"]`)?.textContent || teamIdA;
+    const nameB = document.querySelector(`#tr-team-b option[value="${teamIdB}"]`)?.textContent || teamIdB;
+    await Promise.all([..._trade.a, ..._trade.b].map(p => fetchPlayerStats(p.slug)));
+
+    // Position balance (dressed slots only)
+    const posDelta = { F: 0, D: 0, G: 0 };
+    _trade.a.forEach(p => { if (p.pos !== 'B') posDelta[rosterPosOf(_players[p.slug])]--; });
+    _trade.b.forEach(p => { if (p.pos !== 'B') posDelta[rosterPosOf(_players[p.slug])]++; });
+    const imbalance = Object.entries(posDelta).filter(([, d]) => d !== 0);
+
+    // Cap for both teams
+    const teamAObj = _rosters.data.teams.find(t => t.id === teamIdA);
+    const teamBObj = _rosters.data.teams.find(t => t.id === teamIdB);
+    let capA = teamAObj ? await teamDressedCap(teamAObj) : 0;
+    let capB = teamBObj ? await teamDressedCap(teamBObj) : 0;
+    _trade.a.forEach(p => { if (p.pos !== 'B') { capA -= (_players[p.slug]?.cap_hit || 0); capB += (_players[p.slug]?.cap_hit || 0); } });
+    _trade.b.forEach(p => { if (p.pos !== 'B') { capB -= (_players[p.slug]?.cap_hit || 0); capA += (_players[p.slug]?.cap_hit || 0); } });
+    const overA = capA > CAP_BUDGET, overB = capB > CAP_BUDGET;
+    if (overA || overB) {
+      const parts = [];
+      if (overA) parts.push(`${nameA} ${fmtCap(capA)}`);
+      if (overB) parts.push(`${nameB} ${fmtCap(capB)}`);
+      return { cls: 'bad', msg: `❌ Cap exceeded (limit ${fmtCap(CAP_BUDGET)}): ${parts.join(' · ')}` };
+    }
+    if (imbalance.length) {
+      const detail = imbalance.map(([pos, d]) => `${pos}: ${d > 0 ? '+' : ''}${d}`).join(', ');
+      return { cls: 'warn', msg: `⚠️ Position imbalance (${detail}) — not position-for-position. Allowed, but rosters may end up uneven.\nCap: ${nameA} ${fmtCap(capA)} · ${nameB} ${fmtCap(capB)}` };
+    }
+    return { cls: 'ok', msg: `✅ Valid trade · ${nameA} ${fmtCap(capA)} · ${nameB} ${fmtCap(capB)} (limit ${fmtCap(CAP_BUDGET)})` };
   }
 
   async function confirmTrade() {
@@ -1302,37 +1393,19 @@
     const aNames = _trade.a.map(p => p.name).join(', ');
     const bNames = _trade.b.map(p => p.name).join(', ');
 
-    // Fetch all involved player stats up front
-    const allSlugsPre = [..._trade.a.map(p => p.slug), ..._trade.b.map(p => p.slug)];
-    await Promise.all(allSlugsPre.map(fetchPlayerStats));
-
-    // ── Position balance: dressed slot counts per team must be unchanged ──
-    // (bench-slot players don't affect dressed counts)
-    const posDelta = { F: 0, D: 0, G: 0 }; // net change to team A's dressed roster
-    _trade.a.forEach(p => { if (p.pos !== 'B') posDelta[rosterPosOf(_players[p.slug])]--; }); // A loses
-    _trade.b.forEach(p => { if (p.pos !== 'B') posDelta[rosterPosOf(_players[p.slug])]++; }); // A gains
-    const imbalance = Object.entries(posDelta).filter(([, d]) => d !== 0);
-    if (imbalance.length) {
-      const detail = imbalance.map(([pos, d]) => `${pos}: ${d > 0 ? '+' : ''}${d}`).join(', ');
-      if (!confirm(`⚠️ Position imbalance — dressed roster counts would change (${detail}).\n\nThis usually means the trade isn't position-for-position (e.g. a F for a D). Rosters may end up with the wrong number of forwards/defence/goalies.\n\nProceed anyway?`)) return;
+    // Re-run the same validation shown live, as a final guard
+    const v = await validateTrade(teamIdA, teamIdB);
+    if (v.cls === 'bad') { showMsg('tr-msg', 'error', v.msg); return; }
+    if (v.cls === 'warn') {
+      if (!confirm(`${v.msg}\n\nProceed with this uneven trade anyway?`)) return;
     }
-
-    // ── Cap compliance for BOTH teams (dressed roster only) ──
+    // Recompute caps for the confirm dialog
     const teamAObj = _rosters.data.teams.find(t => t.id === teamIdA);
     const teamBObj = _rosters.data.teams.find(t => t.id === teamIdB);
     let capA = teamAObj ? await teamDressedCap(teamAObj) : 0;
     let capB = teamBObj ? await teamDressedCap(teamBObj) : 0;
-    // A loses its sent dressed players, gains B's sent players (dressed only)
     _trade.a.forEach(p => { if (p.pos !== 'B') { capA -= (_players[p.slug]?.cap_hit || 0); capB += (_players[p.slug]?.cap_hit || 0); } });
     _trade.b.forEach(p => { if (p.pos !== 'B') { capB -= (_players[p.slug]?.cap_hit || 0); capA += (_players[p.slug]?.cap_hit || 0); } });
-    const overA = capA > CAP_BUDGET, overB = capB > CAP_BUDGET;
-    if (overA || overB) {
-      const parts = [];
-      if (overA) parts.push(`${teamNameA} → ${fmtCap(capA)} (over by ${fmtCap(capA - CAP_BUDGET)})`);
-      if (overB) parts.push(`${teamNameB} → ${fmtCap(capB)} (over by ${fmtCap(capB - CAP_BUDGET)})`);
-      showMsg('tr-msg', 'error', `❌ Cap exceeded (limit ${fmtCap(CAP_BUDGET)}): ${parts.join(' · ')}.`);
-      return;
-    }
 
     if (!confirm(`Confirm trade:\n\n  ${teamNameA} sends → ${aNames}\n  ${teamNameB} sends → ${bNames}\n\nDate: ${date}\nCap after: ${teamNameA} ${fmtCap(capA)} · ${teamNameB} ${fmtCap(capB)}`)) return;
 
