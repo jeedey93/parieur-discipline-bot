@@ -372,10 +372,12 @@
         .lb-row.active .lb-stat.pts { color: var(--gold); }
         .lb-stat.gap { color: rgba(255,80,80,0.7); font-size: 0.8rem; }
         .lb-stat.gap.leader { color: var(--green); }
-        .lb-stat.delta { font-size: 0.78rem; font-weight: 700; min-width: 40px; text-align: right; }
+        .lb-stat.delta { font-size: 0.72rem; font-weight: 800; min-width: 40px; text-align: right; }
         .lb-stat.delta.pos { color: var(--green); }
-        .lb-stat.delta.neg { color: rgba(255,80,80,0.7); }
-        .lb-stat.delta.zero { color: rgba(255,255,255,0.2); }
+        .lb-stat.delta.pos span { background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; padding: 2px 7px; }
+        .lb-stat.delta.neg { color: rgba(255,120,120,0.9); }
+        .lb-stat.delta.neg span { background: rgba(255,80,80,0.12); border: 1px solid rgba(255,80,80,0.22); border-radius: 10px; padding: 2px 7px; }
+        .lb-stat.delta.zero { color: rgba(255,255,255,0.25); }
         .lb-stat.pos-f { color: var(--pink); }
         .lb-stat.pos-d { color: var(--blue); }
         .lb-stat.pos-g { color: var(--gold); }
@@ -526,14 +528,14 @@
         .insights-grouped .insight-card:first-child { grid-column: unset; padding: 0.45rem 0.65rem; flex-direction: column; align-items: flex-start; }
         .insights-grouped .insight-card:first-child .insight-sub { margin-left: 0; text-align: left; }
         .insights-group { margin-bottom: 1.5rem; }
-        .insights-group-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 0.5rem; padding-left: 0.1rem; }
+        .insights-group-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 0.5rem; padding-left: 0.1rem; }
 
         /* Free Agents */
         .fa-section { margin-bottom: 1.5rem; }
         @media (min-width: 861px) { .fa-section { max-width: 100%; } }
         .fa-section-label { font-family: 'Bebas Neue', cursive; font-size: 1rem; letter-spacing: 2px; padding: 0.3rem 0 0.4rem; border-bottom: 1px solid var(--line); margin-bottom: 0.3rem; }
-        .fa-section-label.F { color: #7db4ff; }
-        .fa-section-label.D { color: #22c55e; }
+        .fa-section-label.F { color: var(--pink); }
+        .fa-section-label.D { color: var(--blue); }
         .fa-section-label.G { color: var(--gold); }
         .fa-header, .fa-row { display: grid; grid-template-columns: 28px minmax(120px, 1fr) 44px 44px 44px 56px 64px; gap: 0.5rem; align-items: center; padding: 0.55rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
         .fa-row:last-child { border-bottom: none; }
@@ -542,9 +544,9 @@
         .fa-row:nth-child(even):hover { background: rgba(255,255,255,0.06); }
         .fa-rank { font-family: 'Bebas Neue', cursive; font-size: 1rem; color: rgba(255,255,255,0.3); text-align: center; }
         .fa-name { font-size: 0.95rem; font-weight: 600; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 0.4rem; }
-        .fa-stat { font-size: 0.9rem; font-weight: 600; color: var(--silver); text-align: center; }
+        .fa-stat { font-size: 0.85rem; font-weight: 600; color: var(--silver); text-align: center; }
         .fa-pts  { font-size: 0.95rem; font-weight: 700; color: white; text-align: center; }
-        .fa-cap  { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.4); text-align: right; }
+        .fa-cap  { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.55); text-align: right; }
         @media (max-width: 600px) {
           .fa-header, .fa-row { grid-template-columns: 24px 1fr 32px 44px 52px; padding: 0.45rem 0.75rem; gap: 0.35rem; }
           .fa-col-hide { display: none; }
@@ -1254,6 +1256,7 @@
         /* ── POOL LEADERS ── */
         .pool-section-title { font-family: 'Bebas Neue', cursive; font-size: 1rem; letter-spacing: 3px; color: var(--silver); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
         .pool-section-title span { color: white; }
+        .ex-badge { display: inline-block; font-family: 'Bebas Neue', cursive; font-size: 0.62rem; letter-spacing: 1px; color: rgba(255,184,28,0.9); background: rgba(255,184,28,0.12); border: 1px solid rgba(255,184,28,0.3); border-radius: 4px; padding: 1px 5px; margin-right: 4px; vertical-align: middle; }
         .pos-leaders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.75rem; }
         @media (max-width: 600px) { .pos-leaders-grid { grid-template-columns: 1fr; } }
         .pos-leader-col { background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
@@ -1273,9 +1276,12 @@
         .pos-leader-team { font-family: 'Bebas Neue', cursive; font-size: 0.75rem; letter-spacing: 1px; color: var(--silver); flex-shrink: 0; }
         .pos-leader-sub-header { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 0.35rem 0.75rem 0.2rem; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 0.1rem; }
         .pos-leader-team-row .pos-leader-name { font-size: 0.8rem; }
-        .team-pos-rankings { border-radius: 16px; overflow: hidden; margin-bottom: 1.75rem; max-width: 680px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); background: rgba(10,16,28,0.95); }
+        .team-pos-rankings { border-radius: 16px; overflow: hidden; margin-bottom: 1.75rem; box-shadow: 0 8px 32px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); background: rgba(10,16,28,0.95); }
         .team-pos-rankings-header { display: grid; grid-template-columns: 1fr repeat(3, 80px); align-items: stretch; border-bottom: 2px solid rgba(255,255,255,0.08); }
         .team-pos-rankings-row { display: grid; grid-template-columns: 1fr repeat(3, 80px); align-items: stretch; border-bottom: 1px solid rgba(255,255,255,0.04); transition: background 0.15s; }
+        @media (min-width: 861px) {
+          .team-pos-rankings-header, .team-pos-rankings-row { grid-template-columns: 1fr repeat(3, 120px); }
+        }
         .team-pos-rankings-row:last-child { border-bottom: none; }
         .team-pos-rankings-row:hover { background: rgba(255,255,255,0.04); }
         .team-pos-rankings-row.tpr-top1 .tpr-name { color: var(--gold); }
@@ -1447,7 +1453,7 @@
         @media (max-width: 600px) { .pos-jump-nav { display: flex; } }
         .pos-jump-btn {
           font-family: 'Bebas Neue', cursive; font-size: 0.85rem; letter-spacing: 2px;
-          padding: 6px 18px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);
+          padding: 7px 18px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);
           background: rgba(255,255,255,0.04); cursor: pointer;
           transition: background 0.15s, border-color 0.15s, color 0.15s; flex: 1; text-align: center;
         }
@@ -4351,7 +4357,7 @@
           ? `<span class="live-badge"><span class="live-badge-dot"></span>${livePtsTeam > 0 ? '+' + livePtsTeam : ''}</span>`
           : (livePtsTeam > 0 ? `<span class="live-badge"><span class="live-badge-dot"></span>+${livePtsTeam}</span>` : '');
         const ytdCls = ytd > 0 ? 'pos' : 'zero';
-        const ytdLabel = ytd > 0 ? `+${ytd}` : '—';
+        const ytdLabel = ytd > 0 ? `<span>+${ytd}</span>` : '—';
         const tonightHtml = teamsPlayingToday.size > 0
           ? `<div class="lb-tonight${tonight === 0 ? ' zero' : ''}" title="${tonight} player${tonight !== 1 ? 's' : ''} playing tonight">${tonight > 0 ? tonight : '—'}</div>`
           : `<div class="lb-tonight zero" title="No games tonight">—</div>`;
@@ -4987,8 +4993,8 @@
                 const abbr = TEAM_ABBR[item.player.team];
                 const nhlId = item.player.nhl_player_id || item.nhlId || '';
                 const slug = item.player._slug || '';
-                const ownerLabel = item.dropped ? `ex-${item.owner}` : item.owner;
-                const ownerStyle = item.dropped ? 'style="opacity:0.5;font-style:italic"' : ownerBadge(item.owner);
+                const ownerLabel = item.dropped ? `<span class="ex-badge">EX</span>${item.owner}` : item.owner;
+                const ownerStyle = item.dropped ? 'style="opacity:0.7"' : ownerBadge(item.owner);
                 return `<div class="pos-leader-row" onclick="showPlayerLinks('${nhlId}','${slug}')" style="cursor:pointer${item.dropped ? ';opacity:0.75' : ''}">
                   <div class="pos-leader-rank">${i+1}</div>
                   <div class="pos-leader-name">${formatName(item.player.player_name)}</div>
@@ -5064,8 +5070,8 @@
             const d = item.dropped ? { pos: item.pos, gamesPlayed: '—', goals: '—', assists: '—', wins: '—', shutouts: '—' } : ownedStatsAllStints(p, item.team, p._slug);
             const s1 = d.pos === 'G' ? d.wins      : d.goals;
             const s2 = d.pos === 'G' ? d.shutouts  : d.assists;
-            const ownerLabel = item.dropped ? `ex-${item.owner}` : item.owner;
-            const ownerStyle = item.dropped ? 'style="opacity:0.5;font-style:italic"' : ownerBadge(item.owner);
+            const ownerLabel = item.dropped ? `<span class="ex-badge">EX</span>${item.owner}` : item.owner;
+            const ownerStyle = item.dropped ? 'style="opacity:0.7"' : ownerBadge(item.owner);
             return `<div class="top-player-row" onclick="showPlayerLinks('${p.nhl_player_id||''}','${p._slug||''}')" style="cursor:pointer${item.dropped ? ';opacity:0.75' : ''}">
               <div class="top-player-rank">${i+1}</div>
               <div class="top-player-info">${logo}
