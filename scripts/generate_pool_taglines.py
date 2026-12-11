@@ -16,6 +16,7 @@ import sys
 import time
 import json
 import argparse
+from datetime import datetime, timezone
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -123,6 +124,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--league", default="P27A")
     ap.add_argument("--force", action="store_true", help="regenerate all taglines")
+    ap.add_argument("--weekly", action="store_true",
+                    help="only regenerate if 7+ days since last run (for daily cron)")
     args = ap.parse_args()
 
     supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
@@ -133,6 +136,20 @@ def main():
         print(f"❌ No pool_rosters row for league {args.league}")
         return
     data = res.data[0]["data"]
+
+    # Weekly gate: skip if taglines were generated less than 7 days ago
+    if args.weekly and not args.force:
+        last = data.get("taglines_generated_at")
+        if last:
+            try:
+                last_dt = datetime.fromisoformat(last)
+                age_days = (datetime.now(timezone.utc) - last_dt).days
+                if age_days < 7:
+                    print(f"⏭  Taglines are {age_days}d old (<7) — skipping weekly run.")
+                    return
+            except ValueError:
+                pass  # malformed timestamp → regenerate
+
     teams = data.get("teams", [])
     if not teams:
         print("No teams found.")
@@ -253,6 +270,9 @@ def main():
     if not changed:
         print("No tagline changes.")
         return
+
+    # Stamp when we generated so the weekly gate can skip until next week
+    data["taglines_generated_at"] = datetime.now(timezone.utc).isoformat()
 
     # Write the updated blob back
     supabase.table("pool_rosters").update({"data": data}).eq("league_code", args.league).execute()

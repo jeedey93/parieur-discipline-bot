@@ -37,8 +37,8 @@ jobs:
         run: python scripts/update_pool_standings.py
         continue-on-error: true
 
-      - name: Generate AI pooler taglines (P27A)
-        run: python scripts/generate_pool_taglines.py --league P27A
+      - name: Generate AI pooler taglines (P27A, weekly)
+        run: python scripts/generate_pool_taglines.py --league P27A --weekly
         continue-on-error: true
 
       - name: Commit snapshot files
