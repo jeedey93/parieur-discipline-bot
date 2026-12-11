@@ -503,6 +503,23 @@
     return (p.points ?? 0) * _scoring.f_points;
   }
 
+  const CAP_BUDGET = 104e6;
+  // Normalize any NHL position string to pool roster slot: F / D / G
+  function rosterPosOf(p) {
+    const raw = ((typeof p === 'string' ? p : p?.position) || '').toUpperCase().split(',')[0].trim();
+    if (raw === 'G' || raw === 'GK') return 'G';
+    if (raw === 'D' || raw === 'LD' || raw === 'RD') return 'D';
+    return 'F';
+  }
+  // Total cap hit of a team's DRESSED roster (F/D/G, excludes bench)
+  async function teamDressedCap(team) {
+    const slugs = [...(team.roster.F||[]), ...(team.roster.D||[]), ...(team.roster.G||[])].filter(Boolean);
+    const stats = await Promise.all(slugs.map(s => fetchPlayerStats(s)));
+    return stats.reduce((sum, p) => sum + (p?.cap_hit || 0), 0);
+  }
+  const fmtCap = v => `$${(v / 1e6).toFixed(2)}M`;
+
+
   async function loadTeams() {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/pool_rosters?league_code=eq.${LEAGUE}&select=*`, { headers: sbHeaders() });
     const rows = await r.json();
@@ -521,7 +538,7 @@
 
   async function fetchPlayerStats(slug) {
     if (_players[slug]) return _players[slug];
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/nhl_players?puckpedia_slug=eq.${encodeURIComponent(slug)}&select=player_name,position,points,goals,assists,games_played,wins,shutouts,ot_losses`, { headers: sbHeaders() });
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/nhl_players?puckpedia_slug=eq.${encodeURIComponent(slug)}&select=player_name,position,cap_hit,points,goals,assists,games_played,wins,shutouts,ot_losses`, { headers: sbHeaders() });
     const rows = await r.json();
     if (rows[0]) _players[slug] = rows[0];
     return rows[0] || null;
@@ -671,15 +688,32 @@
     const teamName = document.querySelector(`#sel-team option[value="${teamId}"]`)?.textContent || teamId;
     const outName = formatName(outSlug.split('/').pop());
     const inName  = formatName(inSlug.split('/').pop());
-    if (!confirm(`Confirm swap for ${teamName}:\n\n  OUT → ${outName} (to bench)\n  IN  → ${inName} (dressed)\n\nDate: ${date} · Reason: ${reason}`)) return;
-
-    setBtnLoading(btn, true);
-
-    const outOpt  = document.querySelector(`#sel-out option[value="${outSlug}"]`);
-    const outPos  = outOpt?.dataset.pos || 'F';
 
     const pOut = await fetchPlayerStats(outSlug);
     const pIn  = await fetchPlayerStats(inSlug);
+
+    // ── Position match: the IN player must play the same slot as the OUT player ──
+    const outOpt  = document.querySelector(`#sel-out option[value="${outSlug}"]`);
+    const outPos  = outOpt?.dataset.pos || 'F';
+    const outRosterPos = (outPos === 'F' || outPos === 'D' || outPos === 'G') ? outPos : rosterPosOf(pOut);
+    const inRosterPos  = rosterPosOf(pIn);
+    if (outRosterPos !== inRosterPos) {
+      showMsg('swap-msg', 'error', `❌ Position mismatch: ${outName} is a ${outRosterPos} but ${inName} is a ${inRosterPos}. A swap must keep the same position slot.`);
+      return;
+    }
+
+    // ── Cap compliance: dressed cap after swapping inPlayer for outPlayer ──
+    const team = _rosters.data.teams.find(t => t.id === teamId);
+    const curCap = team ? await teamDressedCap(team) : 0;
+    const newCap = curCap - (pOut?.cap_hit || 0) + (pIn?.cap_hit || 0);
+    if (newCap > CAP_BUDGET) {
+      showMsg('swap-msg', 'error', `❌ Cap exceeded: this swap puts ${teamName} at ${fmtCap(newCap)} (limit ${fmtCap(CAP_BUDGET)}). Over by ${fmtCap(newCap - CAP_BUDGET)}.`);
+      return;
+    }
+
+    if (!confirm(`Confirm swap for ${teamName}:\n\n  OUT → ${outName} (to bench)\n  IN  → ${inName} (dressed)\n\nDate: ${date} · Reason: ${reason}\nCap after swap: ${fmtCap(newCap)} / ${fmtCap(CAP_BUDGET)}`)) return;
+
+    setBtnLoading(btn, true);
 
     try {
       // 1. Update pool_rosters
@@ -1001,12 +1035,36 @@
     const teamName = document.querySelector(`#pu-sel-team option[value="${teamId}"]`)?.textContent || teamId;
     const dropName = formatName(dropSlug.split('/').pop());
     const inName   = formatName(inSlug.split('/').pop());
-    if (!confirm(`Confirm drop & pick up for ${teamName}:\n\n  DROP   → ${dropName}\n  PICK UP → ${inName}\n\nDate: ${date}\n\nThe dropped player's pool points are frozen and they leave the roster.`)) return;
-
-    setBtnLoading(btn, true);
 
     const pOut = await fetchPlayerStats(dropSlug);
     const pIn  = await fetchPlayerStats(inSlug);
+
+    // ── Position match (only when dropping a DRESSED player — bench drops can be any pos) ──
+    if (!_puDropIsFromBench) {
+      const dropRosterPos = rosterPosOf(pOut);
+      const inRosterPos   = rosterPosOf(pIn);
+      if (dropRosterPos !== inRosterPos) {
+        showMsg('pu-msg', 'error', `❌ Position mismatch: ${dropName} is a dressed ${dropRosterPos} but ${inName} is a ${inRosterPos}. Pick up a ${dropRosterPos} to fill that slot, or drop a bench player instead.`);
+        return;
+      }
+    }
+
+    // ── Cap compliance ──
+    const puTeam = _rosters.data.teams.find(t => t.id === teamId);
+    let newCap = puTeam ? await teamDressedCap(puTeam) : 0;
+    // If dropping a dressed player, their cap leaves; if bench drop, dressed cap unchanged by the drop.
+    if (!_puDropIsFromBench) newCap -= (pOut?.cap_hit || 0);
+    // The picked-up player joins the dressed roster only when replacing a dressed slot.
+    if (!_puDropIsFromBench) newCap += (pIn?.cap_hit || 0);
+    if (newCap > CAP_BUDGET) {
+      showMsg('pu-msg', 'error', `❌ Cap exceeded: this move puts ${teamName} at ${fmtCap(newCap)} (limit ${fmtCap(CAP_BUDGET)}). Over by ${fmtCap(newCap - CAP_BUDGET)}.`);
+      return;
+    }
+
+    const capLine = _puDropIsFromBench ? '' : `\nCap after move: ${fmtCap(newCap)} / ${fmtCap(CAP_BUDGET)}`;
+    if (!confirm(`Confirm drop & pick up for ${teamName}:\n\n  DROP   → ${dropName}\n  PICK UP → ${inName}\n\nDate: ${date}${capLine}\n\nThe dropped player's pool points are frozen and they leave the roster.`)) return;
+
+    setBtnLoading(btn, true);
 
     // Derive position from picked-up player's actual position; bench drop → bench
     function normalizeRosterPos(p) {
@@ -1243,7 +1301,40 @@
     const teamNameB = document.querySelector(`#tr-team-b option[value="${teamIdB}"]`)?.textContent || teamIdB;
     const aNames = _trade.a.map(p => p.name).join(', ');
     const bNames = _trade.b.map(p => p.name).join(', ');
-    if (!confirm(`Confirm trade:\n\n  ${teamNameA} sends → ${aNames}\n  ${teamNameB} sends → ${bNames}\n\nDate: ${date}`)) return;
+
+    // Fetch all involved player stats up front
+    const allSlugsPre = [..._trade.a.map(p => p.slug), ..._trade.b.map(p => p.slug)];
+    await Promise.all(allSlugsPre.map(fetchPlayerStats));
+
+    // ── Position balance: dressed slot counts per team must be unchanged ──
+    // (bench-slot players don't affect dressed counts)
+    const posDelta = { F: 0, D: 0, G: 0 }; // net change to team A's dressed roster
+    _trade.a.forEach(p => { if (p.pos !== 'B') posDelta[rosterPosOf(_players[p.slug])]--; }); // A loses
+    _trade.b.forEach(p => { if (p.pos !== 'B') posDelta[rosterPosOf(_players[p.slug])]++; }); // A gains
+    const imbalance = Object.entries(posDelta).filter(([, d]) => d !== 0);
+    if (imbalance.length) {
+      const detail = imbalance.map(([pos, d]) => `${pos}: ${d > 0 ? '+' : ''}${d}`).join(', ');
+      if (!confirm(`⚠️ Position imbalance — dressed roster counts would change (${detail}).\n\nThis usually means the trade isn't position-for-position (e.g. a F for a D). Rosters may end up with the wrong number of forwards/defence/goalies.\n\nProceed anyway?`)) return;
+    }
+
+    // ── Cap compliance for BOTH teams (dressed roster only) ──
+    const teamAObj = _rosters.data.teams.find(t => t.id === teamIdA);
+    const teamBObj = _rosters.data.teams.find(t => t.id === teamIdB);
+    let capA = teamAObj ? await teamDressedCap(teamAObj) : 0;
+    let capB = teamBObj ? await teamDressedCap(teamBObj) : 0;
+    // A loses its sent dressed players, gains B's sent players (dressed only)
+    _trade.a.forEach(p => { if (p.pos !== 'B') { capA -= (_players[p.slug]?.cap_hit || 0); capB += (_players[p.slug]?.cap_hit || 0); } });
+    _trade.b.forEach(p => { if (p.pos !== 'B') { capB -= (_players[p.slug]?.cap_hit || 0); capA += (_players[p.slug]?.cap_hit || 0); } });
+    const overA = capA > CAP_BUDGET, overB = capB > CAP_BUDGET;
+    if (overA || overB) {
+      const parts = [];
+      if (overA) parts.push(`${teamNameA} → ${fmtCap(capA)} (over by ${fmtCap(capA - CAP_BUDGET)})`);
+      if (overB) parts.push(`${teamNameB} → ${fmtCap(capB)} (over by ${fmtCap(capB - CAP_BUDGET)})`);
+      showMsg('tr-msg', 'error', `❌ Cap exceeded (limit ${fmtCap(CAP_BUDGET)}): ${parts.join(' · ')}.`);
+      return;
+    }
+
+    if (!confirm(`Confirm trade:\n\n  ${teamNameA} sends → ${aNames}\n  ${teamNameB} sends → ${bNames}\n\nDate: ${date}\nCap after: ${teamNameA} ${fmtCap(capA)} · ${teamNameB} ${fmtCap(capB)}`)) return;
 
     setBtnLoading(btn, true);
 
