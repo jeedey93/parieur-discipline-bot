@@ -4006,21 +4006,7 @@
           <div class="insights insights-full insights-grouped" style="margin-bottom:0">${cards.map(d => card(d.color, d.icon, d.label, d.main, d.sub, d.slug, d.nhlId)).join('')}</div>
         </div>`;
       }).join('');
-      // AI taglines per pooler (if generated and stored on team.tagline)
-      const taggedTeams = sorted.filter(t => t.tagline);
-      let taglineSection = '';
-      if (taggedTeams.length) {
-        const cards = taggedTeams.map((t, i) => {
-          const rank = i + 1;
-          const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '🏒';
-          return `<div class="insight-card gold"><div class="insight-label"><span class="insight-icon">${medal}</span>${t.name}</div><div class="insight-main gold" style="font-style:italic">“${t.tagline}”</div><div class="insight-sub">AI scouting take</div></div>`;
-        }).join('');
-        taglineSection = `<div class="insights-group">
-          <div class="insights-group-label">Pooler Taglines</div>
-          <div class="insights insights-full insights-grouped" style="margin-bottom:0">${cards}</div>
-        </div>`;
-      }
-      return `<div class="insights-page-header"><span class="insights-page-title">Pool Insights</span><span class="insights-page-sub">Updated live · ${sorted.length} teams</span></div>${taglineSection}${sections}`;
+      return `<div class="insights-page-header"><span class="insights-page-title">Pool Insights</span><span class="insights-page-sub">Updated live · ${sorted.length} teams</span></div>${sections}`;
     }
 
     function buildInsights(sorted, leaderPts) {
@@ -4235,6 +4221,11 @@
         const rp = rosterPlayers(t.roster);
         const dressed = [...rp.F, ...rp.D, ...rp.G].filter(Boolean);
         if (!dressed.length) return;
+
+        // 🎙 AI scouting take (tagline) — first card for the team
+        if (t.tagline) {
+          data.push({ group: 'Player Picks', color: 'gold', icon: '🎙', label: `${t.name} · Scouting Take`, main: `“${t.tagline}”`, sub: 'AI-generated' });
+        }
 
         // Build per-player data
         const playerData = dressed.map(p => {

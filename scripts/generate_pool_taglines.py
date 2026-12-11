@@ -57,15 +57,20 @@ def player_pts(p: dict) -> int:
 
 def gemini_tagline(team_name: str, best_player: str, weak_pos: str, total_pts: int, rank: int) -> str:
     client = genai.Client(api_key=GOOGLE_API_KEY)
-    prompt = f"""You are a witty hockey pool analyst. Write a SHORT punchy tagline (3 to 6 words only) that captures this fantasy pool team's identity — like a headline or nickname.
+    prompt = f"""You are a witty hockey pool analyst. Write a SHORT punchy one-liner (about 8 to 14 words) that captures this fantasy pool team's identity — like a headline or scouting quip.
 
 Rules:
-- 3 to 6 words MAX. No full sentences.
-- Base it on the actual stats below — their strength, weakness, or rank.
-- Playful and fun, never mean. No emojis, no hashtags, no quotes, no period at the end.
-- Title Case.
+- One line, roughly 8 to 14 words. A phrase or snappy sentence, not a paragraph.
+- Base it on the actual stats below — their strength, weakness, rank, or best player.
+- Playful and fun, never mean. No emojis, no hashtags, no surrounding quotes.
+- Sentence case is fine. You may end with a period.
+- Be original — avoid clichés like "doing the heavy lifting" or "goalies taking a nap". Vary the angle: lean on rank, a specific player, cap value, or momentum.
 
-Examples of the vibe: "All Offense, No Crease" · "Defence Wins Championships" · "Cap-Space Hoarders" · "Riding One Superstar" · "Quietly Climbing The Ranks"
+Examples of the vibe:
+  "All offense up front, but the crease is a giant question mark"
+  "Riding elite goaltending straight to the top of the standings"
+  "One superstar carrying a roster that otherwise forgot to show up"
+  "Quietly climbing the ranks while nobody was paying attention"
 
 Team: {team_name}
 Current rank: #{rank}
@@ -73,7 +78,7 @@ Total pool points: {total_pts}
 Best player: {best_player}
 Weakest position group: {weak_pos}
 
-Tagline:"""
+One-liner:"""
 
     models = [
         "models/gemini-2.5-flash",
@@ -86,10 +91,10 @@ Tagline:"""
                 chat = client.chats.create(model=model)
                 response = chat.send_message(prompt)
                 text = response.candidates[0].content.parts[0].text.strip()
-                text = text.strip('"').strip("'").rstrip(".")
-                # Guard: keep it short
-                if len(text.split()) > 8:
-                    text = " ".join(text.split()[:8])
+                text = text.strip('"').strip("'").strip()
+                # Guard: keep it to a one-liner, not a paragraph
+                if len(text.split()) > 20:
+                    text = " ".join(text.split()[:20])
                 return text
             except genai.errors.ServerError as e:
                 if ("503" in str(e) or "UNAVAILABLE" in str(e)) and attempt < 2:
