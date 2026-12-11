@@ -3365,7 +3365,7 @@
           document.getElementById('content').innerHTML = '<div class="msg">No teams saved yet. Go build your pool!</div>'; return;
         }
         teams = rows[0].data.teams.map(t => ({
-          id: t.id, name: t.name || 'Team', acquisitions: t.acquisitions || {},
+          id: t.id, name: t.name || 'Team', acquisitions: t.acquisitions || {}, tagline: t.tagline || null,
           roster: {
             F: Array.isArray(t.roster?.F) ? t.roster.F : Array(12).fill(null),
             D: Array.isArray(t.roster?.D) ? t.roster.D : Array(6).fill(null),
@@ -4006,7 +4006,21 @@
           <div class="insights insights-full insights-grouped" style="margin-bottom:0">${cards.map(d => card(d.color, d.icon, d.label, d.main, d.sub, d.slug, d.nhlId)).join('')}</div>
         </div>`;
       }).join('');
-      return `<div class="insights-page-header"><span class="insights-page-title">Pool Insights</span><span class="insights-page-sub">Updated live · ${sorted.length} teams</span></div>${sections}`;
+      // AI taglines per pooler (if generated and stored on team.tagline)
+      const taggedTeams = sorted.filter(t => t.tagline);
+      let taglineSection = '';
+      if (taggedTeams.length) {
+        const cards = taggedTeams.map((t, i) => {
+          const rank = i + 1;
+          const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '🏒';
+          return `<div class="insight-card gold"><div class="insight-label"><span class="insight-icon">${medal}</span>${t.name}</div><div class="insight-main gold" style="font-style:italic">“${t.tagline}”</div><div class="insight-sub">AI scouting take</div></div>`;
+        }).join('');
+        taglineSection = `<div class="insights-group">
+          <div class="insights-group-label">Pooler Taglines</div>
+          <div class="insights insights-full insights-grouped" style="margin-bottom:0">${cards}</div>
+        </div>`;
+      }
+      return `<div class="insights-page-header"><span class="insights-page-title">Pool Insights</span><span class="insights-page-sub">Updated live · ${sorted.length} teams</span></div>${taglineSection}${sections}`;
     }
 
     function buildInsights(sorted, leaderPts) {
