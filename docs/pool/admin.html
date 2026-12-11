@@ -59,10 +59,19 @@
       background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 8px;
       color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem;
       padding: 0.5rem 0.75rem; outline: none; width: 100%;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
-    select:focus, input:focus, textarea:focus { border-color: var(--blue); }
-    select option { background: #0d1f30; }
+    select {
+      -webkit-appearance: none; -moz-appearance: none; appearance: none;
+      padding-right: 2.2rem; cursor: pointer;
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%237db4ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.85rem center; background-size: 12px 8px;
+    }
+    select:hover, input:hover:not(:disabled), textarea:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.18); }
+    select:focus, input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(125,180,255,0.12); background: rgba(255,255,255,0.08); }
+    select option { background: #0d1f30; color: #fff; padding: 0.5rem; }
     select:disabled, input:disabled { opacity: 0.4; cursor: not-allowed; }
+    select:disabled { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23ffffff66' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
     textarea { resize: vertical; min-height: 60px; }
 
     .radio-group { display: flex; gap: 0.75rem; }
@@ -187,6 +196,7 @@
       select, input[type="text"], input[type="date"], textarea {
         font-size: 1rem; padding: 0.65rem 0.75rem;
       }
+      select { padding-right: 2.2rem; }
 
       /* Radio group: stack vertically */
       .radio-group { flex-direction: column; gap: 0.5rem; }
@@ -362,10 +372,9 @@
           </select>
         </div>
         <div class="trade-player-list" id="tr-players-a"></div>
-        <select id="tr-add-sel-a" class="trade-add-select" disabled>
+        <select id="tr-add-sel-a" class="trade-add-select" onchange="tradeAddPlayer('a')" disabled>
           <option value="">— Add player to trade —</option>
         </select>
-        <button class="trade-add-btn" onclick="tradeAddPlayer('a')" id="tr-add-btn-a" disabled>+ Add</button>
       </div>
 
       <!-- TEAM B -->
@@ -378,10 +387,9 @@
           </select>
         </div>
         <div class="trade-player-list" id="tr-players-b"></div>
-        <select id="tr-add-sel-b" class="trade-add-select" disabled>
+        <select id="tr-add-sel-b" class="trade-add-select" onchange="tradeAddPlayer('b')" disabled>
           <option value="">— Add player to trade —</option>
         </select>
-        <button class="trade-add-btn" onclick="tradeAddPlayer('b')" id="tr-add-btn-b" disabled>+ Add</button>
       </div>
     </div>
 
@@ -1081,12 +1089,10 @@
   function onTradeTeamChange(side) {
     const teamId = document.getElementById(`tr-team-${side}`).value;
     const sel    = document.getElementById(`tr-add-sel-${side}`);
-    const btn    = document.getElementById(`tr-add-btn-${side}`);
     _trade[side] = [];
     renderTradeChips(side);
     sel.innerHTML = '<option value="">— Add player to trade —</option>';
     sel.disabled = true;
-    btn.disabled = true;
     updateTradeConfirmBtn();
     if (!teamId) return;
 
@@ -1113,7 +1119,6 @@
       sel.appendChild(opt);
     }
     sel.disabled = false;
-    btn.disabled = false;
   }
 
   function tradeAddPlayer(side) {
@@ -1292,7 +1297,6 @@
         document.getElementById(`tr-team-${side}`).value = '';
         document.getElementById(`tr-add-sel-${side}`).innerHTML = '<option value="">— Add player to trade —</option>';
         document.getElementById(`tr-add-sel-${side}`).disabled = true;
-        document.getElementById(`tr-add-btn-${side}`).disabled = true;
         renderTradeChips(side);
       }
       document.getElementById('tr-note').value = '';
