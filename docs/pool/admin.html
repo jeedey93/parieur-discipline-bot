@@ -178,8 +178,9 @@
     .trade-player-chip .chip-remove { cursor: pointer; color: rgba(255,100,100,0.6); font-size: 1rem; line-height: 1; padding: 0 2px; }
     .trade-player-chip .chip-remove:hover { color: #ff6b6b; }
     .trade-add-select { width: 100%; margin-bottom: 0.35rem; }
-    .trade-add-btn { background: rgba(255,255,255,0.07); border: 1px solid var(--line); border-radius: 6px; color: rgba(255,255,255,0.6); font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; padding: 0.35rem 0.9rem; cursor: pointer; }
-    .trade-add-btn:hover { background: rgba(255,255,255,0.12); }
+    .btn-loading { position: relative; color: transparent !important; }
+    .btn-loading::after { content: ''; position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid rgba(13,31,48,0.3); border-top-color: #0d1f30; border-radius: 50%; animation: btn-spin 0.6s linear infinite; }
+    @keyframes btn-spin { to { transform: rotate(360deg); } }
 
     /* ── MOBILE ── */
     @media (max-width: 600px) {
@@ -655,7 +656,6 @@
   // ── CONFIRM SWAP ──────────────────────────────────────────────────────────
   async function confirmSwap() {
     const btn = document.getElementById('btn-confirm');
-    btn.disabled = true;
     const msgEl = document.getElementById('swap-msg');
     msgEl.style.display = 'none';
 
@@ -665,6 +665,15 @@
     const date    = document.getElementById('swap-date').value;
     const reason  = document.querySelector('input[name="swap-type"]:checked').value;
     const note    = document.getElementById('swap-note').value.trim();
+
+    if (outSlug === inSlug) { showMsg('swap-msg', 'error', '❌ Out and In cannot be the same player.'); return; }
+
+    const teamName = document.querySelector(`#sel-team option[value="${teamId}"]`)?.textContent || teamId;
+    const outName = formatName(outSlug.split('/').pop());
+    const inName  = formatName(inSlug.split('/').pop());
+    if (!confirm(`Confirm swap for ${teamName}:\n\n  OUT → ${outName} (to bench)\n  IN  → ${inName} (dressed)\n\nDate: ${date} · Reason: ${reason}`)) return;
+
+    setBtnLoading(btn, true);
 
     const outOpt  = document.querySelector(`#sel-out option[value="${outSlug}"]`);
     const outPos  = outOpt?.dataset.pos || 'F';
@@ -743,8 +752,10 @@
       // Reload roster data and swap log
       await loadTeams();
       await loadSwapLog();
+      setBtnLoading(btn, false);
     } catch (err) {
       showMsg('swap-msg', 'error', `❌ ${err.message}`);
+      setBtnLoading(btn, false);
       btn.disabled = false;
     }
   }
@@ -978,7 +989,6 @@
   async function confirmPickup() {
     const btn   = document.getElementById('pu-btn-confirm');
     const msgEl = document.getElementById('pu-msg');
-    btn.disabled = true;
     msgEl.style.display = 'none';
 
     const teamId   = document.getElementById('pu-sel-team').value;
@@ -987,6 +997,13 @@
     const inSlug   = _puSelectedFa;
     const date     = document.getElementById('pu-date').value;
     const note    = document.getElementById('pu-note').value.trim();
+
+    const teamName = document.querySelector(`#pu-sel-team option[value="${teamId}"]`)?.textContent || teamId;
+    const dropName = formatName(dropSlug.split('/').pop());
+    const inName   = formatName(inSlug.split('/').pop());
+    if (!confirm(`Confirm drop & pick up for ${teamName}:\n\n  DROP   → ${dropName}\n  PICK UP → ${inName}\n\nDate: ${date}\n\nThe dropped player's pool points are frozen and they leave the roster.`)) return;
+
+    setBtnLoading(btn, true);
 
     const pOut = await fetchPlayerStats(dropSlug);
     const pIn  = await fetchPlayerStats(inSlug);
@@ -1074,8 +1091,10 @@
       _freeAgents   = [];
       await loadTeams();
       await loadSwapLog();
+      setBtnLoading(btn, false);
     } catch (err) {
       showMsg('pu-msg', 'error', `❌ ${err.message}`);
+      setBtnLoading(btn, false);
       btn.disabled = false;
     }
   }
@@ -1121,22 +1140,40 @@
     sel.disabled = false;
   }
 
-  function tradeAddPlayer(side) {
+  async function tradeAddPlayer(side) {
     const sel  = document.getElementById(`tr-add-sel-${side}`);
     const slug = sel.value;
     if (!slug) return;
-    if (_trade[side].find(p => p.slug === slug)) return; // already added
+    if (_trade[side].find(p => p.slug === slug)) { sel.value = ''; return; } // already added
     const opt  = sel.options[sel.selectedIndex];
     const pos  = opt.dataset.pos || 'F';
     const name = opt.textContent.replace(/^\[[A-Z]+\] /, '');
-    _trade[side].push({ slug, pos, name });
+    // Fetch the player's stats since their activation snapshot (pts frozen at trade)
+    const teamId = document.getElementById(`tr-team-${side}`).value;
+    const team = _rosters?.data?.teams?.find(t => t.id === teamId);
+    const snap = team?.acquisitions?.[slug]?.stats_snapshot || null;
+    const p = await fetchPlayerStats(slug);
+    const note = p ? statsNote(p, slug, snap) : `${name} at trade: (stats unavailable)`;
+    _trade[side].push({ slug, pos, name, note });
+    // Remove the added player from the dropdown so it can't be picked twice
+    opt.remove();
     sel.value = '';
     renderTradeChips(side);
     updateTradeConfirmBtn();
   }
 
   function tradeRemovePlayer(side, slug) {
+    const removed = _trade[side].find(p => p.slug === slug);
     _trade[side] = _trade[side].filter(p => p.slug !== slug);
+    // Restore the player as an option in the dropdown
+    if (removed) {
+      const sel = document.getElementById(`tr-add-sel-${side}`);
+      const opt = document.createElement('option');
+      opt.value = removed.slug;
+      opt.dataset.pos = removed.pos;
+      opt.textContent = `[${removed.pos}] ${removed.name}`;
+      sel.appendChild(opt);
+    }
     renderTradeChips(side);
     updateTradeConfirmBtn();
   }
@@ -1153,13 +1190,21 @@
         </div>`
       ).join('');
     }
-    // Auto-fill note whenever trade players change
+    // Auto-fill note whenever trade players change — include each player's stats at trade
     const teamAName = (() => { const s = document.getElementById('tr-team-a'); return s.options[s.selectedIndex]?.text || 'Team A'; })();
     const teamBName = (() => { const s = document.getElementById('tr-team-b'); return s.options[s.selectedIndex]?.text || 'Team B'; })();
     if (_trade.a.length > 0 || _trade.b.length > 0) {
-      const aNames = _trade.a.map(p => p.name).join(', ') || '…';
-      const bNames = _trade.b.map(p => p.name).join(', ') || '…';
-      document.getElementById('tr-note').value = `Trade: ${teamAName} sends ${aNames} → ${teamBName} sends ${bNames}`;
+      const lines = [];
+      lines.push(`Trade: ${teamAName} ↔ ${teamBName}`);
+      if (_trade.a.length) {
+        lines.push(`${teamAName} sends:`);
+        _trade.a.forEach(p => lines.push(`  • ${p.note || p.name}`));
+      }
+      if (_trade.b.length) {
+        lines.push(`${teamBName} sends:`);
+        _trade.b.forEach(p => lines.push(`  • ${p.note || p.name}`));
+      }
+      document.getElementById('tr-note').value = lines.join('\n');
     } else {
       document.getElementById('tr-note').value = '';
     }
@@ -1186,7 +1231,6 @@
   async function confirmTrade() {
     const btn   = document.getElementById('tr-btn-confirm');
     const msgEl = document.getElementById('tr-msg');
-    btn.disabled = true;
     msgEl.style.display = 'none';
 
     const teamIdA = document.getElementById('tr-team-a').value;
@@ -1194,6 +1238,14 @@
     const date    = document.getElementById('tr-date').value;
     const note    = document.getElementById('tr-note').value.trim();
     const reason  = 'trade';
+
+    const teamNameA = document.querySelector(`#tr-team-a option[value="${teamIdA}"]`)?.textContent || teamIdA;
+    const teamNameB = document.querySelector(`#tr-team-b option[value="${teamIdB}"]`)?.textContent || teamIdB;
+    const aNames = _trade.a.map(p => p.name).join(', ');
+    const bNames = _trade.b.map(p => p.name).join(', ');
+    if (!confirm(`Confirm trade:\n\n  ${teamNameA} sends → ${aNames}\n  ${teamNameB} sends → ${bNames}\n\nDate: ${date}`)) return;
+
+    setBtnLoading(btn, true);
 
     try {
       // Fetch fresh roster data
@@ -1287,9 +1339,7 @@
       });
       if (!logRes.ok) throw new Error(`Log insert failed: ${logRes.status}`);
 
-      const aNames = _trade.a.map(p => p.name).join(', ');
-      const bNames = _trade.b.map(p => p.name).join(', ');
-      showMsg('tr-msg', 'success', `✅ Trade saved — ${teamIdA} sends ${aNames} to ${teamIdB} for ${bNames}.`);
+      showMsg('tr-msg', 'success', `✅ Trade saved — ${teamNameA} sends ${aNames} to ${teamNameB} for ${bNames}.`);
 
       // Reset
       _trade.a = []; _trade.b = [];
@@ -1303,8 +1353,10 @@
       updateTradeConfirmBtn();
       await loadTeams();
       await loadSwapLog();
+      setBtnLoading(btn, false);
     } catch (err) {
       showMsg('tr-msg', 'error', `❌ ${err.message}`);
+      setBtnLoading(btn, false);
       btn.disabled = false;
     }
   }
@@ -1316,6 +1368,18 @@
     el.textContent = text;
     el.style.display = 'block';
     if (type === 'success') setTimeout(() => { el.style.display = 'none'; }, 4000);
+  }
+
+  function setBtnLoading(btn, loading, labelWhenLoading = 'Saving…') {
+    if (loading) {
+      btn.dataset.label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = labelWhenLoading;
+      btn.classList.add('btn-loading');
+    } else {
+      btn.textContent = btn.dataset.label || btn.textContent;
+      btn.classList.remove('btn-loading');
+    }
   }
 
   init();
