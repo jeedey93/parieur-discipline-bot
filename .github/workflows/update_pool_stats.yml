@@ -3,7 +3,7 @@ name: Update Pool Player Stats
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 5 * * *'  # target midnight–6am EST: 5am UTC = midnight EST, fires ~3-4h later = 3-4am EST
+    - cron: '0 8 * * *'  # 8am UTC = 3am EST
 
 jobs:
   update-stats:
