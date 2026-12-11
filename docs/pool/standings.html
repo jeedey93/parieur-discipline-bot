@@ -1246,7 +1246,9 @@
           .week-grid td.col-total { font-size: 1rem; }
         }
         .bump-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 1rem; }
-        .bump-legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 600; color: var(--silver); }
+        .bump-legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 600; color: var(--silver); padding: 3px 8px; border-radius: 6px; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, opacity 0.15s; }
+        .bump-legend-item:hover { background: rgba(255,255,255,0.05); }
+        .bump-legend-item.spotlight { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
         .bump-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
         .bump-toggle { display: flex; gap: 4px; margin-bottom: 1rem; }
         .bump-toggle-btn { font-family: 'Bebas Neue', cursive; font-size: 0.8rem; letter-spacing: 2px; padding: 4px 14px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--silver); cursor: pointer; transition: all 0.15s; }
@@ -5246,6 +5248,31 @@
 
     let _historyCache = null;
     let _historyRenderedHtml = null;
+    let _bumpGran = 'week';   // 'week' | 'month' | 'all'
+    let _bumpSpotlight = null; // team_id to highlight, or null for all
+
+    // Downsample daily snapshots to one row per week or month (keeps the latest snapshot in each bucket).
+    // Always keeps the very last (most recent) snapshot so "today" is accurate.
+    function downsampleHistory(rows, gran) {
+      if (gran === 'all' || rows.length <= 2) return rows;
+      const bucketKey = dateStr => {
+        const d = new Date(dateStr.length === 10 ? dateStr + 'T12:00:00' : dateStr);
+        if (gran === 'month') return `${d.getFullYear()}-${d.getMonth()}`;
+        // ISO week bucket: year + week number
+        const tmp = new Date(d); tmp.setHours(0,0,0,0);
+        tmp.setDate(tmp.getDate() + 3 - ((tmp.getDay() + 6) % 7)); // nearest Thursday
+        const week1 = new Date(tmp.getFullYear(), 0, 4);
+        const wk = 1 + Math.round(((tmp - week1) / 86400000 - 3 + ((week1.getDay() + 6) % 7)) / 7);
+        return `${tmp.getFullYear()}-W${wk}`;
+      };
+      const lastInBucket = {};
+      rows.forEach(r => { lastInBucket[bucketKey(r.snapshot_date)] = r; }); // later rows overwrite → keeps last per bucket
+      const sampled = Object.values(lastInBucket).sort((a, b) => a.snapshot_date.localeCompare(b.snapshot_date));
+      // Guarantee the most recent snapshot is present
+      const latest = rows[rows.length - 1];
+      if (sampled[sampled.length - 1]?.snapshot_date !== latest.snapshot_date) sampled.push(latest);
+      return sampled;
+    }
 
     async function loadHistory() {
       const el = document.getElementById('view-history');
@@ -5346,7 +5373,8 @@
       </div>`;
     }
 
-    function renderBumpChart(rows, container) {
+    function renderBumpChart(rowsAll, container) {
+      const rows = downsampleHistory(rowsAll, _bumpGran);
       // Stable color assignment
       const teamMeta = {};
       rows.forEach(row => {
@@ -5442,6 +5470,8 @@
 
       // Per-team paths, areas, dots, labels
       const teamSvg = series.map(({ id, color, name, points, last }) => {
+        const dimmed = _bumpSpotlight && _bumpSpotlight !== id;
+        const groupOpacity = dimmed ? 0.12 : 1;
         // Build path points
         const validPts = points.map((p, i) => {
           const v = getValue(p);
@@ -5512,36 +5542,51 @@
               <stop offset="100%" stop-color="${color}" stop-opacity="0.01"/>
             </linearGradient>
           </defs>
-          ${isPts && areaPath ? `<path d="${areaPath}" fill="url(#area-${filterId})"/>` : ''}
-          <path d="${linePath}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#${filterId})"/>
-          <path d="${linePath}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-          ${dots}
-          ${endLabel}
+          <g opacity="${groupOpacity}" style="transition:opacity 0.2s">
+            ${isPts && areaPath && !dimmed ? `<path d="${areaPath}" fill="url(#area-${filterId})"/>` : ''}
+            <path d="${linePath}" fill="none" stroke="${color}" stroke-width="${dimmed ? 1.5 : 2.5}" stroke-linecap="round" stroke-linejoin="round" ${dimmed ? '' : `filter="url(#${filterId})"`}/>
+            <path d="${linePath}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+            ${dimmed ? '' : dots}
+            ${dimmed ? '' : endLabel}
+          </g>
         `;
       }).join('');
 
-      // Top stat cards — current standings
-      const statCards = series.map(({ color, name, last }) => `
-        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid ${color}33;flex:1;min-width:110px">
+      // Top stat cards — current standings (click to spotlight)
+      const statCards = series.map(({ id, color, name, last }) => {
+        const dimmed = _bumpSpotlight && _bumpSpotlight !== id;
+        const active = _bumpSpotlight === id;
+        return `
+        <div onclick="toggleBumpSpotlight('${id}')" style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,${active ? '0.08' : '0.03'});border:1px solid ${active ? color + '88' : color + '33'};flex:1;min-width:110px;cursor:pointer;opacity:${dimmed ? 0.4 : 1};transition:opacity 0.15s,background 0.15s,border-color 0.15s">
           <div style="width:8px;height:8px;border-radius:50%;background:${color};flex-shrink:0"></div>
           <div>
             <div style="font-size:0.7rem;color:rgba(255,255,255,0.35);letter-spacing:1px;text-transform:uppercase">${name}</div>
             <div style="font-family:'Bebas Neue',cursive;font-size:1.1rem;color:${color};letter-spacing:1px">${last?.pts ?? '—'} <span style="font-size:0.75rem;opacity:0.6">pts</span></div>
           </div>
           <div style="margin-left:auto;font-family:'Bebas Neue',cursive;font-size:1.3rem;color:rgba(255,255,255,0.15)">#${last?.rank ?? '—'}</div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
 
-      // Legend
-      const legend = series.map(({ color, name, last }) =>
-        `<div class="bump-legend-item"><div class="bump-legend-dot" style="background:${color}"></div><span>${name}</span><span style="color:rgba(255,255,255,0.3);margin-left:4px">${last?.pts ?? ''}pts</span></div>`
-      ).join('');
+      // Legend — click a team to spotlight it (click again to clear)
+      const legend = series.map(({ id, color, name, last }) => {
+        const active = _bumpSpotlight === id;
+        const dimmed = _bumpSpotlight && !active;
+        return `<div class="bump-legend-item${active ? ' spotlight' : ''}" onclick="toggleBumpSpotlight('${id}')" style="cursor:pointer;opacity:${dimmed ? 0.4 : 1}"><div class="bump-legend-dot" style="background:${color}"></div><span>${name}</span><span style="color:rgba(255,255,255,0.3);margin-left:4px">${last?.pts ?? ''}pts</span></div>`;
+      }).join('');
 
-      container.innerHTML = buildWeeklyReview(rows) + `
+      container.innerHTML = buildWeeklyReview(rowsAll) + `
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
           <div class="pool-section-title" style="margin:0">📈 <span>${isPts ? 'POINTS OVER TIME' : 'RANK OVER TIME'}</span></div>
-          <div class="bump-toggle">
-            <button class="bump-toggle-btn ${isPts ? 'active' : ''}" onclick="_bumpMode='pts';_historyRenderedHtml=null;renderBumpChart(_historyCache,document.getElementById('view-history'))">Points</button>
-            <button class="bump-toggle-btn ${!isPts ? 'active' : ''}" onclick="_bumpMode='rank';_historyRenderedHtml=null;renderBumpChart(_historyCache,document.getElementById('view-history'))">Rank</button>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+            <div class="bump-toggle">
+              <button class="bump-toggle-btn ${isPts ? 'active' : ''}" onclick="_bumpMode='pts';_historyRenderedHtml=null;renderBumpChart(_historyCache,document.getElementById('view-history'))">Points</button>
+              <button class="bump-toggle-btn ${!isPts ? 'active' : ''}" onclick="_bumpMode='rank';_historyRenderedHtml=null;renderBumpChart(_historyCache,document.getElementById('view-history'))">Rank</button>
+            </div>
+            <div class="bump-toggle">
+              <button class="bump-toggle-btn ${_bumpGran==='week' ? 'active' : ''}" onclick="_bumpGran='week';_bumpSpotlight=null;_historyRenderedHtml=null;renderBumpChart(_historyCache,document.getElementById('view-history'))">Week</button>
+              <button class="bump-toggle-btn ${_bumpGran==='month' ? 'active' : ''}" onclick="_bumpGran='month';_bumpSpotlight=null;_historyRenderedHtml=null;renderBumpChart(_historyCache,document.getElementById('view-history'))">Month</button>
+              <button class="bump-toggle-btn ${_bumpGran==='all' ? 'active' : ''}" onclick="_bumpGran='all';_bumpSpotlight=null;_historyRenderedHtml=null;renderBumpChart(_historyCache,document.getElementById('view-history'))">All</button>
+            </div>
           </div>
         </div>
         <div class="bump-stat-cards">${statCards}</div>
@@ -5555,10 +5600,17 @@
           </svg>
         </div>
         <div class="bump-legend">${legend}</div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.25);margin-top:0.5rem;letter-spacing:0.5px">${_bumpSpotlight ? 'Tap the highlighted team again to show all' : 'Tap a team to spotlight its line'}</div>
         ${buildMonthlyPickups()}
         ${buildAllSwaps()}
       `;
       _historyRenderedHtml = container.innerHTML;
+    }
+
+    function toggleBumpSpotlight(id) {
+      _bumpSpotlight = (_bumpSpotlight === id) ? null : id;
+      _historyRenderedHtml = null;
+      renderBumpChart(_historyCache, document.getElementById('view-history'));
     }
 
     function buildMonthlyPickups() {
