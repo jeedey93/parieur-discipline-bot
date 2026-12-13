@@ -1,6 +1,6 @@
 ============================================================
 CAPITALS - LINEUP
-Last Updated: 2026-12-10 03:30 PM ET
+Last Updated: 2026-12-12 10:59 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -12,13 +12,20 @@ Line 4: Ethen Frank — Boone Jenner — Justin Sourdif
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Martin Fehervary — Matt Roy
-Pair 2: Cole Hutson — Jack St. Ivany
-Pair 3: Rasmus Sandin — Vincent Desharnais
+Pair 1: Rasmus Sandin — Matt Roy
+Pair 2: Martin Fehervary — Vincent Desharnais
+Pair 3: Cole Hutson — Timothy Liljegren
 
 GOALIES:
 ----------------------------------------
   Logan Thompson
   Charlie Lindgren
+
+SCRATCHED / INJURED:
+----------------------------------------
+  Jack St. Ivany (scratched)
+  Ivan Miroshnichenko (scratched)
+  Jordan Kyrou (upper body) (injured)
+  Jakob Chychrun (upper body) (injured)
 
 ============================================================

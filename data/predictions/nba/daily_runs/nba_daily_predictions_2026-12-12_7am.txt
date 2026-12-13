@@ -1,0 +1,74 @@
+Date: 2026-12-12
+
+Memphis Grizzlies vs Milwaukee Bucks
+Memphis Grizzlies ML (Home): 1.27, Milwaukee Bucks ML (Away): 3.95, O/U: 225.5 (Over: 1.89 / Under: 1.93)
+Spreads: Home None (1.94), Away 8.5 (1.98)
+------
+Washington Wizards vs Charlotte Hornets
+Washington Wizards ML (Home): 1.96, Charlotte Hornets ML (Away): 1.89, O/U: 217.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.88), Away -1.5 (2.0)
+------
+Philadelphia 76ers vs Orlando Magic
+Philadelphia 76ers ML (Home): 1.68, Orlando Magic ML (Away): 2.24, O/U: 215.5 (Over: 1.93 / Under: 1.89)
+Spreads: Home None (1.99), Away 3.5 (1.91)
+------
+Cleveland Cavaliers vs Golden State Warriors
+Cleveland Cavaliers ML (Home): 1.7, Golden State Warriors ML (Away): 2.2, O/U: 233.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.87), Away 2.5 (1.95)
+------
+Miami Heat vs New York Knicks
+Miami Heat ML (Home): 1.74, New York Knicks ML (Away): 2.16, O/U: 224.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.95), Away 2.5 (1.94)
+------
+Phoenix Suns vs Minnesota Timberwolves
+Phoenix Suns ML (Home): 2.14, Minnesota Timberwolves ML (Away): 1.75, O/U: 216.5 (Over: 1.93 / Under: 1.89)
+Spreads: Home None (1.92), Away -2.5 (1.99)
+------
+Utah Jazz vs Denver Nuggets
+Utah Jazz ML (Home): 2.68, Denver Nuggets ML (Away): 1.5, O/U: 234.5 (Over: 1.87 / Under: 1.95)
+Spreads: Home None (1.95), Away -5.5 (1.91)
+------
+Portland Trail Blazers vs Atlanta Hawks
+Portland Trail Blazers ML (Home): 1.86, Atlanta Hawks ML (Away): 1.98, O/U: 226.5 (Over: 1.91 / Under: 1.91)
+Spreads: Home None (1.94), Away 1.5 (1.94)
+------
+
+AI Analysis Summary:
+Current Roster Data Verified.
+
+BET OF THE DAY
+
+Denver Nuggets ML vs Utah Jazz @ 1.50
+🏠**Home Court Deficit**
+The Utah Jazz hold a weak home record of 3-10 (Win%: 0.231), offering minimal resistance against visiting opponents.
+📊**Superior Season Form**
+The Denver Nuggets sit comfortably in the standings at 12-10 (Win%: 0.545) compared to the struggling Utah Jazz at 7-18 (Win%: 0.280).
+⚔️**Head-to-Head Advantage**
+The Denver Nuggets won the prior matchup this season with a score of DEN 120 @ UTAH 107, demonstrating a clear stylistic edge.
+📈**Market Value and Implied Odds**
+At decimal odds of 1.50, the implied probability is 66.7%, whereas our comprehensive model projects a true win probability of 78.0%, securing a solid +11.3% edge.
+Confidence Level: High, Units: 1.5u, Win Probability: 78%
+
+**Other Recommended Plays**
+
+Philadelphia 76ers ML vs Orlando Magic @ 1.68
+🏠**Strong Home Court Advantage**
+The Philadelphia 76ers boast a formidable home record of 10-4 (Win%: 0.714) while the Orlando Magic struggle heavily on the road with a 1-7 home record context and a solid overall profile.
+📊**Net Differential Edge**
+Over their last 10 games, the Philadelphia 76ers averaged 109.2 points scored against 111.2 allowed, maintaining a steady form edge over an Orlando Magic squad averaging 107.3 points scored and 105.6 allowed.
+⚔️**Series Dominance**
+The Philadelphia 76ers won the lone recent head-to-head meeting this season by a score of PHI 121 @ ORL 116.
+📈**Solid Market Edge**
+At decimal odds of 1.68, the implied probability is 59.5%, while our analytical framework places their true win probability at 68.0%, delivering an 8.5% value edge.
+Confidence Level: High, Units: 1.5u, Win Probability: 68%
+
+Minnesota Timberwolves ML vs Phoenix Suns @ 1.75
+📊**Stellar Recent Performance**
+The Minnesota Timberwolves enter this matchup having gone 7-3 over their last 10 games, averaging 113.1 points scored while allowing only 107.0 points.
+🏠**Away Dominance**
+The Minnesota Timberwolves maintain an impressive 8-3 away record (Win%: 0.727), neutralizing standard home-court disadvantages against a Phoenix Suns team going 6-7 at home.
+⚔️**Overall Standings Discrepancy**
+The Minnesota Timberwolves hold a strong 18-7 record (Win%: 0.720) in the current standings compared to the Phoenix Suns at 10-13 (Win%: 0.435).
+📈**Valuable Odds Positioning**
+At decimal odds of 1.75, the implied probability is 57.1%, whereas our model calculates a true win probability of 66.0%, yielding an 8.9% edge.
+Confidence Level: High, Units: 1.5u, Win Probability: 66%

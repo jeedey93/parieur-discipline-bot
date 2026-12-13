@@ -1,12 +1,12 @@
 ============================================================
 MAPLE LEAFS - LINEUP
-Last Updated: 2026-12-05 08:19 PM ET
+Last Updated: 2026-12-12 10:59 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Nick Paul — Auston Matthews — Jack Roslovic
-Line 2: Easton Cowan — John Tavares — William Nylander
+Line 1: Easton Cowan — Auston Matthews — Jack Roslovic
+Line 2: Nick Paul — John Tavares — William Nylander
 Line 3: Gavin McKenna — Colton Sissons — Kirill Marchenko
 Line 4: Dakota Joshua — Teddy Blueger — Dakota Joshua
 
@@ -14,7 +14,7 @@ DEFENSE PAIRS:
 ----------------------------------------
 Pair 1: Jake McCabe — Darren Raddysh
 Pair 2: Morgan Rielly — Troy Stecher
-Pair 3: Dakota Mermis — Oliver Ekman-Larsson
+Pair 3: Dakota Mermis — Nick Blankenburg
 
 GOALIES:
 ----------------------------------------
@@ -24,10 +24,10 @@ GOALIES:
 SCRATCHED / INJURED:
 ----------------------------------------
   Zack MacEwen (scratched)
-  Aatu Raty (scratched)
-  Nick Blankenburg (scratched)
+  Ben Danford (scratched)
   Max Domi (undisclosed) (injured)
   Marshall Rifai (lower body) (injured)
   Chris Tanev (lower body) (injured)
+  Oliver Ekman-Larsson (upper body) (injured)
 
 ============================================================
