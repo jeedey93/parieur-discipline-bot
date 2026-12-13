@@ -1,6 +1,6 @@
 ============================================================
 OILERS - LINEUP
-Last Updated: 2026-12-10 03:30 PM ET
+Last Updated: 2026-12-12 10:59 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -8,7 +8,7 @@ FORWARD LINES:
 Line 1: Vasily Podkolzin — Connor McDavid — Leon Draisaitl
 Line 2: Colton Dach — Ryan Nugent-Hopkins — Kasperi Kapanen
 Line 3: Alex Formenton — Jason Dickinson — Mathieu Joseph
-Line 4: Trent Frederic — Viljami Marjala — Owen Michaels
+Line 4: Max Jones — Owen Michaels — Trent Frederic
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,7 +18,18 @@ Pair 3: Shakir Mukhamadullin — Ty Emberson
 
 GOALIES:
 ----------------------------------------
-  Tristan Jarry
   Devon Levi
+  Tristan Jarry
+
+SCRATCHED / INJURED:
+----------------------------------------
+  Jake Walman (scratched)
+  Viljami Marjala (scratched)
+  Frederik Andersen (knee) (injured)
+  Zach Hyman (migraine) (injured)
+  Filip Hallander (knee) (injured)
+  Mattias Janmark (undisclosed) (injured)
+  Alec Regula (undisclosed) (injured)
+  Matthew Savoie (undisclosed) (injured)
 
 ============================================================

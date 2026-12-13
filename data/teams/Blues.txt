@@ -1,12 +1,12 @@
 ============================================================
 BLUES - LINEUP
-Last Updated: 2026-12-10 03:30 PM ET
+Last Updated: 2026-12-12 10:59 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Jake Neighbours — Robert Thomas — Jimmy Snuggerud
-Line 2: Dylan Holloway — Mason McTavish — Otto Stenberg
+Line 1: Jake Neighbours — Mason McTavish — Jimmy Snuggerud
+Line 2: Dylan Holloway — Connor McMichael — Otto Stenberg
 Line 3: Aleksanteri Kaskimaki — Pavel Buchnevich — Jonatan Berggren
 Line 4: Alexey Toropchenko — Pius Suter — Ross Johnston
 
@@ -20,5 +20,12 @@ GOALIES:
 ----------------------------------------
   Joel Hofer
   Jordan Binnington
+
+SCRATCHED / INJURED:
+----------------------------------------
+  Calle Rosen (scratched)
+  Nathan Walker (scratched)
+  Dillon Dube (neck) (injured)
+  Robert Thomas (lower body) (injured)
 
 ============================================================

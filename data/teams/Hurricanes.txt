@@ -1,14 +1,14 @@
 ============================================================
 HURRICANES - LINEUP
-Last Updated: 2026-12-08 10:35 PM ET
+Last Updated: 2026-12-12 10:59 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: William Carrier — Sebastian Aho — Andrei Svechnikov
 Line 2: Taylor Hall — Logan Stankoven — Jackson Blake
-Line 3: Jordan Martinook — Jordan Staal — Seth Jarvis
-Line 4: Eric Robinson — Mark Jankowski — Nicolas Deslauriers
+Line 3: Nikolaj Ehlers — Jordan Staal — Seth Jarvis
+Line 4: Eric Robinson — Mark Jankowski — Jordan Martinook
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -25,6 +25,6 @@ SCRATCHED / INJURED:
 ----------------------------------------
   Juuso Valimaki (scratched)
   Jesperi Kotkaniemi (scratched)
-  Nikolaj Ehlers (lower body) (injured)
+  Nicolas Deslauriers (scratched)
 
 ============================================================

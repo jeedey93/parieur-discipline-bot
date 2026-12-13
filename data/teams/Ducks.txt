@@ -1,6 +1,6 @@
 ============================================================
 DUCKS - LINEUP
-Last Updated: 2026-12-10 03:30 PM ET
+Last Updated: 2026-12-12 10:59 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -20,5 +20,12 @@ GOALIES:
 ----------------------------------------
   Ville Husso
   Lukas Dostal
+
+SCRATCHED / INJURED:
+----------------------------------------
+  Tyson Hinds (scratched)
+  Frank Vatrano (scratched)
+  Troy Terry (undisclosed) (injured)
+  Tim Washe (hamstring) (injured)
 
 ============================================================
