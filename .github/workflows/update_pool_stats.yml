@@ -3,7 +3,11 @@ name: Update Pool Player Stats
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 8 * * *'  # 8am UTC = 3am EST
+    # Target: run between midnight–6am Montreal (05:00–11:00 UTC).
+    # GitHub delivers this workflow very late (observed ~15.7h lag: a 08:00 UTC schedule
+    # fired at 23:43 UTC). Scheduling at 16:00 UTC should land ~2–3am EST after that lag.
+    # Note: GitHub's lag is not guaranteed; on a short-lag day this may fire outside the window.
+    - cron: '0 16 * * *'  # 16:00 UTC; with ~15.7h observed lag → ~2:40am EST next day
 
 jobs:
   update-stats:
