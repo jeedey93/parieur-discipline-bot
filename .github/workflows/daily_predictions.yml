@@ -13,8 +13,12 @@ on:
           - 7am
           - 3pm
   schedule:
-    - cron: '0 12 * * *'   # 7am run: 12pm UTC = 7am EST
-    - cron: '0 20 * * *'   # 3pm run: 20pm UTC = 3pm EST
+    # GitHub Actions delivers scheduled runs LATE and inconsistently (observed ~8h lag on this repo).
+    # We shift crons ~8h earlier to target 7am/3pm EST after the lag, and we detect the actual
+    # run type (7am vs 3pm) from the real execution hour below — so a run does the right work
+    # regardless of when GitHub actually fires it.
+    - cron: '0 4 * * *'    # 7am run: targets ~7am EST (12:00 UTC) after ~8h lag
+    - cron: '0 12 * * *'   # 3pm run: targets ~3pm EST (20:00 UTC) after ~8h lag
 
 jobs:
   run-dual-predictions:
@@ -52,21 +56,18 @@ jobs:
       - name: Determine run time
         id: run_time
         run: |
-          # Use the scheduled cron expression to identify which run this is.
-          # Crons: "0 18 * * *" = 7am EST, "0 2 * * *" = 3pm EST
+          # GitHub fires scheduled runs late/inconsistently, so the scheduled cron string is
+          # NOT a reliable indicator of whether this is the morning or afternoon run.
+          # Detect by the ACTUAL execution time in Montreal (America/Toronto) instead.
+          # A manual force_run_time input still wins.
           FORCE="${{ github.event.inputs.force_run_time }}"
-          SCHEDULE="${{ github.event.schedule }}"
           if [ -n "$FORCE" ]; then
             echo "time=$FORCE" >> $GITHUB_OUTPUT
-          elif [ "$SCHEDULE" = "0 12 * * *" ]; then
-            echo "time=7am" >> $GITHUB_OUTPUT
-          elif [ "$SCHEDULE" = "0 20 * * *" ]; then
-            echo "time=3pm" >> $GITHUB_OUTPUT
           else
-            # Fallback: hour-based guess (UTC). 18 UTC = 7am EST, 2 UTC = 3pm EST.
-            # Midpoint at 10 UTC separates morning from afternoon runs.
-            HOUR=$(date -u +%H)
-            if [ "$HOUR" -ge 10 ] && [ "$HOUR" -lt 16 ]; then
+            HOUR=$(TZ='America/Toronto' date +%H)
+            # Morning window: midnight–11am Montreal → 7am (preliminary) run.
+            # Everything else (noon–11pm) → 3pm (final) run.
+            if [ "$HOUR" -ge 0 ] && [ "$HOUR" -lt 12 ]; then
               echo "time=7am" >> $GITHUB_OUTPUT
             else
               echo "time=3pm" >> $GITHUB_OUTPUT
