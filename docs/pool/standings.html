@@ -428,23 +428,38 @@
         }
         .podium-block {
           flex: 1; max-width: 200px; display: flex; flex-direction: column;
-          align-items: center; border-radius: 10px 10px 0 0;
-          padding: 1rem 0.5rem 0.75rem; cursor: pointer; transition: filter 0.15s;
-          position: relative; border: 1px solid transparent; border-bottom: none;
+          align-items: center; cursor: pointer; transition: filter 0.15s;
+          position: relative;
         }
         .podium-block:hover { filter: brightness(1.15); }
-        .podium-block.p1 {
-          background: linear-gradient(180deg, rgba(255,184,28,0.12) 0%, rgba(255,184,28,0.04) 100%);
-          border-color: rgba(255,184,28,0.35); min-height: 130px;
+        /* Player info sits above the pedestal */
+        .podium-info {
+          display: flex; flex-direction: column; align-items: center;
+          padding: 0 0.3rem 0.5rem;
         }
-        .podium-block.p2 {
-          background: linear-gradient(180deg, rgba(192,200,212,0.08) 0%, rgba(192,200,212,0.02) 100%);
-          border-color: rgba(192,200,212,0.2); min-height: 100px;
+        /* The pedestal bar — its height is what makes the staircase, independent of content */
+        .podium-bar {
+          width: 100%; border-radius: 8px 8px 0 0; border: 1px solid transparent; border-bottom: none;
+          display: flex; align-items: flex-start; justify-content: center; padding-top: 0.5rem;
         }
-        .podium-block.p3 {
-          background: linear-gradient(180deg, rgba(205,127,50,0.08) 0%, rgba(205,127,50,0.02) 100%);
-          border-color: rgba(205,127,50,0.2); min-height: 80px;
+        .podium-block.p1 .podium-bar {
+          background: linear-gradient(180deg, rgba(255,184,28,0.18) 0%, rgba(255,184,28,0.04) 100%);
+          border-color: rgba(255,184,28,0.35); height: 90px;
         }
+        .podium-block.p2 .podium-bar {
+          background: linear-gradient(180deg, rgba(192,200,212,0.1) 0%, rgba(192,200,212,0.02) 100%);
+          border-color: rgba(192,200,212,0.2); height: 60px;
+        }
+        .podium-block.p3 .podium-bar {
+          background: linear-gradient(180deg, rgba(205,127,50,0.1) 0%, rgba(205,127,50,0.02) 100%);
+          border-color: rgba(205,127,50,0.2); height: 40px;
+        }
+        .podium-rank-num {
+          font-family: 'Bebas Neue', cursive; font-size: 2rem; line-height: 1; font-weight: 700;
+        }
+        .podium-block.p1 .podium-rank-num { color: var(--gold); font-size: 2.6rem; }
+        .podium-block.p2 .podium-rank-num { color: #c0c8d4; }
+        .podium-block.p3 .podium-rank-num { color: #cd7f32; }
         .podium-medal {
           font-size: 1.4rem; line-height: 1; margin-bottom: 0.35rem;
         }
@@ -484,12 +499,17 @@
         .podium-footer:hover { color: rgba(255,255,255,0.55); }
         @media (max-width: 400px) {
           .podium { gap: 0.25rem; padding: 1rem 0.25rem 0; }
-          .podium-block { padding: 0.75rem 0.3rem 0.6rem; }
+          .podium-info { padding: 0 0.2rem 0.4rem; }
           .podium-medal { font-size: 1.1rem; }
           .podium-name { font-size: 0.88rem; }
           .podium-block.p1 .podium-name { font-size: 0.95rem; }
           .podium-pts { font-size: 1.2rem; }
           .podium-block.p1 .podium-pts { font-size: 1.4rem; }
+          .podium-block.p1 .podium-bar { height: 72px; }
+          .podium-block.p2 .podium-bar { height: 48px; }
+          .podium-block.p3 .podium-bar { height: 32px; }
+          .podium-rank-num { font-size: 1.6rem; }
+          .podium-block.p1 .podium-rank-num { font-size: 2rem; }
         }
         /* First card in non-grouped insights spans full width */
         .insights .insight-card:first-child {
@@ -3874,11 +3894,14 @@
           ? `<div class="podium-live">${isLive ? '<span class="podium-live-dot"></span>' : ''}${live > 0 ? '+' + live : ''}</div>`
           : '';
         return `<div class="podium-block ${cls}" onclick="selectTeam('${encodeURIComponent(t.id)}')">
-          <div class="podium-medal">${medal}</div>
-          <div class="podium-name">${t.name}</div>
-          <div class="podium-pts">${p}</div>
-          ${liveHtml}
-          ${gap}
+          <div class="podium-info">
+            <div class="podium-medal">${medal}</div>
+            <div class="podium-name">${t.name}</div>
+            <div class="podium-pts">${p}</div>
+            ${liveHtml}
+            ${gap}
+          </div>
+          <div class="podium-bar"><span class="podium-rank-num">${rank}</span></div>
         </div>`;
       };
       // Order: 2nd left, 1st centre, 3rd right
