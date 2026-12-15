@@ -1,14 +1,14 @@
 ============================================================
 ISLANDERS - LINEUP
-Last Updated: 2026-12-10 03:30 PM ET
+Last Updated: 2026-12-15 04:13 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Simon Holmstrom — Bo Horvat — Quinn Finley
-Line 2: Emil Heineman — Mathew Barzal — Matias Maccelli
-Line 3: Brayden Schenn — Jean-Gabriel Pageau — Victor Eklund
-Line 4: Ondrej Palat — Casey Cizikas — Mitchell Chaffee
+Line 1: Simon Holmstrom — Bo Horvat — Mathew Barzal
+Line 2: Emil Heineman — Brayden Schenn — Victor Eklund
+Line 3: Ondrej Palat — Jean-Gabriel Pageau — Matias Maccelli
+Line 4: Quinn Finley — Casey Cizikas — Mitchell Chaffee
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -20,5 +20,14 @@ GOALIES:
 ----------------------------------------
   Ilya Sorokin
   Semyon Varlamov
+
+SCRATCHED / INJURED:
+----------------------------------------
+  Pierre Engvall (scratched)
+  Matt Kessel (scratched)
+  Ryan Pulock (shoulder) (injured)
+  Anthony Duclair (lower body) (injured)
+  Kyle Palmieri (knee) (injured)
+  Alexander Romanov (knee) (injured)
 
 ============================================================
