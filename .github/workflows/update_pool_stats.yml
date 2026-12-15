@@ -1,13 +1,10 @@
 name: Update Pool Player Stats
 
+# Triggered by Vercel Cron (reliable, on-time) via POST/GET to /api/sync-pool-stats,
+# which calls this workflow's dispatch API. GitHub's own schedule: crons were removed
+# because they were delivered 8–23h late on this repo. Manual runs still work.
 on:
   workflow_dispatch:
-  schedule:
-    # Target: run between midnight–6am Montreal (05:00–11:00 UTC).
-    # GitHub delivers this workflow very late (observed ~15.7h lag: a 08:00 UTC schedule
-    # fired at 23:43 UTC). Scheduling at 18:00 UTC should land ~4–5am EST after that lag.
-    # Note: GitHub's lag is not guaranteed; on a short-lag day this may fire outside the window.
-    - cron: '0 18 * * *'  # 18:00 UTC; with ~15.7h observed lag → ~4:40am EST next day
 
 jobs:
   update-stats:

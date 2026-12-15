@@ -3,5 +3,8 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/api/page-views", "destination": "/api/vote" }
+  ],
+  "crons": [
+    { "path": "/api/sync-pool-stats", "schedule": "0 8 * * *" }
   ]
 }

@@ -7,9 +7,19 @@
  */
 
 export default async function handler(req, res) {
-  // Only allow POST
-  if (req.method !== 'POST') {
+  // Allow GET (Vercel Cron) and POST (manual/local). Reject anything else.
+  if (req.method !== 'POST' && req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  // When running on Vercel, require the CRON_SECRET bearer token if configured.
+  // Vercel Cron automatically sends `Authorization: Bearer $CRON_SECRET`.
+  const cronSecret = (process.env.CRON_SECRET || '').trim();
+  if (process.env.VERCEL && cronSecret) {
+    const auth = (req.headers.authorization || '').trim();
+    if (auth !== `Bearer ${cronSecret}`) {
+      return res.status(401).json({ error: 'Unauthorized' });
+    }
   }
 
   try {
