@@ -1,0 +1,34 @@
+Date: 2026-12-16
+
+San Francisco 49ers @ Los Angeles Chargers
+Seattle Seahawks @ Philadelphia Eagles
+Chicago Bears @ Buffalo Bills
+Atlanta Falcons @ Washington Commanders
+Baltimore Ravens @ Pittsburgh Steelers
+Cincinnati Bengals @ Carolina Panthers
+Cleveland Browns @ New York Giants
+Miami Dolphins @ Green Bay Packers
+Jacksonville Jaguars @ Houston Texans
+Indianapolis Colts @ Tennessee Titans
+New Orleans Saints @ Tampa Bay Buccaneers
+New York Jets @ Arizona Cardinals
+Dallas Cowboys @ Los Angeles Rams
+Denver Broncos @ Las Vegas Raiders
+Detroit Lions @ Minnesota Vikings
+New England Patriots @ Kansas City Chiefs
+Houston Texans @ Philadelphia Eagles
+Green Bay Packers @ Chicago Bears
+Buffalo Bills @ Denver Broncos
+Los Angeles Rams @ Seattle Seahawks
+Cincinnati Bengals @ Indianapolis Colts
+Washington Commanders @ Minnesota Vikings
+Arizona Cardinals @ New Orleans Saints
+Tampa Bay Buccaneers @ Atlanta Falcons
+Cleveland Browns @ Baltimore Ravens
+Carolina Panthers @ Pittsburgh Steelers
+Tennessee Titans @ Las Vegas Raiders
+Los Angeles Chargers @ Miami Dolphins
+New England Patriots @ New York Jets
+San Francisco 49ers @ Kansas City Chiefs
+Jacksonville Jaguars @ Dallas Cowboys
+New York Giants @ Detroit Lions
