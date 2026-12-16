@@ -1475,7 +1475,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='header'>
 <h1>🏒 NHL Games Today</h1>
 <p>Wednesday, December 16, 2026</p>
-<p>⏱️ Last Updated at 10:00 AM</p>
+<p>⏱️ Last Updated at 3:51 PM</p>
 </div>
 
 <div class='container'>
@@ -1551,7 +1551,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <img src='https://assets.nhle.com/logos/nhl/svg/NYR_light.svg' alt='New York Rangers' class='team-logo' />
 <div class='team-name-container'>
 <div class='team-name'>New York Rangers <span class='team-rank'>(16th)</span></div>
-<button class='daily-lines-btn' disabled title='Lines not available yet'>📋 Daily Lines</button>
+<button class='daily-lines-btn' data-lines-id='lines-2026020547-away' data-team-name='New York Rangers' data-lines-content='<div class=&#39;lineup-line&#39;>Vladimir Tarasenko — Mika Zibanejad — Alexis Lafreniere</div><div class=&#39;lineup-line&#39;>Will Cuylle — J.T. Miller — Tye Kartye</div><div class=&#39;lineup-line&#39;>Max Sasson — Ryan McLeod — Jaroslav Chmelar</div><div class=&#39;lineup-line&#39;>Taylor Raddysh — Noah Laba — Matt Rempe</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line defense-line&#39;>Vladislav Gavrikov — Adam Fox</div><div class=&#39;lineup-line defense-line&#39;>Marcus Pettersson — Sean Durzi</div><div class=&#39;lineup-line defense-line&#39;>Matthew Robertson — Scott Morrow</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line goalie-line&#39;>Dylan Garand</div><div class=&#39;lineup-line goalie-line&#39;>Joonas Korpisalo</div>'>📋 Daily Lines</button>
 </div>
 <div class='team-record'>18-14-2 <span class='positive-form'>(5-4-1)</span></div>
 <div class='last-5-games'>Last 5 Games: <span class='last-5-results'><span class='game-result game-result-loss'>L</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-win'>W</span><span class='game-result game-result-win'>W</span><span class='game-result game-result-win'>W</span></span></div>
@@ -1592,10 +1592,36 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='stat-tile goalie-tile'>
 <div class='stat-label'>Starting Goalie</div>
 <div class='goalie-header'>
-<div class='goalie-name'>TBD</div>
-<div class='goalie-status unconfirmed'>Unconfirmed</div>
+<div class='goalie-name'>Dylan Garand</div>
+<div class='goalie-status confirmed'>Confirmed</div>
+</div>
+<div class='goalie-stats-compact'>
+<div class='season-stats'>
+<div class='stat-item'><span class='stat-label'>Record</span><span class='stat-value'>9-10-1</span></div>
+<div class='stat-item'><span class='stat-label'>GAA</span><span class='stat-value'>2.66</span></div>
+<div class='stat-item'><span class='stat-label'>SV%</span><span class='stat-value'>0.903</span></div>
+</div>
+<div class='last5-divider'>Last 5 Starts</div>
+<div class='last5-stats'>
+<div class='stat-compact'>2-2-0</div>
+<div class='stat-compact'>3.00 GAA</div>
+<div class='stat-compact'>0.880 SV%</div>
 </div>
 </div>
+</div>
+</div>
+<div class='absences-section'>
+<div class='absences-title'>⚕️ Out</div>
+<div class='absence-item'>Glenn Gawdin (scratched)</div>
+<div class='absence-item'>Anton Blidh (scratched)</div>
+<div class='absence-item'>Marc Del Gaizo (scratched)</div>
+<div class='absence-item'>Igor Shesterkin (lower body)</div>
+<div class='absence-item'>Joseph Veleno (lower body)</div>
+<div class='absence-item'>Alberts Smits (upper body)</div>
+<div class='absence-item'>Oliver Bjorkstrand (upper body)</div>
+<div class='absence-item'>Gabe Perreault (lower body)</div>
+<div class='absence-item'>Pavel Dorofeyev (lower body)</div>
+<div class='absence-item'>Eeli Tolvanen (lower body)</div>
 </div>
 <div class='stat-games'>Last 10 games</div>
 </div>
@@ -1604,7 +1630,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <img src='https://assets.nhle.com/logos/nhl/svg/PHI_light.svg' alt='Philadelphia Flyers' class='team-logo' />
 <div class='team-name-container'>
 <div class='team-name'>Philadelphia Flyers <span class='team-rank'>(27th)</span></div>
-<button class='daily-lines-btn' disabled title='Lines not available yet'>📋 Daily Lines</button>
+<button class='daily-lines-btn' data-lines-id='lines-2026020547-home' data-team-name='Philadelphia Flyers' data-lines-content='<div class=&#39;lineup-line&#39;>Travis Konecny — Noah Cates — Matvei Michkov</div><div class=&#39;lineup-line&#39;>Tyson Foerster — Denver Barkey — Cole Knuble</div><div class=&#39;lineup-line&#39;>Trevor Zegras — Christian Dvorak — Owen Tippett</div><div class=&#39;lineup-line&#39;>Michael Bunting — Sean Couturier — Noel Acciari</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line defense-line&#39;>Travis Sanheim — Rasmus Ristolainen</div><div class=&#39;lineup-line defense-line&#39;>Simon Benoit — Jamie Drysdale</div><div class=&#39;lineup-line defense-line&#39;>Cam York — Nick Seeler</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line goalie-line&#39;>Joseph Woll</div><div class=&#39;lineup-line goalie-line&#39;>Aleksei Kolosov</div>'>📋 Daily Lines</button>
 </div>
 <div class='team-record'>12-17-6 <span class='negative-form'>(4-6-0)</span></div>
 <div class='last-5-games'>Last 5 Games: <span class='last-5-results'><span class='game-result game-result-loss'>L</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-win'>W</span><span class='game-result game-result-win'>W</span></span></div>
@@ -1645,10 +1671,31 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='stat-tile goalie-tile'>
 <div class='stat-label'>Starting Goalie</div>
 <div class='goalie-header'>
-<div class='goalie-name'>TBD</div>
-<div class='goalie-status unconfirmed'>Unconfirmed</div>
+<div class='goalie-name'>Joseph Woll</div>
+<div class='goalie-status confirmed'>Confirmed</div>
+</div>
+<div class='goalie-stats-compact'>
+<div class='season-stats'>
+<div class='stat-item'><span class='stat-label'>Record</span><span class='stat-value'>7-11-2</span></div>
+<div class='stat-item'><span class='stat-label'>GAA</span><span class='stat-value'>3.01</span></div>
+<div class='stat-item'><span class='stat-label'>SV%</span><span class='stat-value'>0.893</span></div>
+</div>
+<div class='last5-divider'>Last 5 Starts</div>
+<div class='last5-stats'>
+<div class='stat-compact'>2-3-0</div>
+<div class='stat-compact'>2.40 GAA</div>
+<div class='stat-compact'>0.906 SV%</div>
 </div>
 </div>
+</div>
+</div>
+<div class='absences-section'>
+<div class='absences-title'>⚕️ Out</div>
+<div class='absence-item'>Oliver Bonk (scratched)</div>
+<div class='absence-item'>David Jiricek (scratched)</div>
+<div class='absence-item'>Nikita Grebenkin (back)</div>
+<div class='absence-item'>Dan Vladar (lower body)</div>
+<div class='absence-item'>Porter Martone (illness)</div>
 </div>
 <div class='stat-games'>Last 10 games</div>
 </div>
@@ -1660,8 +1707,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='odds-grid'>
 <div class='odds-card'>
 <div class='odds-label'>Moneyline</div>
-<div class='odds-value'><span>New York Rangers</span><span>2.24</span></div>
-<div class='odds-value'><span>Philadelphia Flyers</span><span>1.68</span></div>
+<div class='odds-value'><span>New York Rangers</span><span>2.30</span></div>
+<div class='odds-value'><span>Philadelphia Flyers</span><span>1.65</span></div>
 </div>
 <div class='odds-card'>
 <div class='odds-label'>Total</div>
@@ -1696,6 +1743,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='h2h-totals-badge low-scoring'>🛡️ H2H Avg: 3.0 goals</div>
 <div class='b2b-badge'>⚠️ NYI on Back-to-Back</div>
 <div class='streak-badge lose-streak'>❄️ COL 3L Streak</div>
+<div class='goalie-advantage-badge home-advantage'>🥅 Goalie Edge: COL</div>
 </div>
 <div class='key-insights'>
 <div class='insights-title'>📊 Key Insights</div>
@@ -1705,7 +1753,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <img src='https://assets.nhle.com/logos/nhl/svg/NYI_light.svg' alt='New York Islanders' class='team-logo' />
 <div class='team-name-container'>
 <div class='team-name'>New York Islanders <span class='team-rank'>(18th)</span></div>
-<button class='daily-lines-btn' disabled title='Lines not available yet'>📋 Daily Lines</button>
+<button class='daily-lines-btn' data-lines-id='lines-2026020548-away' data-team-name='New York Islanders' data-lines-content='<div class=&#39;lineup-line&#39;>Simon Holmstrom — Bo Horvat — Mathew Barzal</div><div class=&#39;lineup-line&#39;>Emil Heineman — Brayden Schenn — Victor Eklund</div><div class=&#39;lineup-line&#39;>Ondrej Palat — Jean-Gabriel Pageau — Matias Maccelli</div><div class=&#39;lineup-line&#39;>Quinn Finley — Casey Cizikas — Mitchell Chaffee</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line defense-line&#39;>Logan Stanley — Matthew Schaefer</div><div class=&#39;lineup-line defense-line&#39;>Adam Pelech — Tony De Angelo</div><div class=&#39;lineup-line defense-line&#39;>Ben Hutton — Scott Mayfield</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line goalie-line&#39;>Semyon Varlamov</div><div class=&#39;lineup-line goalie-line&#39;>Ilya Sorokin</div>'>📋 Daily Lines</button>
 </div>
 <div class='team-record'>15-11-7 <span class='neutral-form'>(4-4-2)</span></div>
 <div class='last-5-games'>Last 5 Games: <span class='last-5-results'><span class='game-result game-result-loss'>L</span><span class='game-result game-result-sol'>SOL</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-otl'>OTL</span><span class='game-result game-result-win'>W</span></span></div>
@@ -1746,10 +1794,32 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='stat-tile goalie-tile'>
 <div class='stat-label'>Starting Goalie</div>
 <div class='goalie-header'>
-<div class='goalie-name'>TBD</div>
-<div class='goalie-status unconfirmed'>Unconfirmed</div>
+<div class='goalie-name'>Semyon Varlamov</div>
+<div class='goalie-status confirmed'>Confirmed</div>
+</div>
+<div class='goalie-stats-compact'>
+<div class='season-stats'>
+<div class='stat-item'><span class='stat-label'>Record</span><span class='stat-value'>2-4-4</span></div>
+<div class='stat-item'><span class='stat-label'>GAA</span><span class='stat-value'>2.87</span></div>
+<div class='stat-item'><span class='stat-label'>SV%</span><span class='stat-value'>0.895</span></div>
+</div>
+<div class='last5-divider'>Last 5 Starts</div>
+<div class='last5-stats'>
+<div class='stat-compact'>0-2-2</div>
+<div class='stat-compact'>3.25 GAA</div>
+<div class='stat-compact'>0.893 SV%</div>
 </div>
 </div>
+</div>
+</div>
+<div class='absences-section'>
+<div class='absences-title'>⚕️ Out</div>
+<div class='absence-item'>Pierre Engvall (scratched)</div>
+<div class='absence-item'>Matt Kessel (scratched)</div>
+<div class='absence-item'>Ryan Pulock (shoulder)</div>
+<div class='absence-item'>Anthony Duclair (lower body)</div>
+<div class='absence-item'>Kyle Palmieri (knee)</div>
+<div class='absence-item'>Alexander Romanov (knee)</div>
 </div>
 <div class='stat-games'>Last 10 games</div>
 </div>
@@ -1758,7 +1828,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <img src='https://assets.nhle.com/logos/nhl/svg/COL_light.svg' alt='Colorado Avalanche' class='team-logo' />
 <div class='team-name-container'>
 <div class='team-name'>Colorado Avalanche <span class='team-rank'>(8th)</span></div>
-<button class='daily-lines-btn' disabled title='Lines not available yet'>📋 Daily Lines</button>
+<button class='daily-lines-btn' data-lines-id='lines-2026020548-home' data-team-name='Colorado Avalanche' data-lines-content='<div class=&#39;lineup-line&#39;>Artturi Lehkonen — Brock Nelson — T.J. Hughes</div><div class=&#39;lineup-line&#39;>Gabriel Landeskog — Nazem Kadri — Nicholas Roy</div><div class=&#39;lineup-line&#39;>Jaden Schwartz — Fedor Svechkov — Martin Necas</div><div class=&#39;lineup-line&#39;>Zachary LHeureux — Parker Kelly — Matthew Di Marsico</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line defense-line&#39;>Brett Kulak — Cale Makar</div><div class=&#39;lineup-line defense-line&#39;>Devon Toews — Sam Malinski</div><div class=&#39;lineup-line defense-line&#39;>Noah Juulsen — Brent Burns</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line goalie-line&#39;>Ilya Nabokov</div><div class=&#39;lineup-line goalie-line&#39;>Scott Wedgewood</div>'>📋 Daily Lines</button>
 </div>
 <div class='team-record'>20-9-4 <span class='positive-form'>(7-2-1)</span></div>
 <div class='last-5-games'>Last 5 Games: <span class='last-5-results'><span class='game-result game-result-win'>W</span><span class='game-result game-result-win'>W</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-otl'>OTL</span></span></div>
@@ -1799,10 +1869,32 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='stat-tile goalie-tile'>
 <div class='stat-label'>Starting Goalie</div>
 <div class='goalie-header'>
-<div class='goalie-name'>TBD</div>
-<div class='goalie-status unconfirmed'>Unconfirmed</div>
+<div class='goalie-name'>Ilya Nabokov</div>
+<div class='goalie-status confirmed'>Confirmed</div>
+</div>
+<div class='goalie-stats-compact'>
+<div class='season-stats'>
+<div class='stat-item'><span class='stat-label'>Record</span><span class='stat-value'>1-2-0</span></div>
+<div class='stat-item'><span class='stat-label'>GAA</span><span class='stat-value'>2.33</span></div>
+<div class='stat-item'><span class='stat-label'>SV%</span><span class='stat-value'>0.905</span></div>
+</div>
+<div class='last5-divider'>Last 5 Starts</div>
+<div class='last5-stats'>
+<div class='stat-compact'>1-2-0</div>
+<div class='stat-compact'>2.33 GAA</div>
+<div class='stat-compact'>0.905 SV%</div>
 </div>
 </div>
+</div>
+</div>
+<div class='absences-section'>
+<div class='absences-title'>⚕️ Out</div>
+<div class='absence-item'>Mike Reilly (scratched)</div>
+<div class='absence-item'>Logan O'Connor (upper body)</div>
+<div class='absence-item'>Mackenzie Blackwood (lower body)</div>
+<div class='absence-item'>Gavin Brindley (upper body)</div>
+<div class='absence-item'>Nathan Mac Kinnon (lower body)</div>
+<div class='absence-item'>Josh Manson (lower body)</div>
 </div>
 <div class='stat-games'>Last 10 games</div>
 </div>
@@ -1814,8 +1906,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='odds-grid'>
 <div class='odds-card'>
 <div class='odds-label'>Moneyline</div>
-<div class='odds-value'><span>New York Islanders</span><span>2.24</span></div>
-<div class='odds-value'><span>Colorado Avalanche</span><span>1.68</span></div>
+<div class='odds-value'><span>New York Islanders</span><span>2.30</span></div>
+<div class='odds-value'><span>Colorado Avalanche</span><span>1.65</span></div>
 </div>
 <div class='odds-card'>
 <div class='odds-label'>Total</div>
@@ -1849,6 +1941,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='signals-row'>
 <div class='prediction-indicator home-favored'>↗ Trending: ANA</div>
 <div class='h2h-totals-badge high-scoring'>⚡ H2H Avg: 10.0 goals</div>
+<div class='goalie-advantage-badge home-advantage'>🥅 Goalie Edge: ANA</div>
 </div>
 <div class='key-insights'>
 <div class='insights-title'>📊 Key Insights</div>
@@ -1858,7 +1951,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <img src='https://assets.nhle.com/logos/nhl/svg/VAN_light.svg' alt='Vancouver Canucks' class='team-logo' />
 <div class='team-name-container'>
 <div class='team-name'>Vancouver Canucks <span class='team-rank'>(32nd)</span></div>
-<button class='daily-lines-btn' disabled title='Lines not available yet'>📋 Daily Lines</button>
+<button class='daily-lines-btn' data-lines-id='lines-2026020549-away' data-team-name='Vancouver Canucks' data-lines-content='<div class=&#39;lineup-line&#39;>Paul Cotter — Elias Pettersson — Brock Boeser</div><div class=&#39;lineup-line&#39;>Liam Ohgren — Marco Rossi — Jonathan Lekkerimaki</div><div class=&#39;lineup-line&#39;>Drew OConnor — Ty Mueller — Linus Karlsson</div><div class=&#39;lineup-line&#39;>Jacob Quillan — Chase Wouters — Brendan Gallagher</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line defense-line&#39;>Elias Pettersson — Filip Hronek</div><div class=&#39;lineup-line defense-line&#39;>Jamie Oleksiak — Tom Willander</div><div class=&#39;lineup-line defense-line&#39;>Kirill Kudryatsev — Luke Schenn</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line goalie-line&#39;>Leevi Merilainen</div><div class=&#39;lineup-line goalie-line&#39;>Kevin Lankinen</div>'>📋 Daily Lines</button>
 </div>
 <div class='team-record'>7-27-2 <span class='negative-form'>(1-8-1)</span></div>
 <div class='last-5-games'>Last 5 Games: <span class='last-5-results'><span class='game-result game-result-loss'>L</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-win'>W</span><span class='game-result game-result-loss'>L</span></span></div>
@@ -1899,10 +1992,34 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='stat-tile goalie-tile'>
 <div class='stat-label'>Starting Goalie</div>
 <div class='goalie-header'>
-<div class='goalie-name'>TBD</div>
-<div class='goalie-status unconfirmed'>Unconfirmed</div>
+<div class='goalie-name'>Leevi Merilainen</div>
+<div class='goalie-status confirmed'>Confirmed</div>
+</div>
+<div class='goalie-stats-compact'>
+<div class='season-stats'>
+<div class='stat-item'><span class='stat-label'>Record</span><span class='stat-value'>4-15-2</span></div>
+<div class='stat-item'><span class='stat-label'>GAA</span><span class='stat-value'>3.79</span></div>
+<div class='stat-item'><span class='stat-label'>SV%</span><span class='stat-value'>0.875</span></div>
+</div>
+<div class='last5-divider'>Last 5 Starts</div>
+<div class='last5-stats'>
+<div class='stat-compact'>0-4-1</div>
+<div class='stat-compact'>4.00 GAA</div>
+<div class='stat-compact'>0.832 SV%</div>
 </div>
 </div>
+</div>
+</div>
+<div class='absences-section'>
+<div class='absences-title'>⚕️ Out</div>
+<div class='absence-item'>Cameron Crotty (scratched)</div>
+<div class='absence-item'>Cole Reinhardt (scratched)</div>
+<div class='absence-item'>Arshdeep Bains (scratched)</div>
+<div class='absence-item'>Jake De Brusk (upper body)</div>
+<div class='absence-item'>Zeev Buium (lower body)</div>
+<div class='absence-item'>Filip Chytil (upper body)</div>
+<div class='absence-item'>Thatcher Demko (hip)</div>
+<div class='absence-item'>Guillaume Brisebois (undisclosed)</div>
 </div>
 <div class='stat-games'>Last 10 games</div>
 </div>
@@ -1911,7 +2028,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <img src='https://assets.nhle.com/logos/nhl/svg/ANA_light.svg' alt='Anaheim Ducks' class='team-logo' />
 <div class='team-name-container'>
 <div class='team-name'>Anaheim Ducks <span class='team-rank'>(21st)</span></div>
-<button class='daily-lines-btn' disabled title='Lines not available yet'>📋 Daily Lines</button>
+<button class='daily-lines-btn' data-lines-id='lines-2026020549-home' data-team-name='Anaheim Ducks' data-lines-content='<div class=&#39;lineup-line&#39;>Anton Wahlberg — Leo Carlsson — Cutter Gauthier</div><div class=&#39;lineup-line&#39;>Alex Killorn — Mikael Granlund — Beckett Sennecke</div><div class=&#39;lineup-line&#39;>Jeff Malott — Ryan Poehling — Judd Caulfield</div><div class=&#39;lineup-line&#39;>A.J. Greer — Nikita Nesterenko — Sam Colangelo</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line defense-line&#39;>Jackson La Combe — Ian Moore</div><div class=&#39;lineup-line defense-line&#39;>Stian Solberg — Tristan Luneau</div><div class=&#39;lineup-line defense-line&#39;>Pavel Mintyukov — Drew Helleson</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line goalie-line&#39;>Ville Husso</div><div class=&#39;lineup-line goalie-line&#39;>Lukas Dostal</div>'>📋 Daily Lines</button>
 </div>
 <div class='team-record'>16-16-3 <span class='positive-form'>(5-3-2)</span></div>
 <div class='last-5-games'>Last 5 Games: <span class='last-5-results'><span class='game-result game-result-win'>W</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-win'>W</span><span class='game-result game-result-otl'>OTL</span><span class='game-result game-result-win'>W</span></span></div>
@@ -1952,10 +2069,30 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='stat-tile goalie-tile'>
 <div class='stat-label'>Starting Goalie</div>
 <div class='goalie-header'>
-<div class='goalie-name'>TBD</div>
-<div class='goalie-status unconfirmed'>Unconfirmed</div>
+<div class='goalie-name'>Ville Husso</div>
+<div class='goalie-status confirmed'>Confirmed</div>
+</div>
+<div class='goalie-stats-compact'>
+<div class='season-stats'>
+<div class='stat-item'><span class='stat-label'>Record</span><span class='stat-value'>5-5-1</span></div>
+<div class='stat-item'><span class='stat-label'>GAA</span><span class='stat-value'>3.37</span></div>
+<div class='stat-item'><span class='stat-label'>SV%</span><span class='stat-value'>0.865</span></div>
+</div>
+<div class='last5-divider'>Last 5 Starts</div>
+<div class='last5-stats'>
+<div class='stat-compact'>2-1-1</div>
+<div class='stat-compact'>2.75 GAA</div>
+<div class='stat-compact'>0.878 SV%</div>
 </div>
 </div>
+</div>
+</div>
+<div class='absences-section'>
+<div class='absences-title'>⚕️ Out</div>
+<div class='absence-item'>Tyson Hinds (scratched)</div>
+<div class='absence-item'>Frank Vatrano (scratched)</div>
+<div class='absence-item'>Troy Terry (lower body)</div>
+<div class='absence-item'>Tim Washe (hamstring)</div>
 </div>
 <div class='stat-games'>Last 10 games</div>
 </div>
@@ -1967,8 +2104,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='odds-grid'>
 <div class='odds-card'>
 <div class='odds-label'>Moneyline</div>
-<div class='odds-value'><span>Vancouver Canucks</span><span>3.15</span></div>
-<div class='odds-value'><span>Anaheim Ducks</span><span>1.38</span></div>
+<div class='odds-value'><span>Vancouver Canucks</span><span>3.25</span></div>
+<div class='odds-value'><span>Anaheim Ducks</span><span>1.36</span></div>
 </div>
 <div class='odds-card'>
 <div class='odds-label'>Total</div>
@@ -2004,6 +2141,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='prediction-indicator home-favored'>↗ Trending: VGK</div>
 <div class='ou-signal over-signal'>📈 Over 6.5</div>
 <div class='h2h-totals-badge low-scoring'>🛡️ H2H Avg: 4.7 goals</div>
+<div class='goalie-advantage-badge home-advantage'>🥅 Goalie Edge: VGK</div>
 </div>
 <div class='key-insights'>
 <div class='insights-title'>📊 Key Insights</div>
@@ -2013,7 +2151,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <img src='https://assets.nhle.com/logos/nhl/svg/SJS_light.svg' alt='San Jose Sharks' class='team-logo' />
 <div class='team-name-container'>
 <div class='team-name'>San Jose Sharks <span class='team-rank'>(22nd)</span></div>
-<button class='daily-lines-btn' disabled title='Lines not available yet'>📋 Daily Lines</button>
+<button class='daily-lines-btn' data-lines-id='lines-2026020550-away' data-team-name='San Jose Sharks' data-lines-content='<div class=&#39;lineup-line&#39;>Ivar Stenberg — Macklin Celebrini — Will Smith</div><div class=&#39;lineup-line&#39;>Tyler Toffoli — Alexander Wennberg — Collin Graf</div><div class=&#39;lineup-line&#39;>Mason Marchment — Michael Misa — Kiefer Sherwood</div><div class=&#39;lineup-line&#39;>Barclay Goodrow — Zack Ostapchuk — Ty Dellandrea</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line defense-line&#39;>Darnell Nurse — Michael Kesselring</div><div class=&#39;lineup-line defense-line&#39;>Sam Dickinson — Jacob Trouba</div><div class=&#39;lineup-line defense-line&#39;>Dmitry Orlov — Luca Cagnoni</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line goalie-line&#39;>Yaroslav Askarov</div><div class=&#39;lineup-line goalie-line&#39;>Alex Nedeljkovic</div>'>📋 Daily Lines</button>
 </div>
 <div class='team-record'>16-18-3 <span class='positive-form'>(5-4-1)</span></div>
 <div class='last-5-games'>Last 5 Games: <span class='last-5-results'><span class='game-result game-result-otl'>OTL</span><span class='game-result game-result-win'>W</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-win'>W</span><span class='game-result game-result-win'>W</span></span></div>
@@ -2054,10 +2192,30 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='stat-tile goalie-tile'>
 <div class='stat-label'>Starting Goalie</div>
 <div class='goalie-header'>
-<div class='goalie-name'>TBD</div>
-<div class='goalie-status unconfirmed'>Unconfirmed</div>
+<div class='goalie-name'>Yaroslav Askarov</div>
+<div class='goalie-status confirmed'>Confirmed</div>
+</div>
+<div class='goalie-stats-compact'>
+<div class='season-stats'>
+<div class='stat-item'><span class='stat-label'>Record</span><span class='stat-value'>9-12-2</span></div>
+<div class='stat-item'><span class='stat-label'>GAA</span><span class='stat-value'>3.39</span></div>
+<div class='stat-item'><span class='stat-label'>SV%</span><span class='stat-value'>0.886</span></div>
+</div>
+<div class='last5-divider'>Last 5 Starts</div>
+<div class='last5-stats'>
+<div class='stat-compact'>2-1-1</div>
+<div class='stat-compact'>3.20 GAA</div>
+<div class='stat-compact'>0.874 SV%</div>
 </div>
 </div>
+</div>
+</div>
+<div class='absences-section'>
+<div class='absences-title'>⚕️ Out</div>
+<div class='absence-item'>Nolan Allan (scratched)</div>
+<div class='absence-item'>Adam Gaudette (scratched)</div>
+<div class='absence-item'>Cam Lund (scratched)</div>
+<div class='absence-item'>Igor Chernyshov (upper body)</div>
 </div>
 <div class='stat-games'>Last 10 games</div>
 </div>
@@ -2066,7 +2224,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <img src='https://assets.nhle.com/logos/nhl/svg/VGK_light.svg' alt='Vegas Golden Knights' class='team-logo' />
 <div class='team-name-container'>
 <div class='team-name'>Vegas Golden Knights <span class='team-rank'>(6th)</span></div>
-<button class='daily-lines-btn' disabled title='Lines not available yet'>📋 Daily Lines</button>
+<button class='daily-lines-btn' data-lines-id='lines-2026020550-home' data-team-name='Vegas Golden Knights' data-lines-content='<div class=&#39;lineup-line&#39;>Ivan Barbashev — Jack Eichel — Braeden Bowman</div><div class=&#39;lineup-line&#39;>Trevor Connelly — William Karlsson — Mitch Marner</div><div class=&#39;lineup-line&#39;>Braedan Bowman — Tomas Hertl — Raphael Lavoie</div><div class=&#39;lineup-line&#39;>Jonas Rondbjerg — Nic Dowd — Marc Gatcomb</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line defense-line&#39;>Shea Theodore — Brayden McNabb</div><div class=&#39;lineup-line defense-line&#39;>Parker Wotherspoon — Rasmus Andersson</div><div class=&#39;lineup-line defense-line&#39;>Jeremy Lauzon — Noah Hanifin</div><div class=&#39;lineup-spacer&#39;></div><div class=&#39;lineup-line goalie-line&#39;>Carter Hart</div><div class=&#39;lineup-line goalie-line&#39;>Adin Hill</div>'>📋 Daily Lines</button>
 </div>
 <div class='team-record'>19-8-7 <span class='positive-form'>(6-2-2)</span></div>
 <div class='last-5-games'>Last 5 Games: <span class='last-5-results'><span class='game-result game-result-win'>W</span><span class='game-result game-result-win'>W</span><span class='game-result game-result-win'>W</span><span class='game-result game-result-loss'>L</span><span class='game-result game-result-otl'>OTL</span></span></div>
@@ -2107,10 +2265,30 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class='stat-tile goalie-tile'>
 <div class='stat-label'>Starting Goalie</div>
 <div class='goalie-header'>
-<div class='goalie-name'>TBD</div>
-<div class='goalie-status unconfirmed'>Unconfirmed</div>
+<div class='goalie-name'>Carter Hart</div>
+<div class='goalie-status confirmed'>Confirmed</div>
+</div>
+<div class='goalie-stats-compact'>
+<div class='season-stats'>
+<div class='stat-item'><span class='stat-label'>Record</span><span class='stat-value'>9-6-3</span></div>
+<div class='stat-item'><span class='stat-label'>GAA</span><span class='stat-value'>2.87</span></div>
+<div class='stat-item'><span class='stat-label'>SV%</span><span class='stat-value'>0.883</span></div>
+</div>
+<div class='last5-divider'>Last 5 Starts</div>
+<div class='last5-stats'>
+<div class='stat-compact'>2-2-1</div>
+<div class='stat-compact'>3.00 GAA</div>
+<div class='stat-compact'>0.876 SV%</div>
 </div>
 </div>
+</div>
+</div>
+<div class='absences-section'>
+<div class='absences-title'>⚕️ Out</div>
+<div class='absence-item'>Dylan Coghlan (scratched)</div>
+<div class='absence-item'>Tanner Lazcynski (scratched)</div>
+<div class='absence-item'>Brett Howden (undisclosed)</div>
+<div class='absence-item'>Victor Olofsson (undisclosed)</div>
 </div>
 <div class='stat-games'>Last 10 games</div>
 </div>
@@ -2127,8 +2305,8 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 <div class='odds-card'>
 <div class='odds-label'>Total</div>
-<div class='odds-value'><span>Over 6.5</span><span>1.77</span></div>
-<div class='odds-value'><span>Under 6.5</span><span>2.10</span></div>
+<div class='odds-value'><span>Over 6.5</span><span>1.74</span></div>
+<div class='odds-value'><span>Under 6.5</span><span>2.14</span></div>
 </div>
 <div class='odds-card'>
 <div class='odds-label'>Spread</div>
