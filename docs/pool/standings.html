@@ -1260,6 +1260,30 @@
         .swap-filter-btn.active { background: rgba(251,191,36,0.15); border-color: rgba(251,191,36,0.4); color: var(--gold); }
         .swap-date-chip { display: block; font-size: 0.65rem; color: rgba(255,255,255,0.3); letter-spacing: 0.3px; margin-top: 1px; }
 
+        /* ── TRADE SCORECARD ── */
+        .trade-card {
+          background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 12px; padding: 0.85rem 0.9rem; margin-bottom: 0.75rem;
+        }
+        .trade-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+        .trade-card-date { font-size: 0.68rem; color: rgba(255,255,255,0.35); letter-spacing: 0.5px; }
+        .trade-sides { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 0.5rem; }
+        .trade-side {
+          display: flex; flex-direction: column; gap: 0.3rem; padding: 0.6rem 0.65rem;
+          border-radius: 8px; background: rgba(255,255,255,0.025); border: 1px solid transparent;
+        }
+        .trade-side.winner { background: rgba(34,197,94,0.08); border-color: rgba(34,197,94,0.3); }
+        .trade-side-team { font-family: 'Bebas Neue', cursive; font-size: 0.9rem; letter-spacing: 1px; color: var(--silver); display: flex; align-items: center; gap: 0.3rem; }
+        .trade-side.winner .trade-side-team { color: var(--green); }
+        .trade-side-got { font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+        .trade-player { font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 600; color: white; line-height: 1.15; cursor: pointer; }
+        .trade-player:hover { color: var(--gold); }
+        .trade-side-pts { margin-top: auto; font-family: 'Bebas Neue', cursive; font-size: 1.5rem; line-height: 1; }
+        .trade-side-pts span { font-size: 0.6rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+        .trade-side.winner .trade-side-pts { color: var(--green); }
+        .trade-vs { display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', cursive; font-size: 0.8rem; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
+        .trade-verdict { margin-top: 0.6rem; text-align: center; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; }
+
         /* ── BUMP CHART ── */
         .bump-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); padding: 1rem 0.5rem 0.5rem; }
         .bump-svg { display: block; min-width: 300px; }
@@ -5667,6 +5691,7 @@
         </div>
         <div class="bump-legend">${legend}</div>
         <div style="font-size:0.7rem;color:rgba(255,255,255,0.25);margin-top:0.5rem;letter-spacing:0.5px">${_bumpSpotlight ? 'Tap the highlighted team again to show all' : 'Tap a team to spotlight its line'}</div>
+        ${buildTradeScorecard()}
         ${buildMonthlyPickups()}
         ${buildAllSwaps()}
       `;
@@ -5677,6 +5702,91 @@
       _bumpSpotlight = (_bumpSpotlight === id) ? null : id;
       _historyRenderedHtml = null;
       renderBumpChart(_historyCache, document.getElementById('view-history'));
+    }
+
+    // Pool points a player has scored SINCE a given at-trade snapshot (same math as poolScoreOwned).
+    function poolPtsSinceSnapshot(p, snap) {
+      if (!p) return 0;
+      const pos = normalizePos(p.position);
+      const s = snap || {};
+      if (pos === 'G') {
+        const wins = Math.max(0, (p.wins ?? 0) - (s.wins ?? 0));
+        const so   = Math.max(0, (p.shutouts ?? 0) - (s.shutouts ?? 0));
+        const otl  = Math.max(0, (p.ot_losses ?? 0) - (s.ot_losses ?? 0));
+        const g    = Math.max(0, (p.goals ?? 0) - (s.goals ?? 0));
+        const a    = Math.max(0, (p.assists ?? 0) - (s.assists ?? 0));
+        return wins * _scoring.g_wins + so * _scoring.g_shutouts + otl * _scoring.g_otl + g * _scoring.g_goals + a * _scoring.g_assists;
+      }
+      if (pos === 'D') {
+        const g = Math.max(0, (p.goals ?? 0) - (s.goals ?? 0));
+        const a = Math.max(0, (p.assists ?? 0) - (s.assists ?? 0));
+        return g * _scoring.d_goals + a * _scoring.d_assists;
+      }
+      return Math.max(0, (p.points ?? 0) - (s.points ?? 0)) * _scoring.f_points;
+    }
+
+    function buildTradeScorecard() {
+      const trades = _benchSwaps.filter(s => s.reason === 'trade');
+      if (!trades.length) return '';
+      const sm = slugMap();
+      const teamName = id => teams.find(t => t.id === id)?.name ?? id;
+
+      // One trade per season per team-PAIR: group all swapped players by the unordered pair.
+      // For each side we track the players that side RECEIVED and the pts each has scored since.
+      const pairs = {};
+      trades.forEach(s => {
+        // The other side of this swap row is whichever team's row shares the counterpart player.
+        const other = trades.find(o => o.created_at === s.created_at && o.team_id !== s.team_id
+          && o.player_out_slug === s.player_in_slug);
+        const otherTeam = other ? other.team_id : null;
+        if (!otherTeam) return;
+        const key = [s.team_id, otherTeam].sort().join('|||');
+        if (!pairs[key]) pairs[key] = { teams: {}, lastDate: s.swap_date };
+        if (s.swap_date > pairs[key].lastDate) pairs[key].lastDate = s.swap_date;
+        const side = pairs[key].teams[s.team_id] || (pairs[key].teams[s.team_id] = { id: s.team_id, got: [] });
+        // Player this team received = s.player_in; its at-trade snapshot is on the OTHER row (other.stats_at_swap).
+        const cur = sm[s.player_in_slug];
+        const pts = poolPtsSinceSnapshot(cur, other.stats_at_swap);
+        side.got.push({ slug: s.player_in_slug, name: s.player_in_name, nhlId: cur?.nhl_player_id, pts });
+      });
+
+      const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { month: 'short', day: 'numeric', timeZone: 'America/Toronto' });
+
+      const cards = Object.values(pairs).sort((a, b) => b.lastDate.localeCompare(a.lastDate)).map(pair => {
+        const sides = Object.values(pair.teams);
+        if (sides.length !== 2) return '';
+        sides.forEach(sd => sd.total = sd.got.reduce((n, p) => n + p.pts, 0));
+        const [A, B] = sides;
+        const aWin = A.total > B.total, bWin = B.total > A.total;
+        const sideHtml = (sd, isWin) => `
+          <div class="trade-side${isWin ? ' winner' : ''}">
+            <div class="trade-side-team">${isWin ? '🏆 ' : ''}${teamName(sd.id)}</div>
+            <div class="trade-side-got">Received</div>
+            ${sd.got.map(p => `<div class="trade-player" onclick="showPlayerLinks('${p.nhlId||''}','${p.slug}')">${formatName(p.name)}</div>`).join('')}
+            <div class="trade-side-pts">${sd.total}<span> pts since</span></div>
+          </div>`;
+        const verdict = aWin
+          ? `<span style="color:var(--green)">${teamName(A.id)} winning by ${A.total - B.total}</span>`
+          : bWin
+          ? `<span style="color:var(--green)">${teamName(B.id)} winning by ${B.total - A.total}</span>`
+          : `<span style="color:rgba(255,255,255,0.4)">Dead even</span>`;
+        return `<div class="trade-card">
+          <div class="trade-card-head">
+            <span class="swap-reason trade">🤝 Trade</span>
+            <span class="trade-card-date">as of today · traded ${fmt(pair.lastDate)}</span>
+          </div>
+          <div class="trade-sides">
+            ${sideHtml(A, aWin)}
+            <div class="trade-vs">VS</div>
+            ${sideHtml(B, bWin)}
+          </div>
+          <div class="trade-verdict">${verdict}</div>
+        </div>`;
+      }).join('');
+
+      return `<div class="pool-section-title" style="margin-top:1.5rem">🤝 <span>Trade Scorecard</span></div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.3);margin:-0.4rem 0 0.75rem;letter-spacing:0.3px">Pool points each team's acquired players have scored since the trade.</div>
+        ${cards}`;
     }
 
     function buildMonthlyPickups() {
