@@ -506,7 +506,7 @@ def main():
                 return (g.get("goals") or 0) * 2 + (g.get("assists") or 0)
             return (g.get("points") or 0) or ((g.get("goals") or 0) + (g.get("assists") or 0))
 
-        yday_pts = {}  # nhl_player_id (str) → pool pts
+        yday_pts = {}  # nhl_player_id (str) → pool pts (includes 0 when the player PLAYED but scored none)
         season = "20262027"
         for slug, (pid, pos) in slug_to_id.items():
             try:
@@ -515,17 +515,20 @@ def main():
                 with urllib.request.urlopen(req, timeout=8) as r:
                     data_gl = json.loads(r.read())
                 games = data_gl.get("gameLog") or []
-                pts = sum(score_game_for_pool(g, pos) for g in games
-                          if (g.get("gameDate") or "")[:10] == yesterday_str)
-                if pts > 0:
-                    yday_pts[str(pid)] = pts
+                yday_games = [g for g in games if (g.get("gameDate") or "")[:10] == yesterday_str]
+                if not yday_games:
+                    continue  # did not play → leave absent so the UI can tell the difference
+                pts = sum(score_game_for_pool(g, pos) for g in yday_games)
+                # Record even a 0 so the UI shows "+0" (played, no points) vs "—" (did not play)
+                yday_pts[str(pid)] = pts
             except Exception:
                 pass
 
         os.makedirs(os.path.dirname(YDAY_FILE), exist_ok=True)
         with open(YDAY_FILE, "w") as f:
             json.dump({"date": yesterday_str, "pts": yday_pts}, f)
-        print(f"📊  Yesterday pts: {len(yday_pts)} players scored")
+        scored = sum(1 for v in yday_pts.values() if v > 0)
+        print(f"📊  Yesterday: {len(yday_pts)} players played, {scored} scored")
     except Exception as e:
         print(f"  ⚠️  Yesterday pts fetch failed: {e}")
 
