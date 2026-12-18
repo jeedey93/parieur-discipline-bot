@@ -1452,7 +1452,12 @@
           border: 1px solid rgba(34,197,94,0.3); border-radius: 4px;
           padding: 1px 5px; white-space: nowrap; vertical-align: middle;
         }
-        @media (max-width: 600px) { .lb-name-wrap .live-badge { font-size: 0.9rem; padding: 2px 7px; } }
+        @media (max-width: 600px) {
+          .lb-name-wrap .live-badge { font-size: 0.9rem; padding: 2px 7px; }
+          /* Push the live badge to the right edge of the name cell so badges
+             line up vertically across rows regardless of team-name length. */
+          .lb-name-wrap .live-badge { margin-left: auto; flex-shrink: 0; }
+        }
         .live-badge-dot {
           padding: 0; background: transparent; border: none;
           width: 8px; height: 8px;
