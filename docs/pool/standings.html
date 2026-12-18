@@ -1276,9 +1276,12 @@
         .trade-side-team { font-family: 'Bebas Neue', cursive; font-size: 0.9rem; letter-spacing: 1px; color: var(--silver); display: flex; align-items: center; gap: 0.3rem; }
         .trade-side.winner .trade-side-team { color: var(--green); }
         .trade-side-got { font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.3); }
-        .trade-player { font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 600; color: white; line-height: 1.15; cursor: pointer; }
+        .trade-player { font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 600; color: white; line-height: 1.15; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .trade-player:hover { color: var(--gold); }
-        .trade-side-pts { margin-top: auto; font-family: 'Bebas Neue', cursive; font-size: 1.5rem; line-height: 1; }
+        .trade-player-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; }
+        .trade-player-pts { font-family: 'Bebas Neue', cursive; font-size: 0.95rem; color: rgba(255,255,255,0.5); flex-shrink: 0; }
+        .trade-side.winner .trade-player-pts { color: rgba(34,197,94,0.75); }
+        .trade-side-pts { margin-top: auto; padding-top: 0.4rem; border-top: 1px solid rgba(255,255,255,0.08); font-family: 'Bebas Neue', cursive; font-size: 1.5rem; line-height: 1; }
         .trade-side-pts span { font-size: 0.6rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
         .trade-side.winner .trade-side-pts { color: var(--green); }
         .trade-vs { display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', cursive; font-size: 0.8rem; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
@@ -5762,8 +5765,11 @@
           <div class="trade-side${isWin ? ' winner' : ''}">
             <div class="trade-side-team">${isWin ? '🏆 ' : ''}${teamName(sd.id)}</div>
             <div class="trade-side-got">Received</div>
-            ${sd.got.map(p => `<div class="trade-player" onclick="showPlayerLinks('${p.nhlId||''}','${p.slug}')">${formatName(p.name)}</div>`).join('')}
-            <div class="trade-side-pts">${sd.total}<span> pts since</span></div>
+            ${sd.got.map(p => `<div class="trade-player-row">
+              <span class="trade-player" onclick="showPlayerLinks('${p.nhlId||''}','${p.slug}')">${formatName(p.name)}</span>
+              <span class="trade-player-pts">${p.pts}</span>
+            </div>`).join('')}
+            <div class="trade-side-pts">${sd.total}<span> pts total</span></div>
           </div>`;
         const verdict = aWin
           ? `<span style="color:var(--green)">${teamName(A.id)} winning by ${A.total - B.total}</span>`
