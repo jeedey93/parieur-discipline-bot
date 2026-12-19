@@ -69,8 +69,13 @@ def score_team(roster, player_map):
 
 # ── Weekly snapshot ────────────────────────────────────────────────────────────
 
+def montreal_today() -> date:
+    # The runner clock is UTC; after midnight UTC it is still the previous day in Montreal
+    return datetime.now(tz).date()
+
+
 def last_monday():
-    today = date.today()
+    today = montreal_today()
     return today - timedelta(days=today.weekday())  # Monday = 0
 
 
@@ -308,7 +313,7 @@ def main():
     scored.sort(key=lambda x: -x["total"])
 
     current_ranks = {s["id"]: i + 1 for i, s in enumerate(scored)}
-    today = date.today()
+    today = montreal_today()
     monday = last_monday()
 
     # ── Weekly snapshot ──────────────────────────────────────────────────────
