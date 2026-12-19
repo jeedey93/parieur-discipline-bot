@@ -1,0 +1,19 @@
+As a disciplined NHL betting analyst, I have reviewed the AI's predictions against the actual game results for 2026-12-18.
+
+Here's the breakdown:
+
+1.  **Montréal Canadiens ML vs Buffalo Sabres @ 1.81 - Confidence: Medium, Units: 1u**
+    *   Actual Result: Montréal 3 @ Buffalo 4 (Total goals: 7)
+    *   Outcome: **LOSS** (Montréal lost the game 4-3)
+
+2.  **Carolina Hurricanes ML vs Colorado Avalanche @ 1.83 - Confidence: Medium, Units: 1u**
+    *   Actual Result: Carolina 4 @ Colorado 3 (Total goals: 7)
+    *   Outcome: **WIN** (Carolina won the game 4-3)
+
+---
+
+**Summary of AI Prediction Performance:**
+
+*   **Total Wins: 1**
+*   **Total Losses: 1**
+*   **Total Pushes: 0**
