@@ -1970,8 +1970,8 @@
     function isGameHour() {
       const h = new Date().toLocaleString('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', hour12: false });
       const n = Number(h);
-      // noon–2am Montreal: covers afternoon + evening + late west-coast games
-      return n >= 12 || n < 2;
+      // 9am–2am Montreal: covers early weekend/holiday matinees through late west-coast games.
+      return n >= 9 || n < 2;
     }
 
     function liveTeamPts(team) {
