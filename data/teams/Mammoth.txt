@@ -1,6 +1,6 @@
 ============================================================
 MAMMOTH - LINEUP
-Last Updated: 2026-12-15 06:59 PM ET
+Last Updated: 2026-12-21 03:53 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -12,21 +12,20 @@ Line 4: Kailer Yamamoto — Kevin Stenlund — Yegor Borikov
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Dmitri Simashev — Mackenzie Weegar
-Pair 2: Nate Schmidt — John Marino
-Pair 3: Zac Jones — Andrew Peeke
+Pair 1: Mikhail Sergachev — Andrew Peeke
+Pair 2: Dmitri Simashev — Mackenzie Weegar
+Pair 3: Nate Schmidt — John Marino
 
 GOALIES:
 ----------------------------------------
-  Sebastian Cossa
   Karel Vejmelka
+  Sebastian Cossa
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Nick De Simone (scratched)
-  Liam O'Brien (scratched)
-  Mikhail Sergachev (lower body) (injured)
+  Nick Desimone (scratched)
+  Zac Jones (scratched)
+  Liam O'Brien (scratched)
   Michael Carcone (upper body) (injured)
-  Maveric Lamoureux (shoulder) (injured)
 
 ============================================================
