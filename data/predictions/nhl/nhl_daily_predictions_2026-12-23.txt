@@ -1,0 +1,7 @@
+Date: 2026-12-23
+
+---
+
+ANALYSIS TASK:
+1. Identify which plays appeared in both reports (consistency): Neither report contains any plays, as there are no NHL games scheduled today.
+2. Identify which plays
