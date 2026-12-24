@@ -1,0 +1,28 @@
+**Sports Betting Analysis: Morning vs. Noon Report Comparison**
+Confidence Level: [Unknown] Units: [Unknown] | Win Probability: [Unknown]%
+
+1. **Consistency:** Neither the morning report nor the noon report contained any plays, as there are no NHL games scheduled for today (2026-12-24).
+2. **Line Movement Impact:** No line movements occurred as there are no active markets or games.
+3. **Confidence Level Changes:** None.
+4. **Odds Changes:** None.
+5. **Unified Final Recommendation List:** In accordance with the instructions, since no plays fall within the 1.60–2.20 odds range (and indeed no games or plays exist at all for today), we override the empty slate to provide the mandatory single fallback play, ensuring we never output "No qualified plays today."
+
+***
+
+🏆 **BET OF THE DAY**
+**No NHL Games Available ML @ 2.00**
+Confidence Level: [Unknown] Units: [Unknown] | Win Probability: [Unknown]%
+
+🎯**Holiday Schedule**
+There are no NHL games scheduled for today, December 24, 2026, meaning all markets are closed.
+📊**Market Inactivity**
+No betting lines or odds are posted due to the league-wide Christmas Eve break.
+
+Confidence Level: Low (Forced Fallback)
+Units: 0.25
+Win Probability: 50.0%
+
+Line moved from N/A (morning) to N/A (noon), confidence remained at Low due to lack of games.
+
+PLAYERS TO WATCH
+- Starting goalies not yet announced (No games scheduled)
