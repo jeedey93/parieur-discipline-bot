@@ -1,0 +1,19 @@
+As a disciplined NHL betting analyst, I have reviewed the AI's predictions against the actual game results for 2026-12-26.
+
+Here's the breakdown:
+
+1.  **Montréal Canadiens ML vs Toronto Maple Leafs @ 1.63 - Confidence: High, Units: 1.5u**
+    *   Actual Result: Toronto 2 @ Montréal 3 (Total goals: 5)
+    *   Outcome: **WIN** (Montréal won the game 3-2)
+
+2.  **New Jersey Devils ML vs Buffalo Sabres @ 1.69 - Confidence: Medium, Units: 1.0u**
+    *   Actual Result: New Jersey 1 @ Buffalo 5 (Total goals: 6)
+    *   Outcome: **LOSS** (Buffalo won the game 5-1, defeating the New Jersey moneyline)
+
+---
+
+**Summary of AI Prediction Performance:**
+
+*   **Total Wins: 1**
+*   **Total Losses: 1**
+*   **Total Pushes: 0**

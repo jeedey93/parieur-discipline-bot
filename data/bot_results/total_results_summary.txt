@@ -1,7 +1,7 @@
-Total Results Summary (2026-12-26)
+Total Results Summary (2026-12-27)
 
 NBA:
-TOTAL: 60 wins, 72 losses
+TOTAL: 64 wins, 72 losses
 Game Date (results for games played on this date):
 2026-09-29: 0 wins, 0 losses
 2026-09-30: 0 wins, 0 losses
@@ -79,9 +79,10 @@ Game Date (results for games played on this date):
 2026-12-23: 1 win, 0 losses
 2026-12-24: 0 wins, 0 losses
 2026-12-25: 1 win, 1 loss
+2026-12-26: 4 wins, 0 losses
 
 NHL:
-TOTAL: 79 wins, 78 losses
+TOTAL: 80 wins, 79 losses
 Game Date (results for games played on this date):
 2026-09-30: 0 wins, 3 losses
 2026-10-01: 0 wins, 1 loss
@@ -157,6 +158,7 @@ Game Date (results for games played on this date):
 2026-12-23: 0 wins, 0 losses
 2026-12-24: 0 wins, 0 losses
 2026-12-25: 0 wins, 0 losses
+2026-12-26: 1 win, 1 loss
 
 NFL:
 TOTAL: 0 wins, 0 losses
