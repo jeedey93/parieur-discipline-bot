@@ -1,14 +1,14 @@
 ============================================================
 CANUCKS - LINEUP
-Last Updated: 2026-12-21 03:53 PM ET
+Last Updated: 2026-12-28 05:04 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Liam Ohgren — Marco Rossi — Brock Boeser
-Line 2: Drew OConnor — Ty Mueller — Jonathan Lekkerimaki
-Line 3: Linus Karlsson — Jacob Quillan — Brendan Gallagher
-Line 4: Paul Cotter — Chase Wouters — Cole Reinhardt
+Line 2: Drew OConnor — Ty Mueller — Linus Karlsson
+Line 3: Trey Fix-Wolansky — Jacob Quillan — Jonathan Lekkerimaki
+Line 4: Paul Cotter — Chase Wouters — Brendan Gallagher
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,13 +18,15 @@ Pair 3: Kirill Kudryatsev — Luke Schenn
 
 GOALIES:
 ----------------------------------------
-  Leevi Merilainen
   Kevin Lankinen
+  Leevi Merilainen
 
 SCRATCHED / INJURED:
 ----------------------------------------
   Cameron Crotty (scratched)
-  Arshdeep Bains (scratched)
+  Akil Thomas (scratched)
+  Cole Reinhardt (appendectomy) (injured)
+  Arshdeep Bains (upper body) (injured)
   Jake De Brusk (upper body) (injured)
   Zeev Buium (lower body) (injured)
   Filip Chytil (upper body) (injured)

@@ -1,20 +1,20 @@
 ============================================================
 GOLDEN KNIGHTS - LINEUP
-Last Updated: 2026-12-21 03:53 PM ET
+Last Updated: 2026-12-28 05:04 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Ivan Barbashev — Jack Eichel — Braeden Bowman
+Line 1: Ivan Barbashev — Jack Eichel — Mark Stone
 Line 2: Trevor Connelly — William Karlsson — Mitch Marner
-Line 3: Raphael Lavoie — Tomas Hertl — Braedan Bowman
+Line 3: Braeden Bowman — Tomas Hertl — Raphael Lavoie
 Line 4: Jonas Rondbjerg — Nic Dowd — Marc Gatcomb
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Shea Theodore — Brayden McNabb
-Pair 2: Parker Wotherspoon — Rasmus Andersson
-Pair 3: Jeremy Lauzon — Noah Hanifin
+Pair 1: Brayden McNabb — Shea Theodore
+Pair 2: Jeremy Lauzon — Noah Hanifin
+Pair 3: Parker Wotherspoon — Dylan Coghlan
 
 GOALIES:
 ----------------------------------------
@@ -23,9 +23,9 @@ GOALIES:
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Dylan Coghlan (scratched)
-  Kai Uchacz (scratched)
-  Brett Howden (undisclosed) (injured)
+  Viliam Kmec (scratched)
+  Brett Howden (upper body) (injured)
   Victor Olofsson (undisclosed) (injured)
+  Rasmus Andersson (lower body) (injured)
 
 ============================================================

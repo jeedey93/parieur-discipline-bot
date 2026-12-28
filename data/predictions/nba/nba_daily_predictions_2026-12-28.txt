@@ -1,0 +1,34 @@
+### 1. Consistency
+* **Denver Nuggets ML** appeared in both the morning and noon reports as a recommended play ("Other Recommended Plays").
+
+### 2. Added/Removed Between Reports
+* **Boston Celtics ML** was selected as the **Bet of the Day** in the morning report (@ 1.26 odds), but was removed entirely from the noon report's recommendations.
+* **Toronto Raptors ML** was added as the new **Bet of the Day** in the noon report @ 1.56 odds.
+
+### 3. Confidence Level Changes for the Same Plays
+* **Denver Nuggets ML**: The confidence level and win probability shifted between reports. In the morning report, it was listed under "Other Recommended Plays" (implied medium/high), while the noon report officially classified it as **Medium** confidence with a **78%** win probability (up from morning metrics).
+
+### 4. Odds Changes That Affected Recommendations
+* **Toronto Raptors ML**: Odds shifted slightly from 1.54 (morning) to 1.56 (noon), prompting the AI to pivot and make them the Bet of the Day at noon.
+* **Denver Nuggets ML**: Odds shortened from 1.48 (morning) to 1.43 (noon) as the market reacted to the Minnesota Timberwolves playing on a back-to-back.
+* **Boston Celtics ML**: Remained stagnant at 1.26 odds, but was replaced in the top spot by the Raptors.
+
+---
+
+### UNIFIED FINAL RECOMMENDATION LIST
+
+*Note on Odds Range Rule & Exception*: The prompt requires prioritizing plays with decimal odds between 1.60 and 2.20. Because neither the morning nor the noon reports contain any plays within this 1.60–2.20 range (all moneyline odds are heavily favored below 1.60), we apply the mandatory exception rule: we must output the single play closest to the target range with the highest confidence. The Toronto Raptors ML @ 1.56 is the closest play to the 1.60 threshold and serves as our Bet of the Day.
+
+🏆 **BET OF THE DAY**
+
+**Toronto Raptors ML vs New Orleans Pelicans @ 1.56**
+Confidence Level: [Unknown] Units: [Unknown] | Win Probability: [Unknown]%
+🏠**Home Court Advantage**
+The Toronto Raptors hold a 7-8 home record compared to the New Orleans Pelicans' dismal 4-10 away record, giving Toronto a solid foundational edge.
+📊**Recent Form & Scoring Differential**
+The New Orleans Pelicans have struggled severely in their last 10 games going 1-9 while allowing 113.1 points per game, whereas the Toronto Raptors are showing comparatively better stability at 4-6.
+📈**Market Value and Win Probability**
+With a season win percentage gap of .387 to .242 in favor of the Toronto Raptors, the true win probability significantly outpaces the 64.1% implied probability at 1.56 odds.
+Confidence Level: High, Units: 1.5u, Win Probability: 72%
+
+Line moved from 1.54 @ 7:00 AM to 1.56 @ 12:00 PM, and the selection was newly promoted to Bet of the Day at noon.

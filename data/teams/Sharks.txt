@@ -1,14 +1,14 @@
 ============================================================
 SHARKS - LINEUP
-Last Updated: 2026-12-16 03:51 PM ET
+Last Updated: 2026-12-28 05:04 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Ivar Stenberg — Macklin Celebrini — Will Smith
-Line 2: Tyler Toffoli — Alexander Wennberg — Collin Graf
-Line 3: Mason Marchment — Michael Misa — Kiefer Sherwood
-Line 4: Barclay Goodrow — Zack Ostapchuk — Ty Dellandrea
+Line 2: Tyler Toffoli — Alexander Wennberg — Kiefer Sherwood
+Line 3: Mason Marchment — Adam Gaudette — Collin Graf
+Line 4: Barclay Goodrow — Ty Dellandrea — Cam Lund
 
 DEFENSE PAIRS:
 ----------------------------------------
@@ -18,14 +18,14 @@ Pair 3: Dmitry Orlov — Luca Cagnoni
 
 GOALIES:
 ----------------------------------------
-  Yaroslav Askarov
   Alex Nedeljkovic
+  Eric Comrie
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Nolan Allan (scratched)
-  Adam Gaudette (scratched)
-  Cam Lund (scratched)
   Igor Chernyshov (upper body) (injured)
+  Yaroslav Askarov (left hand) (injured)
+  Michael Misa (upper body) (injured)
+  Zack Ostapchuk (lower body) (injured)
 
 ============================================================
