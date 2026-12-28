@@ -1,0 +1,23 @@
+As a disciplined NHL betting analyst, I have reviewed the AI's predictions against the actual game results for 2026-12-27.
+
+Here's the breakdown:
+
+1.  **Edmonton Oilers ML vs Columbus Blue Jackets @ 1.56 - Confidence: High, Units: 1.5u**
+    *   Actual Result: Edmonton 4 @ Columbus 3 (Total goals: 7)
+    *   Outcome: **WIN** (Edmonton won the game 4-3)
+
+2.  **Philadelphia Flyers ML vs Chicago Blackhawks @ 1.68 - Confidence: Medium, Units: 1.0u**
+    *   Actual Result: Philadelphia 1 @ Chicago 3 (Total goals: 4)
+    *   Outcome: **LOSS** (Philadelphia lost the game 1-3)
+
+3.  **Colorado Avalanche ML vs Anaheim Ducks @ 1.57 - Confidence: Medium, Units: 1.0u**
+    *   Actual Result: Colorado 3 @ Anaheim 4 (Total goals: 7)
+    *   Outcome: **LOSS** (Colorado lost the game 3-4)
+
+---
+
+**Summary of AI Prediction Performance:**
+
+*   **Total Wins: 1**
+*   **Total Losses: 2**
+*   **Total Pushes: 0**
