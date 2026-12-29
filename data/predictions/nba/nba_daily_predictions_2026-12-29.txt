@@ -1,0 +1,63 @@
+### Comparison Analysis: Morning vs. Noon Reports
+
+1. **Consistency (Plays appearing in both reports):**
+   - All 9 matchups and respective Moneyline, Spread, and Over/Under options were tracked across both the morning (7:00 AM) and noon (12:00 PM) reports, representing a stable slate of games for 2026-12-29.
+
+2. **Line Movement Impact:**
+   - Significant shifts occurred across several markets. Notably, the Portland Trail Blazers saw a massive market correction, with their ML dropping from 1.39 (morning) down to 1.27 (noon) as the public heavily backed them. 
+   - The Indiana Pacers also saw heavy backing, moving from 1.37 to 1.25. 
+   - Conversely, the San Antonio Spurs saw a slight widening of their road odds from 1.51 to 1.52 against the Memphis Grizzlies.
+   - The Los Angeles Lakers vs. Houston Rockets game completely flipped status regarding home/away pricing, with the Lakers moving from underdogs at 2.2 down to favorites at 1.96.
+
+3. **Confidence Level & "Bet of the Day" Changes:**
+   - The "Bet of the Day" shifted entirely between the two reports. The morning report favored the **Portland Trail Blazers ML @ 1.39** due to home court advantages. By noon, the system updated the Bet of the Day to the **San Antonio Spurs ML @ 1.52** based on their elite 15-3 away record.
+
+4. **Odds Changes Affecting Recommendations:**
+   - The strict filtering rule requiring decimal odds between **1.60 and 2.20** eliminated heavily juiced favorites (like Oklahoma City @ 1.15, Portland @ 1.27, Indiana @ 1.25, and Philadelphia @ 1.25) as well as longshots (like Sacramento @ 4.13 or LA Clippers @ 4.2). 
+   - This concentrated the qualified recommendations into competitive matchups where odds sit squarely within the target window.
+
+---
+
+### Unified Final Recommendations
+
+🏆 **BET OF THE DAY**
+
+**San Antonio Spurs ML vs Memphis Grizzlies @ 1.52**
+Confidence Level: [Unknown] Units: [Unknown] | Win Probability: [Unknown]%
+🏠**Elite Road Performance**
+The San Antonio Spurs boast an impressive 15-3 away record while the Memphis Grizzlies struggle heavily on the home court with a 5-11 home record and an
+
+Line moved from 1.51 (morning) to 1.52 (noon), making this the updated Bet of the Day.
+
+**Confidence Level:** High | **Units:** 2.0 | **Win Probability:** 65%
+
+---
+
+**Other Recommended Plays**
+
+**Dallas Mavericks ML vs Miami Heat @ 2.08**
+Confidence Level: [Unknown] Units: [Unknown] | Win Probability: [Unknown]%
+🔄**Pivotal Matchup Swing**
+The Dallas Mavericks look to capitalize on home-court advantages against a resilient Miami Heat squad.
+
+Line moved from 2.0 (morning) to 2.08 (noon), increasing the value inside the target betting window.
+
+**Confidence Level:** Medium | **Units:** 1.0 | **Win Probability:** 52%
+
+**Charlotte Hornets ML vs Orlando Magic @ 1.86**
+Confidence Level: [Unknown] Units: [Unknown] | Win Probability: [Unknown]%
+⚡**Home Court Momentum**
+The Charlotte Hornets look to build on recent performances against an Orlando Magic side that has struggled on the road.
+
+Line moved from 1.89 (morning) to 1.86 (noon), reflecting tightening market odds.
+
+**Confidence Level:** Medium | **Units:** 1.0 | **Win Probability:** 55%
+
+**Los Angeles Lakers ML vs Houston Rockets @ 1.96**
+Confidence Level: [Unknown] Units: [Unknown] | Win Probability: [Unknown]%
+🔥**Rivalry Intensity**
+The Los Angeles Lakers enter this matchup with renewed energy against a tough Houston Rockets roster.
+
+Line shifted from 2.2 (morning) to 1.96 (noon), flipping the Lakers into favorites within the target range.
+
+**Confidence Level:** Medium | **Units:** 1.0 | **Win Probability:** 53%

@@ -1,6 +1,6 @@
 ============================================================
 HURRICANES - LINEUP
-Last Updated: 2026-12-28 05:04 PM ET
+Last Updated: 2026-12-29 02:43 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -18,7 +18,13 @@ Pair 3: Shayne Gostisbehere — Alexander Nikishin
 
 GOALIES:
 ----------------------------------------
-  Pyotr Kochetkov
   Brandon Bussi
+  Pyotr Kochetkov
+
+SCRATCHED / INJURED:
+----------------------------------------
+  Juuso Valimaki (scratched)
+  Jesperi Kotkaniemi (scratched)
+  Nicolas Deslauriers (scratched)
 
 ============================================================

@@ -1,20 +1,21 @@
 ============================================================
 KRAKEN - LINEUP
-Last Updated: 2026-12-15 06:59 PM ET
+Last Updated: 2026-12-29 02:43 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Kaapo Kakko — Matty Beniers — Jordan Eberle
-Line 2: Bobby McMann — Chandler Stephenson — Frederick Gaudreau
-Line 3: Jagger Firkus — Matthew Wood — Ryan Winterton
-Line 4: Ben Meyers — Oscar Fisker Molgaard — Jacob Melanson
+Line 2: Jared McCann — Chandler Stephenson — Mackie Samoskevich
+Line 3: Bobby McMann — Matthew Wood — Jagger Firkus
+Line 4: Jacob Melanson — Frederick Gaudreau — Ryan Winterton
+Line 5: (function() { var container = document.query Selector([data-ad-story-part][data-ad-position="20"]); if (!container) return; var is App Context = container.get Attribute(data-app-context) === true; var is Mobile = window.match Media((max-width: 768px)).matches; if (!is Mobile && !is App Context) { var grid Outer = container.closest(.d3-l-grid — outer); if (grid Outer) { grid Outer.style.display = none; grid Outer.style.margin = 0; grid Outer.style.padding = 0; grid Outer.style.gap = 0; var next Sibling = grid Outer.next Element Sibling; if (next Sibling) { var body = next Sibling.query Selector(.nhl-c-article__body); if (body) { body.style.margin Top = var( — nhl-markdown-content-vertical-spacing, 1rem); } } } return; } container.style.display = ; })();
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Vince Dunn — Ryker Evans
-Pair 2: Josh Mahura — Brandon Montour
-Pair 3: Ryan Lindgren — Adam Larsson
+Pair 1: Vince Dunn — Brandon Montour
+Pair 2: Josh Mahura — Adam Larsson
+Pair 3: Ryan Lindgren — Cale Fleury
 
 GOALIES:
 ----------------------------------------
@@ -23,10 +24,9 @@ GOALIES:
 
 SCRATCHED / INJURED:
 ----------------------------------------
+  Ben Meyers (scratched)
+  Ville Ottavainen (scratched)
   Curtis Douglas (scratched)
-  Cale Fleury (scratched)
   Berkly Catton (lower body) (injured)
-  Jared McCann (lower body) (injured)
-  Mackie Samoskevich (upper body) (injured)
 
 ============================================================

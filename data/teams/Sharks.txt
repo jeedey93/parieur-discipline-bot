@@ -1,6 +1,6 @@
 ============================================================
 SHARKS - LINEUP
-Last Updated: 2026-12-28 05:04 PM ET
+Last Updated: 2026-12-29 02:43 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -18,11 +18,12 @@ Pair 3: Dmitry Orlov — Luca Cagnoni
 
 GOALIES:
 ----------------------------------------
-  Alex Nedeljkovic
   Eric Comrie
+  Alex Nedeljkovic
 
 SCRATCHED / INJURED:
 ----------------------------------------
+  Nolan Allan (scratched)
   Igor Chernyshov (upper body) (injured)
   Yaroslav Askarov (left hand) (injured)
   Michael Misa (upper body) (injured)
