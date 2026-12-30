@@ -1,12 +1,12 @@
 ============================================================
 LIGHTNING - LINEUP
-Last Updated: 2026-12-29 02:43 PM ET
+Last Updated: 2026-12-30 06:38 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Gage Goncalves — Brayden Point — Nikita Kucherov
-Line 2: Dominic James — Anthony Cirelli — Jakob Pelletier
+Line 1: Gage Goncalves — Brayden Point — Dominic James
+Line 2: Brandon Hagel — Anthony Cirelli — Jakob Pelletier
 Line 3: Jeffrey Viel — Zemgus Girgensons — Ilya Mikheyev
 Line 4: Nick Abruzzese — Lucas Mercuri — Scott Sabourin
 
@@ -18,19 +18,17 @@ Pair 3: Victor Hedman — Max Crozier
 
 GOALIES:
 ----------------------------------------
-  Dennis Hildeby
   Andrei Vasilevskiy
+  Dennis Hildeby
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  *None (scratched)
-  Brandon Hagel (lower body) (injured)
   Sam O'Reilly (upper body) (injured)
   Conor Geekie (shoulder surgery) (injured)
   Jake Guentzel (undisclosed) (injured)
-  Charle-Edouard D'Astous (undisclosed) (injured)
+  Charle-Edouarrd D'Astous (undisclosed) (injured)
   Pontus Holmberg (undisclosed) (injured)
   Emil Lilleberg (lower body) (injured)
-  Yanni Gourde (lower body)* (injured)
+  Yanni Gourde (lower body) (injured)
 
 ============================================================

@@ -1,6 +1,6 @@
 ============================================================
 KINGS - LINEUP
-Last Updated: 2026-12-28 05:04 PM ET
+Last Updated: 2026-12-30 06:38 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -13,8 +13,8 @@ Line 4: Andre Lee — Scott Laughton — Alex Turcotte
 DEFENSE PAIRS:
 ----------------------------------------
 Pair 1: Erik Gustafsson — Brandt Clarke
-Pair 2: Brian Dumoulin — Drew Doughty
-Pair 3: Joel Edmundson — Cody Ceci
+Pair 2: Joel Edmundson — Drew Doughty
+Pair 3: Brian Dumoulin — Cody Ceci
 
 GOALIES:
 ----------------------------------------
@@ -23,9 +23,9 @@ GOALIES:
 
 SCRATCHED / INJURED:
 ----------------------------------------
+  Kirill Kirsanov (scratched)
   Samuel Helenius (scratched)
   Corey Perry (scratched)
-  Kirill Kirsanov (scratched)
   Mikey Anderson (lower body) (injured)
   Darcy Kuemper (lower body) (injured)
 

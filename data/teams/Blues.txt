@@ -1,6 +1,6 @@
 ============================================================
 BLUES - LINEUP
-Last Updated: 2026-12-29 02:43 PM ET
+Last Updated: 2026-12-30 06:38 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -20,5 +20,11 @@ GOALIES:
 ----------------------------------------
   Joel Hofer
   Jordan Binnington
+
+SCRATCHED / INJURED:
+----------------------------------------
+  Otto Stenberg (scratched)
+  Tyler Tucker (scratched)
+  Dillon Dube (neck) (injured)
 
 ============================================================

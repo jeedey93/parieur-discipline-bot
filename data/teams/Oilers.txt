@@ -1,6 +1,6 @@
 ============================================================
 OILERS - LINEUP
-Last Updated: 2026-12-28 05:04 PM ET
+Last Updated: 2026-12-30 06:38 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -14,17 +14,17 @@ DEFENSE PAIRS:
 ----------------------------------------
 Pair 1: Mattias Ekholm — Evan Bouchard
 Pair 2: Ryan Shea — Connor Murphy
-Pair 3: Jake Walman — Ty Emberson
+Pair 3: Jake Walman — Josh Brown
 
 GOALIES:
 ----------------------------------------
-  Tristan Jarry
   Devon Levi
+  Tristan Jarry
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Max Jones (scratched)
   Mattias Janmark (scratched)
+  Ty Emberson (scratched)
   Frederik Andersen (knee) (injured)
   Trent Frederic (upper body) (injured)
   Zach Hyman (migraine) (injured)

@@ -1,6 +1,6 @@
 ============================================================
 PANTHERS - LINEUP
-Last Updated: 2026-12-28 05:04 PM ET
+Last Updated: 2026-12-30 06:38 PM ET
 ============================================================
 
 FORWARD LINES:
@@ -18,7 +18,13 @@ Pair 3: Uvis Balinskis — Dmitry Kulikov
 
 GOALIES:
 ----------------------------------------
-  Akira Schmid
   Jacob Markstrom
+  Akira Schmid
+
+SCRATCHED / INJURED:
+----------------------------------------
+  Radko Gudas (scratched)
+  Bokondji Imama (scratched)
+  Jonah Gadjovich (neck) (injured)
 
 ============================================================

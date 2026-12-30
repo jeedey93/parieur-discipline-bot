@@ -1,0 +1,60 @@
+### 1. Consistency
+- **Edmonton Oilers ML vs Boston Bruins** appeared in both the morning and noon reports as a recommended play.
+
+### 2. Line Movement Impact
+- **Washington Capitals ML vs New York Islanders**: Shifted drastically from 1.70 (morning) to an unplayable 1.06 at noon. Dropped from Bet of the Day to completely removed.
+- **Florida Panthers ML vs Buffalo Sabres**: Shifted from 1.58 (morning) to 1.52 at noon. Promoted to Bet of the Day at noon.
+- **Edmonton Oilers ML vs Boston Bruins**: Remained stable, moving slightly from 1.76 to 1.74.
+- **Los Angeles Kings ML vs Toronto Maple Leafs**: Added at noon at odds of 1.64.
+
+### 3. Confidence Level Changes
+- **Edmonton Oilers ML vs Boston Bruins**: Increased from Medium (morning) to High (noon).
+- **Florida Panthers ML vs Buffalo Sabres**: Increased from Medium (morning) to High (noon).
+
+### 4. Odds Changes That Affected Recommendations
+- Washington's odds plummeted to 1.06, removing it from the viable betting window (1.60–2.20). 
+- Florida's odds dropped to 1.52, falling just below the strict 1.60 minimum threshold, making Edmonton the top choice that fully satisfies the criteria.
+
+---
+
+🏆 **BET OF THE DAY**
+
+**Edmonton Oilers ML vs Boston Bruins @ 1.74**
+Confidence Level: [Unknown] Units: [Unknown] | Win Probability: [Unknown]%
+📊**Scorching Form**
+Edmonton enters this matchup with an 8-2-0 record in their last 10 games, drastically outperforming Boston's 4-6-0 slide.
+📈**Offensive Firepower**
+The Oilers feature a stellar +1.1 goal differential per game over their last 10, dwarfing the Bruins' defensive lapses.
+⚔️**Standings Supremacy**
+Edmonton holds a commanding 0.732 points percentage compared to Boston's mediocre 0.551 mark.
+Confidence Level: High, Units: 1.5u, Win Probability: 66%
+
+Line moved slightly from 1.76 (morning) to 1.74 (noon), confidence increased from Medium to High, and goalie data for Devon Levi vs Michael DiPietro was integrated at noon.
+
+Players to Watch:
+- Leon Draisaitl (EDM): 13 pts in last 5 games 🔥HOT. Operating at an elite level to lead the Oilers' unstoppable offensive surge.
+- Connor McDavid (EDM): 12 pts in last 5 games 🔥HOT. Orchestrating every facet of Edmonton's lethal transition and power play.
+- David Pastrnak (BOS): 5 pts in last 5 games 🔥HOT. Remains the premier offensive threat keeping the Bruins competitive.
+- Evan Bouchard (EDM): 9 pts in last 5 games 🔥HOT. Dictates play smoothly from the defensive point.
+
+***
+
+**Other Recommended Plays**
+
+**Los Angeles Kings ML vs Toronto Maple Leafs @ 1.64**
+Confidence Level: [Unknown] Units: [Unknown] | Win Probability: [Unknown]%
+📊**Recent Form**
+The Los Angeles Kings turn to Anton Forsberg to face Toronto Maple Leafs starting goalie Sergei Bobrovsky while riding a 3-game win streak.
+📈**Offensive Firepower**
+Los Angeles features red-hot scoring depth led by Artemi Panarin and Adrian Kempe, who are both producing at an elite level.
+⚔️**Standings Advantage**
+The goaltending discrepancy here is glaring, as Forsberg provides steady above-average netminding while Bobrovsky leaks high-danger chances.
+Confidence Level: High, Units: 1.5u, Win Probability: 68%
+
+New play added at noon based on updated odds and goaltending matchups, falling squarely into the 1.60-2.20 range.
+
+Players to Watch:
+- Artemi Panarin (LAK): 11 pts in last 5 games 🔥HOT. Dictates the pace of the Kings' offense with elite vision and playmaking.
+- Adrian Kempe (LAK): 11 pts in last 5 games 🔥HOT. Provides relentless scoring pressure and high-intensity two-way play.
+- William Nylander (TOR): 5 pts in last 5 games 🔥HOT. Carrying the bulk of the Maple Leafs' offensive load during their slump.
+- Jack Roslovic (TOR): 1 pt in last 5 games 🧊COLD. Struggling to find his offensive rhythm for the visitors.
