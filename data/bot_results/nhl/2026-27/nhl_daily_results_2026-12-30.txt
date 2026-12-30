@@ -1,0 +1,23 @@
+As a disciplined NHL betting analyst, I have reviewed the AI's predictions against the actual game results for 2026-12-29.
+
+Here's the breakdown:
+
+1.  **Montréal Canadiens ML vs Columbus Blue Jackets @ 1.74 - Confidence: High, Units: 1.5u**
+    *   Actual Result: Columbus 4 @ Montréal 3 (Total goals: 7)
+    *   Outcome: **LOSS** (Montréal lost the game 4-3)
+
+2.  **Ottawa Senators ML vs Dallas Stars @ 1.65 - Confidence: High, Units: 1.5u**
+    *   Actual Result: Dallas 2 @ Ottawa 5 (Total goals: 7)
+    *   Outcome: **WIN** (Ottawa won the game 5-2)
+
+3.  **New York Rangers ML vs Detroit Red Wings @ 1.65 - Confidence: Medium, Units: 1.0u**
+    *   Actual Result: Detroit 4 @ New York 5 (Total goals: 9)
+    *   Outcome: **WIN** (New York won the game 5-4)
+
+---
+
+**Summary of AI Prediction Performance:**
+
+*   **Total Wins: 2**
+*   **Total Losses: 1**
+*   **Total Pushes: 0**
