@@ -1,17 +1,17 @@
 ============================================================
 STARS - LINEUP
-Last Updated: 2026-12-29 02:43 PM ET
+Last Updated: 2026-12-31 02:36 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Joel Kiviranta — Roope Hintz — Arttu Hyry
+Line 1: Tyler Seguin — Roope Hintz — Arttu Hyry
 Line 2: Justin Hryckowian — Wyatt Johnston — Jamie Benn
-Line 3: Oskar Back — Sam Steel — David Perron
+Line 3: Joel Kiviranta — Sam Steel — Colin Blackwell
 
 DEFENSE PAIRS:
 ----------------------------------------
-Pair 1: Colin Blackwell — Matthew Seminoff
+Pair 1: Oskar Back — David Perron
 Pair 2: Esa Lindell — Miro Heiskanen
 Pair 3: Thomas Harley — Nils Lundkvist
 Pair 4: Lian Bichsel — Tyler Myers
@@ -19,16 +19,15 @@ Pair 4: Lian Bichsel — Tyler Myers
 GOALIES:
 ----------------------------------------
   Kyle Capobianco
-  Jake Oettinger
+  Casey De Smith
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Casey De Smith (scratched)
   Dylan Hryckowian (scratched)
-  Jason Robertson (lower body) (injured)
+  Matthew Seminoff (scratched)
   Radek Faksa (lower body) (injured)
   Matt Duchene (lower body) (injured)
-  Tyler Seguin (lower body) (injured)
   Mikko Rantanen (hand) (injured)
+  Jason Robertson (lower body) (injured)
 
 ============================================================
