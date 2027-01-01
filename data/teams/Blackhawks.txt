@@ -1,13 +1,13 @@
 ============================================================
 BLACKHAWKS - LINEUP
-Last Updated: 2026-12-29 02:43 PM ET
+Last Updated: 2027-01-01 02:31 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
 Line 1: Anton Frondell — Roman Kantserov — Tyler Bertuzzi
 Line 2: Oliver Moore — Frank Nazar — Ryan Donato
-Line 3: Jordan Greenway — Ryan Greene — Teuvo Teravainen
+Line 3: Patrick Kane — Ryan Greene — Teuvo Teravainen
 Line 4: Cole Smith — Luke Glendening — Andrew Mangiapane
 
 DEFENSE PAIRS:
@@ -18,14 +18,14 @@ Pair 3: Ethan Del Mastro — Artyom Levshunov
 
 GOALIES:
 ----------------------------------------
-  Spencer Knight
   Drew Commesso
+  Spencer Knight
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  Patrick Kane (scratched)
   Dillon Boucher (scratched)
   Kevin Korchinski (scratched)
+  Jordan Greenway (scratched)
   Connor Bedard (shoulder) (injured)
   Bowen Byram (upper body) (injured)
 

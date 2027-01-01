@@ -1,0 +1,39 @@
+As a sports betting analyst, here is the comparative breakdown of the morning and noon reports, followed by the unified final recommendation list.
+
+### Comparative Analysis: Morning vs. Noon Reports
+
+1. **Consistent Plays:** 
+   - *Minnesota Wild ML vs Pittsburgh Penguins* appeared in both reports as the Bet of the Day.
+   - *Boston Bruins ML vs Chicago Blackhawks* appeared in both reports as a recommended play.
+
+2. **Added/Removed Plays:** 
+   - No new plays were added or removed between the morning and noon reports; the same two matchups were featured in both.
+
+3. **Confidence Level Changes:** 
+   - *Minnesota Wild ML*: Confidence increased from Medium to High, and units increased from 1.0u to 1.5u.
+   - *Boston Bruins ML*: Confidence remained at Medium, but units stayed at 1.0u.
+
+4. **Odds Changes:** 
+   - *Minnesota Wild ML*: Odds shortened slightly from 1.45 (morning) to 1.43 (noon). *(Note: Because 1.43 falls below the 1.60 threshold, this play is excluded per the strict odds filtering rule, despite being the Bet of the Day).*
+   - *Boston Bruins ML*: Odds lengthened from 1.68 (morning) to 1.78 (noon).
+   - *Pittsburgh Penguins ML*: Odds lengthened from 2.80 to 2.95.
+   - *Chicago Blackhawks ML*: Odds shortened from 2.27 to 2.07.
+
+---
+
+### Unified Final Recommendation List
+
+🏆 **BET OF THE DAY**
+
+**Boston Bruins ML vs Chicago Blackhawks @ 1.78**
+
+The Boston Bruins hit the road to take on the Chicago Blackhawks in a matchup where recent form and goaltending disparity heavily favor the visitors. Boston will look to bounce back behind Jeremy Swayman, whose overall season metrics outweigh a tough stretch, while Chicago counters with Drew Commesso, who has put up a 2.75 GAA in his last 5 starts. Despite key injuries on both sides, the Bruins maintain greater structural stability and overall depth against a Blackhawks team mired in a brutal 2-8-10-game stretch. Frank Nazar is 🔥HOT for Chicago with 6 points in his last 5 games, but the overall lack of defensive support for the Blackhawks gives Boston a clear edge to secure the road win.
+
+Confidence Level: Medium, Units: 1.0u, Win Probability: 64%
+
+Line moved from 1.68 (morning) to 1.78 (noon), while confidence remained at Medium.
+
+Players to Watch:
+- Frank Nazar (CHI): 6 pts in last 5 games 🔥HOT. He continues to generate offense consistently despite his team's overall struggles.
+- David Pastrnak (BOS): 4 pts in last 5 games. He remains Boston's most dangerous scoring threat in all situations.
+- Patrick Kane (CHI): 7 pts in last 5 games 🔥HOT. The veteran forward is playing at a high level and provides vital leadership on home ice.

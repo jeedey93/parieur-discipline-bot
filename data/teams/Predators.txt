@@ -1,19 +1,19 @@
 ============================================================
 PREDATORS - LINEUP
-Last Updated: 2026-12-29 02:43 PM ET
+Last Updated: 2027-01-01 02:31 PM ET
 ============================================================
 
 FORWARD LINES:
 ----------------------------------------
-Line 1: Steven Stamkos — Ryan OReilly — Jonathan Marchessault
-Line 2: Filip Forsberg — Shane Wright — Nils Hoglander
-Line 3: Nino Niederreiter — Alexander Kerfoot — Ross Colton
-Line 4: Reid Schaefer — Jack Drury — Adam Edstrom
+Line 1: Steven Stamkos — Ryan OReilly — Filip Forsberg
+Line 2: Ross Colton — Shane Wright — Nils Hoglander
+Line 3: Vitali Pinchuk — Alexander Kerfoot — Jonathan Marchessault
+Line 4: Cole OHara — Jack Drury — Adam Edstrom
 
 DEFENSE PAIRS:
 ----------------------------------------
 Pair 1: Roman Josi — Adam Wilsby
-Pair 2: Brady Skjei — Daemon Hunt
+Pair 2: Brady Skjei — Nick Perbix
 Pair 3: Nicolas Hague — Jayden Struble
 
 GOALIES:
@@ -23,8 +23,9 @@ GOALIES:
 
 SCRATCHED / INJURED:
 ----------------------------------------
-  *Nick Perbix (scratched)
-  Vitali Pinchuk (scratched)
-  Mavrik Bourque (upper body)* (injured)
+  Daemon Hunt (scratched)
+  Nino Niederreiter (scratched)
+  Reid Schaefer (scratched)
+  Mavrik Bourque (upper body) (injured)
 
 ============================================================
